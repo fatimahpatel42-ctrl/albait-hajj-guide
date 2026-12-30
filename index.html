@@ -67,33 +67,96 @@ nav .links a:hover{background:rgba(255,255,255,.1)}
 </div></header>
 
 <style>
-#journey{padding:72px 0;background:var(--sand)}
+#journey{padding:80px 0;background:var(--sand)}
 .lead{max-width:62ch;color:#5a3a48;font-size:17px}
-#days{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;scroll-snap-type:x mandatory}
-#days button{flex:none;scroll-snap-align:start;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:12px 16px;text-align:left;min-width:150px;min-height:64px}
-#days button b{display:block;font-size:15px;color:var(--mag)}#days button span{font-size:13px;color:#7a5a66}
-#days button.on{background:var(--mag);box-shadow:none}#days button.on b,#days button.on span{color:#fff}
-#step{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;margin-top:18px;background:#fff;border-radius:28px;padding:28px;box-shadow:0 1px 0 var(--line)}
-#step h3{font-size:30px;color:var(--mag)}
-#step .when{color:#7a5a66;font-size:14px;margin-bottom:10px}
-#step ol{padding-left:1.2em;margin:.4em 0 1em}#step li{margin:.25em 0}
-.why{background:var(--cream);border-radius:18px;padding:14px 18px;font-size:15px}
-.why b{color:var(--mag)}
-#demo{background:var(--deep);border-radius:22px;color:#fff;padding:16px;display:flex;flex-direction:column;gap:10px}
-#demo svg{width:100%;height:auto;aspect-ratio:1/1;max-height:380px}
-#demo .ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#demo .ctl button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--cream);color:var(--mag);font-weight:600}
-#demo .cnt{font-size:22px;font-weight:600;color:var(--cream)}
-#demo .cap{font-size:14px;color:#f1d9e6}
-.mini{margin-top:14px}.mini .ar{font-size:24px;color:var(--mag)}.mini .tr{font-style:italic;color:#7a5a66;font-size:14px}
-@media(max-width:860px){#step{grid-template-columns:1fr;padding:20px}}
+#tl{position:relative;margin-top:26px}
+#days{display:flex;overflow-x:auto;scrollbar-width:none;padding:6px 8px 10px;position:relative;scroll-snap-type:x proximity}
+#days::-webkit-scrollbar{display:none}
+#days button{flex:none;width:172px;border:0;background:none;text-align:left;padding:0 16px 0 0;position:relative;scroll-snap-align:start;color:var(--ink)}
+#days button::before{content:'';position:absolute;left:44px;right:6px;top:19px;height:2px;border-radius:2px;background:var(--line)}
+#days button:last-child::before{display:none}
+#days button.done::before{background:var(--gold)}
+#days i{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-style:normal;font-weight:600;color:#7a5a66;font-size:14px;margin-bottom:10px;transition:background .25s,box-shadow .25s,transform .25s}
+#days button:hover i{box-shadow:inset 0 0 0 2px var(--gold)}
+#days .done i{background:var(--gold);color:#fff;box-shadow:none}
+#days .on i{background:var(--mag);color:#fff;box-shadow:0 0 0 7px rgba(138,19,83,.14);transform:scale(1.06)}
+#days b{display:block;font-size:14.5px;line-height:1.3;font-weight:600}
+#days .on b{color:var(--mag)}
+#days span{display:block;font-size:12.5px;color:#7a5a66;margin-top:2px}
+.tla{position:absolute;top:2px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--mag);box-shadow:0 6px 18px rgba(42,13,28,.16);display:none;place-items:center}
+.tla svg{width:18px;height:18px}
+.tla.pv{left:-8px}.tla.nx{right:-8px}
+#tl.l .tla.pv,#tl.r .tla.nx{display:grid}
+#tl::before,#tl::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
+#tl::before{left:0;background:linear-gradient(90deg,var(--sand),transparent)}#tl::after{right:0;background:linear-gradient(270deg,var(--sand),transparent)}
+#tl.l::before,#tl.r::after{opacity:1}
+#step{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:32px;margin-top:20px;background:#fff;border-radius:30px;padding:32px;box-shadow:0 1px 0 var(--line),0 24px 60px -30px rgba(92,11,55,.25)}
+#stxt{animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 13px;border-radius:999px;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;color:#5a3a48;border:0;line-height:1.35;text-align:left}
+.chip svg{width:15px;height:15px;flex:none;color:var(--mag)}
+button.chip{cursor:pointer}button.chip:hover{box-shadow:inset 0 0 0 1px var(--gold);color:var(--mag)}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sh .num{font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+#step h3{font-size:clamp(26px,3vw,34px);color:var(--mag);margin:0}
+.how{list-style:none;counter-reset:h;padding:0;margin:14px 0 20px}
+.how li{counter-increment:h;position:relative;padding:11px 0 11px 46px;border-bottom:1px dashed var(--line);font-size:15.5px}
+.how li:last-child{border-bottom:0}
+.how li::before{content:counter(h);position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:50%;background:#f8ebf2;color:var(--mag);font-weight:600;display:grid;place-items:center;font-size:13.5px}
+.why{display:flex;gap:14px;background:linear-gradient(135deg,#f8eedb,#f4e6cc);border-radius:20px;padding:16px 18px}
+.why .wi{flex:none;width:36px;height:36px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--mag)}
+.why .wi svg{width:18px;height:18px}
+.why b{display:block;color:var(--mag);font-size:14px;margin-bottom:2px}
+.why p{margin:0;font-size:15px;color:#4a2a38}
+.duac{margin-top:16px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);padding:18px 20px 16px;background:radial-gradient(120% 90% at 50% 0%,#fffaf2,#fff)}
+.duac .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.duac .cp{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line);color:var(--mag);font-size:13px;font-weight:600;text-transform:none;letter-spacing:0}
+.duac .cp svg{width:14px;height:14px}
+.duac .ar{text-align:center;font-size:clamp(23px,2.5vw,30px);line-height:2.05;color:var(--mag);margin:10px 0 6px;text-wrap:balance}
+.duac .tr{text-align:center;font-style:italic;color:#7a5a66;font-size:14px;text-wrap:balance}
+.duac .en{text-align:center;font-size:15px;margin-top:6px;text-wrap:balance}
+.duac .src{text-align:center;font-size:12px;color:#9a7a86;margin-top:8px}
+.snav{display:flex;gap:10px;margin-top:20px}
+.sb{flex:1;display:flex;align-items:center;gap:8px;min-height:50px;padding:8px 16px;border-radius:16px;border:0;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:14px;text-align:left;line-height:1.3}
+.sb small{display:block;font-size:11.5px;color:#9a7a86;text-transform:uppercase;letter-spacing:.06em}
+.sb.nx{background:var(--mag);color:#fff;box-shadow:none;justify-content:flex-end;text-align:right}.sb.nx small{color:#f1c9dc}
+.sb svg{width:18px;height:18px;flex:none}
+.sb:disabled{opacity:.45;cursor:default}
+#demo{position:relative;border-radius:26px;color:#fff;padding:14px;display:flex;flex-direction:column;gap:12px;align-self:start;position:sticky;top:84px;
+ background:radial-gradient(130% 70% at 50% 0%,#9a1a5f 0%,#5c0b37 55%,#3a0624 100%)}
+#demo::before{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.09;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4l5.7 14.3L44 24l-14.3 5.7L24 44l-5.7-14.3L4 24l14.3-5.7z' fill='none' stroke='%23f4e6cc' stroke-width='1.2'/%3E%3C/svg%3E")}
+.dhd{position:relative;display:flex;align-items:center;gap:8px;padding:4px 6px 0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f1c9dc}
+.dhd>span:not(.live){white-space:nowrap}.dhd b{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;color:#fff;font-size:13px;text-align:right}
+.live{width:8px;height:8px;border-radius:50%;background:#ffcf6e;box-shadow:0 0 0 0 rgba(255,207,110,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,207,110,0)}100%{box-shadow:0 0 0 0 rgba(255,207,110,0)}}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#2a0518;box-shadow:0 0 0 1px rgba(244,230,204,.12)}
+#dsvg{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.dbar{position:relative;height:4px;border-radius:4px;background:rgba(244,230,204,.18);overflow:hidden}
+.dbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#c9a35c,#ffd98a);border-radius:inherit}
+.ctl{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#dplay{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px 0 14px;border-radius:999px;border:0;background:var(--cream);color:var(--mag);font-weight:600;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+#dplay svg{width:20px;height:20px}
+#dpips{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#dpips i{width:9px;height:9px;border-radius:50%;background:rgba(244,230,204,.22);transition:background .2s,transform .2s}
+#dpips i.f{background:#ffd98a;transform:scale(1.1)}
+#dpips .g{width:6px}
+.cnt{font-size:14px;font-weight:600;color:var(--cream);margin-left:auto}
+.cap{position:relative;margin:0;font-size:14px;line-height:1.55;color:#f6dcea;padding:0 4px 4px}
+@media(max-width:520px){.dhd b{font-size:12px}#days button{width:140px}}
+@media(max-width:900px){#step{grid-template-columns:1fr;padding:20px;gap:22px}#demo{position:relative;top:0;order:-1}#days button{width:150px}}
 </style>
 <section id="journey"><div class="w">
  <h2>Your journey, day by day</h2>
  <p class="lead">Most pilgrims travelling from the UK perform Hajj al-Tamattu': Umrah first, then Hajj from the 8th of Dhul Hijjah. Pick a stage to see what to do, why we do it, and a live demo.</p>
- <div id="days" role="tablist"></div>
- <div id="step"><div id="stxt"></div><div id="demo"><svg id="dsvg" viewBox="0 0 400 400" role="img" aria-label="Ritual demo"></svg><div class="ctl"><button id="dplay">Play demo</button><span class="cnt" id="dcnt"></span></div><div class="cap" id="dcap"></div></div></div>
- <p style="font-size:13px;color:#7a5a66;margin-top:12px">A general guide based on the common Hanafi and Shafi'i positions. Follow your group scholar for details of your own madhhab.</p>
+ <div id="tl"><button class="tla pv" id="tlp" aria-label="Earlier steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div id="days" role="tablist"></div><button class="tla nx" id="tln" aria-label="Later steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="step"><div id="stxt"></div>
+  <div id="demo"><div class="dhd"><span class="live"></span><span>Live demo</span><b id="dttl"></b></div>
+   <div class="stage"><svg id="dsvg" viewBox="0 0 400 400" role="img" aria-label="Ritual demo"></svg></div>
+   <div class="dbar"><i id="dbari"></i></div>
+   <div class="ctl"><button id="dplay"><svg viewBox="0 0 24 24" fill="currentColor"><path id="dpico" d="M8 5.5v13l11-6.5z"/></svg><span id="dplbl">Play demo</span></button><div id="dpips"></div><span class="cnt" id="dcnt"></span></div>
+   <p class="cap" id="dcap"></p></div></div>
+ <p style="font-size:13px;color:#7a5a66;margin-top:14px">A general guide based on the common Hanafi and Shafi'i positions. Follow your group scholar for details of your own madhhab.</p>
 </div></section>
 
 <style>
@@ -330,60 +393,176 @@ const DUAS=[
  {id:'takbir',cat:'Mina',t:'Takbirat of the days of Tashriq',when:'From Fajr on the 9th to Asr on the 13th',ar:'اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ',tl:'Allahu akbar, Allahu akbar, la ilaha illallah, wallahu akbar, Allahu akbar, wa lillahil-hamd.',en:'Allah is the Greatest, Allah is the Greatest. None has the right to be worshipped but Allah. Allah is the Greatest, Allah is the Greatest, and to Allah belongs all praise.',src:'Reported from Ibn Mas\'ud; Ibn Abi Shaybah'},
  {id:'zamzam',cat:'Makkah',t:'Drinking Zamzam',when:'Facing the qiblah, in three sips',ar:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ',tl:"Allahumma inni as'aluka 'ilman nafi'an, wa rizqan wasi'an, wa shifa'an min kulli da'.",en:'O Allah, I ask You for beneficial knowledge, abundant provision, and a cure for every illness.',src:'Reported from Ibn Abbas; ad-Daraqutni. "Zamzam is for whatever it is drunk for" (Ibn Majah)'},
 ];
-const dEl=$('#days');STEPS.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<b>${esc(s.t)}</b><span>${esc(s.d)}</span>`;b.onclick=()=>pick(i,true);dEl.appendChild(b);});
+const PLACE_NAME={haram:'Masjid al-Haram, Makkah',safa:'Safa & Marwa, Makkah',mina:'Mina',arafat:'Arafat',muzdalifah:'Muzdalifah',jamarat:'Jamarat, Mina'};
+const IC={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.1 2 5 4.4 2.6 7.5 2.6c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1C19.6 2.6 22 5 22 8.1c0 3.8-3.4 6.9-8.6 11.6z"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>',
+ l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'};
+const dEl=$('#days'),tl=$('#tl');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<i>${i+1}</i><b>${esc(s.t)}</b><span>${esc(s.d)}</span>`;b.onclick=()=>pick(i,true);dEl.appendChild(b);});
+function edge(){tl.classList.toggle('l',dEl.scrollLeft>4);tl.classList.toggle('r',dEl.scrollLeft+dEl.clientWidth<dEl.scrollWidth-4);}
+dEl.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);
+$('#tlp').onclick=()=>dEl.scrollBy({left:-dEl.clientWidth*.7,behavior:'smooth'});$('#tln').onclick=()=>dEl.scrollBy({left:dEl.clientWidth*.7,behavior:'smooth'});
 let cur=0;
-function pick(i,scroll){cur=i;[...dEl.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});const s=STEPS[i];const du=DUAS.find(d=>d.id===s.dua);
- $('#stxt').innerHTML=`<div class="when">${esc(s.when)}</div><h3>${esc(s.t)}</h3><ol>${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol><div class="why"><b>Why we do it.</b> ${esc(s.why)}</div>`+
-  (du?`<div class="mini"><div class="ar">${du.ar}</div><div class="tr">${esc(du.tl)}</div><div style="font-size:15px">${esc(du.en)}</div></div>`:'');
- if(scroll)dEl.children[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
- store.step=i;save();setupDemo(s.demo);}
+function pick(i,user){cur=i;[...dEl.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);b.setAttribute('aria-selected',j===i);b.querySelector('i').textContent=j<i?'✓':j+1;});
+ const s=STEPS[i],du=DUAS.find(d=>d.id===s.dua),pv=STEPS[i-1],nx=STEPS[i+1];
+ const t=$('#stxt');t.style.animation='none';void t.offsetWidth;t.style.animation='';
+ t.innerHTML=`<div class="chips"><span class="chip">${IC.clock}${esc(s.when)}</span><button class="chip" data-place="${s.place}" title="Show on the map">${IC.pin}${esc(PLACE_NAME[s.place]||'')}</button></div>
+ <div class="sh"><span class="num">STEP ${String(i+1).padStart(2,'0')}</span></div><h3>${esc(s.t)}</h3>
+ <ol class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>
+ <div class="why"><div class="wi">${IC.heart}</div><div><b>Why we do it</b><p>${esc(s.why)}</p></div></div>`+
+ (du?`<div class="duac"><div class="dh"><span>Du'a · ${esc(du.t)}</span><button class="cp" data-id="${du.id}">${IC.copy}<span>Copy</span></button></div><div class="ar">${du.ar}</div><div class="tr">${esc(du.tl)}</div><div class="en">${esc(du.en)}</div><div class="src">${esc(du.src)}</div></div>`:'')+
+ `<div class="snav"><button class="sb" data-go="${i-1}" ${pv?'':'disabled'}>${IC.l}<span><small>Previous</small>${pv?esc(pv.t):'This is the first step'}</span></button><button class="sb nx" data-go="${i+1}" ${nx?'':'disabled'}><span><small>${nx?'Next step':'Hajj complete'}</small>${nx?esc(nx.t):'Hajj mabrur, in sha Allah'}</span>${IC.r}</button></div>`;
+ const b=dEl.children[i];dEl.scrollTo({left:b.offsetLeft-(dEl.clientWidth-b.offsetWidth)/2,behavior:user?'smooth':'auto'});setTimeout(edge,350);
+ store.step=i;save();setupDemo(s.demo);
+ if(user&&!matchMedia('(prefers-reduced-motion: reduce)').matches)startDemo();}
+$('#stxt').addEventListener('click',async e=>{const go=e.target.closest('[data-go]');if(go&&!go.disabled){pick(+go.dataset.go,true);const r=$('#step').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('#tl').scrollIntoView({behavior:'smooth',block:'start'});return;}
+ const pl=e.target.closest('[data-place]');if(pl){showPlace(pl.dataset.place);$('#map').scrollIntoView({behavior:'smooth'});return;}
+ const cp=e.target.closest('.cp');if(cp){const d=DUAS.find(x=>x.id===cp.dataset.id);const sp=cp.querySelector('span');try{await navigator.clipboard.writeText(`${d.ar}\n${d.tl}\n${d.en}`);sp.textContent='Copied';}catch(_){sp.textContent='Copy blocked';}setTimeout(()=>sp.textContent='Copy',1600);}});
 
 /* ---------- DEMOS ---------- */
-const svg=$('#dsvg'),cnt=$('#dcnt'),cap=$('#dcap'),play=$('#dplay');let anim=null,demo=null;
+const svg=$('#dsvg'),cnt=$('#dcnt'),cap=$('#dcap'),play=$('#dplay'),pips=$('#dpips'),bari=$('#dbari');let anim=null,demo=null,defs=null;
 const NS='http://www.w3.org/2000/svg';
-function el(tag,a){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+function E(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+function T(x,y,s,a,p){const t=E('text',Object.assign({x,y,'text-anchor':'middle',fill:'#fff','font-size':14,'font-family':'Poppins,sans-serif'},a||{}),p);t.textContent=s;return t;}
+function G(id,stops,o){const g=E((o&&o.r)?'radialGradient':'linearGradient',Object.assign({id},(o&&o.r)?{cx:o.cx||.5,cy:o.cy||.5,r:o.rr||.5}:(o&&o.h)?{x1:0,y1:0,x2:1,y2:0}:{x1:0,y1:0,x2:0,y2:1}),defs);g._s=stops.map(([of,c,op])=>E('stop',{offset:of,'stop-color':c,'stop-opacity':op==null?1:op},g));return g;}
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647;}
+function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function pill(y,s){const g=E('g',{});const r=E('rect',{y:y-17,height:30,rx:15,fill:'rgba(42,5,24,.72)',stroke:'rgba(244,230,204,.25)'},g);const t=T(200,y+3,s,{'font-size':13,'font-weight':500,fill:'#f4e6cc'},g);g.set=v=>{if(t.textContent===v)return;t.textContent=v;const w=Math.min(380,v.length*7+36);r.setAttribute('x',200-w/2);r.setAttribute('width',w);};g.set(s+' ');g.set(s);return g;}
+function fig(p,col){const g=E('g',{},p);E('ellipse',{cx:0,cy:2,rx:13,ry:3.5,fill:'rgba(0,0,0,.28)'},g);E('path',{d:'M-10,0 L-8,-26 Q0,-33 8,-26 L10,0Z',fill:col||'#fbf8f2',stroke:'#d6cab4','stroke-width':1},g);E('path',{d:'M-8,-26 Q2,-22 9,-8',fill:'none',stroke:'#e4dac8','stroke-width':1.4},g);E('circle',{cx:0,cy:-35,r:7,fill:'#c98e66'},g);return g;}
+function pos(g,x,y,s){g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})${s?` scale(${s},${Math.abs(s)})`:''}`);}
 const DEMOS={
- tawaf:{cap:'Seven anticlockwise circuits, starting and ending at the Black Stone (gold).',n:7,unit:'Circuit',
-  draw(){el('circle',{cx:200,cy:200,r:170,fill:'#f4e6cc',opacity:.12});el('circle',{cx:200,cy:200,r:120,fill:'none',stroke:'#f4e6cc','stroke-dasharray':'4 8',opacity:.5});
-   const k=el('rect',{x:170,y:170,width:60,height:60,fill:'#111',stroke:'#c9a35c','stroke-width':3});el('rect',{x:170,y:188,width:60,height:6,fill:'#c9a35c'});
-   el('circle',{cx:172,cy:228,r:6,fill:'#c9a35c'});const t=el('text',{x:200,y:330,fill:'#f4e6cc','text-anchor':'middle','font-size':14});t.textContent='Ka\'bah on your left';
-   this.p=el('circle',{cx:0,cy:0,r:11,fill:'#fff'});},
-  at(u){const lap=Math.min(7,Math.floor(u*7));const a=(u*7%1);const ang=2.35619+a*-2*Math.PI;const x=200+Math.cos(ang)*120,y=200-Math.sin(ang)*120;this.p.setAttribute('cx',x);this.p.setAttribute('cy',y);return lap;}},
- sai:{cap:'Seven laps: Safa to Marwa is one, Marwa back to Safa is two. You finish at Marwa.',n:7,unit:'Lap',
-  draw(){el('rect',{x:40,y:150,width:320,height:100,rx:20,fill:'#f4e6cc',opacity:.12});
-   [['Safa',60],['Marwa',340]].forEach(([n,x])=>{el('path',{d:`M${x-30},250 Q${x},150 ${x+30},250Z`,fill:'#9c6a4a'});const t=el('text',{x,y:285,fill:'#f4e6cc','text-anchor':'middle','font-size':16});t.textContent=n;});
-   el('rect',{x:160,y:150,width:6,height:100,fill:'#2ee07a'});el('rect',{x:234,y:150,width:6,height:100,fill:'#2ee07a'});
-   const t=el('text',{x:200,y:130,fill:'#bff5d4','text-anchor':'middle','font-size':13});t.textContent='men jog lightly between the green lights';
-   this.p=el('circle',{cx:60,cy:200,r:11,fill:'#fff'});},
-  at(u){const f=u*7,lap=Math.min(7,Math.floor(f)),a=f%1;const dir=lap%2===0;let x=dir?60+a*280:340-a*280;if(u>=1)x=340;this.p.setAttribute('cx',x);return lap;}},
- jamarat:{cap:'On the 10th, seven pebbles at Jamrat al-Aqabah only, saying "Allahu Akbar" each time.',n:7,unit:'Pebble',
-  draw(){el('rect',{x:150,y:80,width:100,height:200,rx:6,fill:'#e9e0d0'});el('ellipse',{cx:200,cy:290,rx:110,ry:28,fill:'#f4e6cc',opacity:.15});
-   const t=el('text',{x:200,y:340,fill:'#f4e6cc','text-anchor':'middle','font-size':16});t.textContent='Jamrat al-Aqabah';this.p=el('circle',{cx:200,cy:390,r:7,fill:'#c9a35c'});this.ak=el('text',{x:200,y:60,fill:'#fff','text-anchor':'middle','font-size':22,'font-weight':600});},
-  at(u){const f=u*7,i=Math.min(7,Math.floor(f)),a=f%1;const y=380-a*200,x=200+Math.sin(a*3.14)*30;this.p.setAttribute('cy',y);this.p.setAttribute('cx',x);this.ak.textContent=a>0.75&&u<1?'Allahu Akbar':'';return i;}},
- jamarat3:{cap:'11th–13th: all three pillars in order, small, middle, large. Seven each, with du\'a after the first two.',n:21,unit:'Pebble',
-  draw(){[['Small',80,90],['Middle',200,110],['Large',320,130]].forEach(([n,x,h])=>{el('rect',{x:x-25,y:280-h,width:50,height:h,rx:4,fill:'#e9e0d0'});const t=el('text',{x,y:305,fill:'#f4e6cc','text-anchor':'middle','font-size':14});t.textContent=n;});
-   this.p=el('circle',{cx:80,cy:360,r:7,fill:'#c9a35c'});this.lbl=el('text',{x:200,y:60,fill:'#fff','text-anchor':'middle','font-size':18});},
-  at(u){const f=u*21,i=Math.min(21,Math.floor(f)),a=f%1,pi=Math.min(2,Math.floor(i/7));const x=[80,200,320][pi];this.p.setAttribute('cx',x);this.p.setAttribute('cy',360-a*150);
-   this.lbl.textContent=u>=1?'Done for today':(i%7===6&&a>0.6&&pi<2?'Step aside and make du\'a':'Allahu Akbar');return i;}},
- travel:{cap:'From Makkah to Mina, about 7 km. You stay in your group\'s tent until the morning of the 9th.',n:1,unit:'',
-  draw(){this.line(['Makkah','Mina']);},at(u){return this.mv(u);} },
- arafah:{cap:'Arafah from midday to sunset. Dhuhr and Asr prayed together, then du\'a until the sun goes down.',n:1,unit:'',
-  draw(){el('path',{d:'M0,300 L400,300 L400,400 L0,400Z',fill:'#e6c79a',opacity:.25});el('path',{d:'M150,300 Q200,200 250,300Z',fill:'#9c6a4a'});el('rect',{x:197,y:205,width:6,height:30,fill:'#fff'});
-   this.sun=el('circle',{cx:200,cy:80,r:24,fill:'#ffd27a'});this.tt=el('text',{x:200,y:360,fill:'#fff','text-anchor':'middle','font-size':16});},
-  at(u){const a=u*Math.PI*0.5;this.sun.setAttribute('cx',200+Math.sin(a)*170);this.sun.setAttribute('cy',80+(1-Math.cos(a))*220);this.sun.setAttribute('fill',u>0.85?'#ff8a5c':'#ffd27a');this.tt.textContent=u<0.1?'Midday: Dhuhr & Asr':u<0.95?'Du\'a and dhikr':'Sunset: leave for Muzdalifah';return 0;}},
- stars:{cap:'Under the open sky in Muzdalifah: Maghrib and Isha together, rest, collect pebbles, du\'a after Fajr.',n:1,unit:'',
-  draw(){for(let i=0;i<70;i++)el('circle',{cx:Math.random()*400,cy:Math.random()*250,r:Math.random()*1.8+.4,fill:'#fff',opacity:Math.random()*.8+.2});el('path',{d:'M0,300 Q200,270 400,300 L400,400 L0,400Z',fill:'#3b0726'});
-   for(let i=0;i<40;i++)el('ellipse',{cx:20+Math.random()*360,cy:315+Math.random()*60,rx:9,ry:3,fill:'#fff',opacity:.8});this.m=el('circle',{cx:330,cy:70,r:16,fill:'#f4e6cc'});},
-  at(u){this.m.setAttribute('cy',70+u*60);return 0;}},
- talbiyah:{cap:'Labbayk Allahumma labbayk: men say it aloud, women quietly.',n:1,unit:'',
-  draw(){this.r=[0,1,2].map(i=>el('circle',{cx:200,cy:200,r:40,fill:'none',stroke:'#c9a35c','stroke-width':3}));const t=el('text',{x:200,y:208,fill:'#fff','text-anchor':'middle','font-size':22,'font-weight':600});t.textContent='لَبَّيْكَ';t.setAttribute('font-family','Amiri');t.setAttribute('font-size','38');},
-  at(u){this.r.forEach((c,i)=>{const k=((u*3+i/3)%1);c.setAttribute('r',40+k*140);c.setAttribute('opacity',1-k);});return 0;}},
+ talbiyah:{ttl:'Entering ihram on the flight',dur:13000,cap:'Your pilot announces the miqat. Be in ihram before you cross it, make the intention, and begin the Talbiyah: men aloud, women quietly.',
+  draw(){const r=rng(7);G('sk',[[0,'#1a0312'],[.6,'#5c0b37'],[1,'#b5476f']]);E('rect',{width:400,height:400,fill:'url(#sk)'});
+   for(let i=0;i<50;i++)E('circle',{cx:r()*400,cy:r()*200,r:r()*1.3+.3,fill:'#fff',opacity:r()*.6+.2});
+   G('sun',[[0,'#ffe2a8',.9],[1,'#ffb37a',0]],{r:1});E('circle',{cx:330,cy:330,r:120,fill:'url(#sun)'});
+   this.cl=[[60,90,1],[250,60,.7],[140,200,1.2],[320,170,.9]].map(([x,y,s])=>{const g=E('g',{opacity:.22});[[0,0,40,12],[22,-8,26,12],[-20,-4,22,9]].forEach(([a,b,c,d])=>E('ellipse',{cx:a,cy:b,rx:c,ry:d,fill:'#f4e6cc'},g));g._x=x;g._y=y;g._s=s;return g;});
+   E('path',{d:'M0,345 Q100,320 200,338 T400,330 L400,400 L0,400Z',fill:'#2a0518',opacity:.9});
+   E('line',{x1:210,y1:46,x2:210,y2:338,stroke:'#ffd98a','stroke-width':2,'stroke-dasharray':'6 7',opacity:.85});T(210,36,'MIQAT',{'font-size':12,'font-weight':600,fill:'#ffd98a','letter-spacing':3});
+   this.trail=E('line',{y1:0,y2:0,stroke:'#fff','stroke-width':3,'stroke-linecap':'round',opacity:.18});
+   this.pl=E('g',{});E('path',{d:'M-30,-4 L-40,-22 L-32,-22 L-18,-5Z',fill:'#e9dcc8'},this.pl);E('path',{d:'M-38,0 Q-38,-7 -27,-7 L26,-7 Q42,-7 47,0 Q42,7 26,7 L-27,7 Q-38,7 -38,0Z',fill:'#fbf6ee'},this.pl);
+   E('path',{d:'M-4,3 L-22,26 L-13,26 L14,3Z',fill:'#e9dcc8'},this.pl);E('rect',{x:-26,y:-2,width:52,height:2.2,rx:1,fill:'#8a1353',opacity:.7},this.pl);for(let k=0;k<8;k++)E('circle',{cx:-20+k*6,cy:-3.3,r:1.1,fill:'#5c0b37'},this.pl);E('path',{d:'M38,-4 Q43,-3 44,0 L37,0Z',fill:'#5c0b37'},this.pl);
+   this.rings=[0,1,2].map(()=>E('circle',{cx:200,cy:262,r:30,fill:'none',stroke:'#ffd98a','stroke-width':2,opacity:0}));
+   this.ar=T(200,268,'',{'font-family':'Amiri,serif','font-size':34,fill:'#fff','font-weight':700});this.tr=T(200,298,'',{'font-size':13,fill:'#f4e6cc','font-style':'italic'});
+   this.st=pill(370,'Approaching the miqat: be in ihram');},
+  P:[['لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ','Labbayk Allahumma labbayk'],['لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ','Labbayka la sharika laka labbayk'],['إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ','Innal-hamda wan-ni\'mata laka wal-mulk'],['لَا شَرِيكَ لَكَ','La sharika lak']],
+  at(u){const p=Math.min(1,u/.42),x=-60+p*520,y=128+Math.sin(p*5)*4;pos(this.pl,x,y);this.trail.setAttribute('x1',Math.max(-60,x-300));this.trail.setAttribute('x2',x-40);this.trail.setAttribute('y1',y);this.trail.setAttribute('y2',y);
+   this.cl.forEach(c=>pos(c,((c._x-u*160*c._s)%480+480)%480-40,c._y,c._s));
+   const crossed=x>210;this.st.set(u>=1?'Keep repeating the Talbiyah until the Jamarat on the 10th':crossed?'Intention made: "Labbayk Allahumma Umrah"':'Approaching the miqat: be in ihram');
+   if(u>.26){const k=Math.min(3.999,(u-.26)/.74*4),i=Math.floor(k),f=k-i,o=u>=1?1:Math.min(1,f*5,(1-f)*5);this.ar.textContent=this.P[i][0];this.tr.textContent=this.P[i][1];this.ar.setAttribute('opacity',o);this.tr.setAttribute('opacity',o);
+    this.rings.forEach((c,j)=>{const q=(u*4+j/3)%1;c.setAttribute('r',40+q*120);c.setAttribute('opacity',(1-q)*.7);});}else{this.ar.textContent='';this.tr.textContent='';this.rings.forEach(c=>c.setAttribute('opacity',0));}return 0;}},
+ tawaf:{ttl:'Tawaf around the Ka\'bah',unit:'Circuit',n:7,cap:'Seven circuits anticlockwise, keeping the Ka\'bah on your left. Each one starts and ends level with the Black Stone (gold line).',
+  draw(){const r=rng(3);G('mt',[[0,'#fbf7ef'],[.75,'#e9dfcd'],[1,'#c9b896']],{r:1});E('rect',{width:400,height:400,fill:'#3a0624'});E('circle',{cx:200,cy:200,r:196,fill:'url(#mt)'});
+   [150,175].forEach(rr=>E('circle',{cx:200,cy:200,r:rr,fill:'none',stroke:'#d9ccb3','stroke-width':1}));
+   this.crowd=[];for(let i=0;i<190;i++){const rr=70+Math.pow(r(),.8)*118;if(rr>106&&rr<130&&r()<.6)continue;this.crowd.push({rr,a:r()*6.283,s:(0.9-rr/400)*(.8+r()*.4),e:E('circle',{r:2.3+r()*1.1,fill:r()<.85?'#fff':'#e8d6b8',stroke:'#bfae8e','stroke-width':.6})});}
+   E('line',{x1:226,y1:230,x2:338,y2:342,stroke:'#c9a35c','stroke-width':3,opacity:.75,'stroke-linecap':'round'});
+   E('path',{d:'M174,170 C174,128 226,128 226,170',fill:'#f3ecdf',stroke:'#cfc2aa','stroke-width':5});T(200,154,'Hijr Isma\'il',{'font-size':9.5,fill:'#8a6a50'});
+   E('rect',{x:172,y:172,width:56,height:60,fill:'rgba(0,0,0,.25)',transform:'translate(4,5)'});E('rect',{x:172,y:170,width:56,height:62,fill:'#151214'});E('rect',{x:177,y:175,width:46,height:52,fill:'none',stroke:'#c9a35c','stroke-width':2.2});
+   this.bs=E('circle',{cx:227,cy:231,r:12,fill:'#ffd98a',opacity:.35});E('circle',{cx:227,cy:231,r:4.5,fill:'#c9a35c',stroke:'#fff','stroke-width':1.5});
+   E('path',{d:'M249,182 l6,-4 6,4 v7 h-12z',fill:'#c9a35c',stroke:'#fff','stroke-width':1});
+   T(282,252,'Black Stone',{'font-size':11.5,'font-weight':600,fill:'#8a1353'});T(272,176,'Maqam Ibrahim',{'font-size':9.5,fill:'#8a6a50','text-anchor':'start'});
+   E('circle',{cx:200,cy:200,r:118,fill:'none',stroke:'#8a1353','stroke-width':1.5,'stroke-dasharray':'3 6',opacity:.4});
+   this.tr=E('path',{fill:'none',stroke:'#8a1353','stroke-width':6,'stroke-linecap':'round',opacity:.85});
+   this.p=E('circle',{r:9,fill:'#8a1353',stroke:'#fff','stroke-width':3});
+   this.st=pill(30,'Start level with the Black Stone');},
+  at(u){this.crowd.forEach(c=>{const a=c.a+u*c.s*14;c.e.setAttribute('cx',200+Math.cos(a)*c.rr);c.e.setAttribute('cy',200-Math.sin(a)*c.rr);});
+   const f=u*7,lap=Math.min(7,Math.floor(f)),fr=u>=1?0:f%1,a0=-Math.PI/4,R=118,pt=a=>`${(200+Math.cos(a)*R).toFixed(1)},${(200-Math.sin(a)*R).toFixed(1)}`;
+   const a=a0+fr*6.283;this.p.setAttribute('cx',200+Math.cos(a)*R);this.p.setAttribute('cy',200-Math.sin(a)*R);
+   let d='';if(fr>0){d='M'+pt(a0);for(let k=1;k<=40;k++)d+=' L'+pt(a0+fr*6.283*k/40);}this.tr.setAttribute('d',d);
+   this.bs.setAttribute('opacity',.25+.25*Math.sin(u*60));
+   this.st.set(u>=1?'Seven circuits complete: pray two rak\'ahs':u===0?'Start level with the Black Stone':fr>.72&&fr<.98?'Rabbana atina fid-dunya hasanah…':fr<.06?'Bismillah, Allahu Akbar':'Circuit '+(lap+1)+': Ka\'bah on your left');return lap;}},
+ sai:{ttl:'Sa\'i between Safa and Marwa',unit:'Lap',n:7,cap:'Seven laps: Safa to Marwa is one, Marwa back to Safa is two. You finish at Marwa. Men jog lightly between the green lights.',
+  draw(){G('in',[[0,'#2a0518'],[1,'#5c0b37']]);E('rect',{width:400,height:400,fill:'url(#in)'});
+   for(let k=0;k<9;k++){const x=k*50;E('path',{d:`M${x},150 L${x},90 Q${x+25},55 ${x+50},90 L${x+50},150`,fill:'none',stroke:'#f4e6cc','stroke-width':2,opacity:.14});}
+   for(let k=0;k<12;k++)E('circle',{cx:20+k*33,cy:72,r:3,fill:'#ffd98a',opacity:.5});
+   G('gz',[[0,'#3ef08a',.42],[1,'#3ef08a',0]]);E('rect',{x:160,y:60,width:80,height:205,fill:'url(#gz)'});E('rect',{x:160,y:58,width:80,height:7,rx:3,fill:'#5cff9e'});
+   T(200,44,'GREEN LIGHTS',{'font-size':10.5,'font-weight':600,fill:'#9effc4','letter-spacing':2});
+   G('fl',[[0,'#efe7da'],[1,'#c9bba3']]);E('rect',{y:262,width:400,height:138,fill:'url(#fl)'});for(let k=0;k<8;k++)E('line',{x1:0,y1:276+k*16,x2:400,y2:276+k*16,stroke:'#b8aa90',opacity:.35});
+   G('rk',[[0,'#c49a72'],[1,'#7b5236']]);E('path',{d:'M0,264 L0,170 C30,150 70,168 92,205 C104,226 112,248 116,264Z',fill:'url(#rk)'});E('path',{d:'M400,264 L400,176 C372,156 330,170 308,206 C296,228 288,248 284,264Z',fill:'url(#rk)'});
+   T(52,302,'SAFA',{'font-size':15,'font-weight':700,fill:'#8a1353','letter-spacing':2});T(348,302,'MARWA',{'font-size':15,'font-weight':700,fill:'#8a1353','letter-spacing':2});
+   this.f=fig();this.st=pill(352,'Lap 1: Safa → Marwa');},
+  at(u){const f=u*7,lap=Math.min(7,Math.floor(f)),a=u>=1?1:f%1,go=lap%2===0||u>=1;let x=go?120+a*160:280-a*160;if(u>=1)x=280;const g=x>160&&x<240&&u>0&&u<1;
+   const y=270+(u>0&&u<1?-Math.abs(Math.sin(u*(g?260:150)))*(g?5:2):0);pos(this.f,x,y,go?1.05:-1.05);
+   this.st.set(u>=1?'Sa\'i complete at Marwa: now shave or trim':u===0?'Start at Safa, facing the Ka\'bah':`Lap ${lap+1}: ${go?'Safa → Marwa':'Marwa → Safa'}${g?' · jog lightly':''}`);return lap;}},
+ travel:{ttl:'Makkah to Mina',dur:8000,cap:'On the 8th your group takes you from Makkah to Mina, about 7 km. You pray Dhuhr to the next Fajr there, in your tent.',
+  draw(){G('dw',[[0,'#3a0a26'],[.55,'#a24a5c'],[1,'#f2b77e']]);E('rect',{width:400,height:400,fill:'url(#dw)'});E('circle',{cx:300,cy:215,r:30,fill:'#ffe0a6',opacity:.9});
+   E('path',{d:'M0,230 L40,190 L80,215 L130,170 L190,220 L240,180 L300,222 L350,186 L400,214 L400,260 L0,260Z',fill:'#6e2342',opacity:.8});
+   G('gd',[[0,'#d8b98e'],[1,'#a77b52']]);E('rect',{y:250,width:400,height:150,fill:'url(#gd)'});
+   const k='#2a0d1c';E('rect',{x:46,y:150,width:22,height:102,fill:k});E('rect',{x:50,y:134,width:14,height:18,fill:k});E('path',{d:'M57,108 L60,134 L54,134Z',fill:k});E('circle',{cx:57,cy:162,r:6,fill:'#ffd98a'});
+   [[20,190],[90,180],[110,196]].forEach(([x,y])=>{E('rect',{x,y,width:7,height:252-y,fill:k});E('path',{d:`M${x},${y} L${x+3.5},${y-12} L${x+7},${y}Z`,fill:k});});E('rect',{x:0,y:222,width:140,height:32,fill:k});
+   T(70,280,'Makkah',{'font-size':14,'font-weight':600,fill:'#5c0b37'});
+   for(let rw=0;rw<4;rw++)for(let c=0;c<6;c++){const x=262+c*22-rw*6,y=262+rw*16;E('path',{d:`M${x-10},${y+8} L${x},${y-4} L${x+10},${y+8}Z`,fill:'#fbf8f2',stroke:'#d6cab4','stroke-width':.8});}
+   T(318,346,'Mina',{'font-size':14,'font-weight':600,fill:'#5c0b37'});
+   this.rd=E('path',{d:'M88,300 C150,372 200,250 262,318',fill:'none',stroke:'#4a2a38','stroke-width':15,'stroke-linecap':'round'});E('path',{d:'M88,300 C150,372 200,250 262,318',fill:'none',stroke:'#f4e6cc','stroke-width':2,'stroke-dasharray':'7 9'});
+   T(176,300,'≈ 7 km',{'font-size':12,'font-weight':600,fill:'#fff'});
+   this.bus=E('g',{});E('rect',{x:-17,y:-10,width:34,height:17,rx:4,fill:'#8a1353',stroke:'#fff','stroke-width':1.2},this.bus);E('rect',{x:-13,y:-7,width:26,height:5,rx:1.5,fill:'#f4e6cc'},this.bus);[-9,9].forEach(x=>E('circle',{cx:x,cy:8,r:3,fill:'#2a0d1c'},this.bus));
+   this.st=pill(30,'Morning of the 8th: re-enter ihram for Hajj');},
+  at(u){const L=this.rd.getTotalLength(),p=this.rd.getPointAtLength(u*L),q=this.rd.getPointAtLength(Math.min(L,u*L+2)),o=this.rd.getPointAtLength(Math.max(0,u*L-2));const ang=Math.atan2(q.y-o.y,q.x-o.x)*57.3;
+   this.bus.setAttribute('transform',`translate(${p.x.toFixed(1)},${(p.y-4).toFixed(1)}) rotate(${ang.toFixed(1)})`);
+   this.st.set(u>=1?'In Mina: Dhuhr, Asr, Maghrib, Isha & Fajr':u===0?'Morning of the 8th: re-enter ihram for Hajj':'On the way with your group, saying the Talbiyah');return 0;}},
+ arafah:{ttl:'Standing at Arafah',dur:11000,cap:'From midday to sunset on the 9th. Dhuhr and Asr are prayed together, then du\'a and dhikr until the sun goes down. Stay inside the boundary of Arafat.',
+  draw(){this.g=G('as',[[0,'#5f9fd3'],[1,'#f6e7c8']]);E('rect',{width:400,height:400,fill:'url(#as)'});
+   this.sun=E('circle',{r:22,fill:'#fff3c4'});this.glow=E('circle',{r:46,fill:'#fff3c4',opacity:.25});
+   E('path',{d:'M0,250 L50,214 L110,236 L160,206 L230,230 L290,200 L350,226 L400,210 L400,280 L0,280Z',fill:'#9a7a6a',opacity:.55});
+   G('pl',[[0,'#e6cfa6'],[1,'#c9a77a']]);E('rect',{y:268,width:400,height:132,fill:'url(#pl)'});
+   G('hl',[[0,'#b48a66'],[1,'#7d5539']]);E('path',{d:'M110,284 C150,232 172,196 200,192 C228,196 250,232 290,284Z',fill:'url(#hl)'});
+   E('rect',{x:196,y:150,width:8,height:44,rx:2,fill:'#fbf8f2'});T(200,140,'Jabal ar-Rahmah',{'font-size':11,'font-weight':600,fill:'#2a0d1c'});
+   const r=rng(11);for(let i=0;i<220;i++){let x=r()*400,y=286+r()*110;if(i<60){x=140+r()*120;y=284-r()*(80-Math.abs(x-200)*.9);if(y<200)continue;}E('circle',{cx:x,cy:y,r:1.5+r()*1.3,fill:'#fff',opacity:.9});}
+   for(let c=0;c<7;c++){const x=26+c*56;E('path',{d:`M${x-16},${380} L${x},${364} L${x+16},${380}Z`,fill:'#fbf8f2',stroke:'#d6cab4'});}
+   this.st=pill(30,'Midday: Dhuhr & Asr together');},
+  at(u){const s=this.g._s;s[0].setAttribute('stop-color',u<.7?mix('#5f9fd3','#7a3a6a',u/.7):mix('#7a3a6a','#2a0518',(u-.7)/.3));s[1].setAttribute('stop-color',u<.7?mix('#f6e7c8','#ffb27a',u/.7):mix('#ffb27a','#c2506a',(u-.7)/.3));
+   const a=u*Math.PI*.5,x=200+Math.sin(a)*165,y=70+(1-Math.cos(a))*200,c=mix('#fff3c4','#ff7a45',u);[this.sun,this.glow].forEach(e=>{e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('fill',c);});
+   this.st.set(u<.12?'Midday: Dhuhr & Asr together':u<.96?'Du\'a and dhikr, facing the qiblah':'Sunset: leave calmly for Muzdalifah');return 0;}},
+ stars:{ttl:'The night in Muzdalifah',dur:11000,cap:'Under the open sky: Maghrib and Isha together, rest, and pick up small pebbles. After Fajr, make du\'a until it is bright, then leave for Mina.',
+  draw(){G('ns',[[0,'#05010f'],[.7,'#2b0b3a'],[1,'#5c0b37']]);E('rect',{width:400,height:400,fill:'url(#ns)'});
+   G('dn',[[0,'#ff9a5c',.85],[1,'#ff9a5c',0]]);this.dawn=E('rect',{y:160,width:400,height:150,fill:'url(#dn)',opacity:0,transform:'rotate(180 200 235)'});
+   const r=rng(5);this.st_=[];for(let i=0;i<110;i++)this.st_.push({e:E('circle',{cx:r()*400,cy:r()*260,r:r()*1.5+.3,fill:'#fff'}),b:r()*.7+.3,p:r()*6});
+   E('circle',{cx:320,cy:70,r:17,fill:'#f4e6cc'});E('circle',{cx:328,cy:64,r:15,fill:'#0b0318'});
+   E('path',{d:'M0,290 Q120,260 220,284 T400,278 L400,400 L0,400Z',fill:'#3b0726'});E('path',{d:'M0,330 Q150,306 260,326 T400,320 L400,400 L0,400Z',fill:'#2a0518'});
+   for(let i=0;i<42;i++)E('ellipse',{cx:14+r()*372,cy:300+r()*78,rx:9,ry:3,fill:'#f4ece0',opacity:.85});
+   this.pb=[];for(let i=0;i<49;i++)this.pb.push(E('circle',{cx:150+(i%10)*10+r()*3,cy:372-Math.floor(i/10)*6,r:3,fill:'#a89f95',stroke:'#6d655d','stroke-width':.6,opacity:0}));
+   this.cnt=T(200,396,'',{'font-size':11,fill:'#f4e6cc'});this.st=pill(30,'After sunset: Maghrib & Isha together');},
+  at(u){this.st_.forEach(s=>s.e.setAttribute('opacity',(s.b*(.65+.35*Math.sin(u*50+s.p))*(1-Math.max(0,u-.75)*2.4)).toFixed(2)));
+   const n=Math.min(49,Math.floor(Math.max(0,u-.15)/.5*49));this.pb.forEach((p,i)=>p.setAttribute('opacity',i<n?1:0));this.cnt.textContent=n?`Pebbles collected: ${n}`:'';
+   this.dawn.setAttribute('opacity',Math.max(0,(u-.72)/.28));
+   this.st.set(u<.15?'After sunset: Maghrib & Isha together':u<.72?'Rest under the open sky, collect pebbles':'After Fajr: du\'a facing the qiblah, then leave');return 0;}},
+ jamarat:{ttl:'Stoning Jamrat al-Aqabah',unit:'Pebble',n:7,cap:'On the 10th, seven pebbles at the large pillar only, Jamrat al-Aqabah, saying "Allahu Akbar" with each. The Talbiyah stops with the first pebble.',
+  draw(){G('jb',[[0,'#7a1a4c'],[1,'#2a0518']]);E('rect',{width:400,height:400,fill:'url(#jb)'});
+   for(let k=0;k<4;k++)E('rect',{x:0,y:40+k*55,width:400,height:3,fill:'#f4e6cc',opacity:.06});
+   G('jf',[[0,'#efe7da'],[1,'#cbbfa9']]);E('rect',{y:300,width:400,height:100,fill:'url(#jf)'});
+   E('ellipse',{cx:250,cy:305,rx:130,ry:26,fill:'#b7a98f',stroke:'#9d8f75','stroke-width':3});
+   G('jw',[[0,'#f5efe4'],[1,'#c4b79f']],{h:1});E('path',{d:'M218,96 L282,96 L290,306 L210,306Z',fill:'url(#jw)'});E('rect',{x:214,y:88,width:72,height:10,rx:3,fill:'#e2d8c6'});
+   T(250,356,'Jamrat al-Aqabah',{'font-size':13,'font-weight':600,fill:'#5c0b37'});
+   this.pile=[];const r=rng(9);for(let i=0;i<7;i++)this.pile.push(E('circle',{cx:226+r()*48,cy:300+r()*10,r:3,fill:'#8f877e',opacity:0}));
+   this.f=fig();pos(this.f,86,318,1.15);this.p=E('circle',{r:4,fill:'#a89f95',stroke:'#fff','stroke-width':1});
+   this.ak=T(250,60,'',{'font-size':24,'font-weight':700,fill:'#ffd98a'});this.st=pill(386,'Seven pebbles, one at a time');},
+  at(u){const f=u*7,i=Math.min(7,Math.floor(f)),a=f%1,fly=u>0&&u<1;const x=98+a*140,y=272+(300-272)*a-Math.sin(a*Math.PI)*120;
+   this.p.setAttribute('cx',x);this.p.setAttribute('cy',y);this.p.setAttribute('opacity',fly&&a<.97?1:0);
+   this.pile.forEach((p,k)=>p.setAttribute('opacity',k<i?1:0));const ak=fly&&a>.72;this.ak.textContent=ak||u>=1?'اللّٰهُ أَكْبَر':'';this.ak.setAttribute('font-family','Amiri,serif');
+   this.st.set(u>=1?'Done: next, Qurbani, then shave or trim':u===0?'Seven pebbles, one at a time':'Pebble '+(i+1)+' · "Allahu Akbar"');return i;}},
+ jamarat3:{ttl:'All three Jamarat',unit:'Pebble',n:21,cap:'11th–13th, after midday: the small, middle and large pillars in order, seven pebbles each. Step aside and make du\'a after the first two.',
+  draw(){G('jb',[[0,'#7a1a4c'],[1,'#2a0518']]);E('rect',{width:400,height:400,fill:'url(#jb)'});
+   G('jf',[[0,'#efe7da'],[1,'#cbbfa9']]);E('rect',{y:296,width:400,height:104,fill:'url(#jf)'});G('jw',[[0,'#f5efe4'],[1,'#c4b79f']],{h:1});
+   this.X=[78,200,322];this.W=[['Small',110],['Middle',135],['Large',165]].map(([n,h],k)=>{const x=this.X[k];E('ellipse',{cx:x,cy:300,rx:52,ry:13,fill:'#b7a98f',stroke:'#9d8f75','stroke-width':2});const w=E('path',{d:`M${x-16},${300-h} L${x+16},${300-h} L${x+20},300 L${x-20},300Z`,fill:'url(#jw)',stroke:'#ffd98a','stroke-width':0});T(x,330,n,{'font-size':13,'font-weight':600,fill:'#5c0b37'});return w;});
+   this.f=fig();this.p=E('circle',{r:3.5,fill:'#a89f95',stroke:'#fff','stroke-width':1});this.st=pill(30,'Start at the small pillar');this.ak=T(200,72,'',{'font-size':16,fill:'#ffd98a','font-weight':600});},
+  at(u){const f=u*21,i=Math.min(21,Math.floor(f)),a=f%1,pi=Math.min(2,Math.floor(Math.min(20.999,f)/7)),px=this.X[pi],fly=u>0&&u<1;
+   this.W.forEach((w,k)=>w.setAttribute('stroke-width',k===pi&&fly?3:0));pos(this.f,px-50,384,.95);
+   const x=px-44+a*44,y=350-a*55-Math.sin(a*Math.PI)*80;this.p.setAttribute('cx',x);this.p.setAttribute('cy',y);this.p.setAttribute('opacity',fly&&a<.95?1:0);
+   const du=fly&&i%7===6&&a>.5&&pi<2;this.ak.textContent=fly?(du?'':'Allahu Akbar'):'';
+   this.st.set(u>=1?'Done for today, alhamdulillah':u===0?'Start at the small pillar':du?'Step aside, face the qiblah and make du\'a':['Small','Middle','Large'][pi]+' pillar · pebble '+(i%7+1)+' of 7');return i;}},
 };
-DEMOS.travel.line=function(ns){el('path',{d:'M60,250 Q200,120 340,250',fill:'none',stroke:'#f4e6cc','stroke-width':4,'stroke-dasharray':'2 10','stroke-linecap':'round'});ns.forEach((n,i)=>{const x=i?340:60;el('circle',{cx:x,cy:250,r:12,fill:'#c9a35c'});const t=el('text',{x,y:290,fill:'#fff','text-anchor':'middle','font-size':16});t.textContent=n;});this.p=el('circle',{cx:60,cy:250,r:9,fill:'#fff'});};
-DEMOS.travel.mv=function(u){const x=(1-u)**2*60+2*(1-u)*u*200+u*u*340,y=(1-u)**2*250+2*(1-u)*u*120+u*u*250;this.p.setAttribute('cx',x);this.p.setAttribute('cy',y);return 0;};
-function setupDemo(k){cancelAnimationFrame(anim);anim=null;svg.innerHTML='';demo=DEMOS[k];demo.draw();demo.at(0);cap.textContent=demo.cap;cnt.textContent=demo.unit?`${demo.unit} 0 of ${demo.n}`:'';play.textContent='Play demo';}
-play.onclick=()=>{if(anim){cancelAnimationFrame(anim);anim=null;play.textContent='Play demo';return;}const dur=demo.n>1?Math.min(20000,demo.n*1800):7000;const t0=performance.now();play.textContent='Pause';
- const f=now=>{const u=Math.min(1,(now-t0)/dur);const i=demo.at(u);if(demo.unit)cnt.textContent=`${demo.unit} ${Math.min(demo.n,i+(u>=1?0:1))} of ${demo.n}`;if(u<1)anim=requestAnimationFrame(f);else{anim=null;play.textContent='Replay';if(demo.unit)cnt.textContent=`${demo.unit} ${demo.n} of ${demo.n} ✓`;}};anim=requestAnimationFrame(f);};
+function setPips(n){pips.innerHTML='';if(!n||n<2)return;for(let k=0;k<n;k++){if(k&&k%7===0)pips.appendChild(Object.assign(document.createElement('span'),{className:'g'}));pips.appendChild(document.createElement('i'));}}
+function fillPips(v){[...pips.querySelectorAll('i')].forEach((p,k)=>p.classList.toggle('f',k<v));}
+function setBtn(s){$('#dplbl').textContent=s;$('#dpico').setAttribute('d',s==='Pause'?'M7 5h4v14H7zM13 5h4v14h-4z':s==='Replay'?'M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z':'M8 5.5v13l11-6.5z');}
+function setupDemo(k){cancelAnimationFrame(anim);anim=null;svg.innerHTML='';defs=E('defs',{});demo=DEMOS[k];demo.draw();demo.at(0);cap.textContent=demo.cap;$('#dttl').textContent=demo.ttl;bari.style.width='0%';
+ upos=0;setPips(demo.unit?demo.n:0);cnt.textContent=demo.unit?`${demo.unit} 0 of ${demo.n}`:'';setBtn('Play demo');}
+let upos=0;function startDemo(from){cancelAnimationFrame(anim);from=from||0;const dur=demo.dur||Math.min(21000,demo.n*2200);const t0=performance.now()-from*dur;setBtn('Pause');
+ const f=now=>{const u=Math.min(1,(now-t0)/dur);upos=u;const i=demo.at(u);bari.style.width=(u*100)+'%';if(demo.unit){const v=u>=1?demo.n:Math.min(demo.n,i+1);cnt.textContent=`${demo.unit} ${v} of ${demo.n}${u>=1?' ✓':''}`;fillPips(u>=1?demo.n:i);}
+  if(u<1)anim=requestAnimationFrame(f);else{anim=null;setBtn('Replay');}};anim=requestAnimationFrame(f);}
+function __demoAt(u){demo.at(u);}
+play.onclick=()=>{if(anim){cancelAnimationFrame(anim);anim=null;setBtn('Resume');return;}startDemo(upos>0&&upos<1?upos:0);};
 pick(Math.min(STEPS.length-1,store.step|0),false);
 // map pins focus journey
 PLACES.forEach(p=>p.el.addEventListener('dblclick',()=>{const i=STEPS.findIndex(s=>s.place===p.id);if(i>=0){pick(i,true);location.hash='journey';}}));
