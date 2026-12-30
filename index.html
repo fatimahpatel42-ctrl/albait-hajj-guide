@@ -102,7 +102,8 @@ body.lock{overflow:hidden}
 <style>
 #journey{padding:80px 0;background:var(--sand)}
 .lead{max-width:62ch;color:#5a3a48;font-size:17px}
-#tl{position:relative;margin-top:26px}
+#tl{display:none}
+.jsel{position:relative;display:flex;width:fit-content;max-width:100%;align-items:center;margin-top:24px}.jsel select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 42px 0 16px;border-radius:999px;border:0;background:var(--mag);color:#fff;font:600 14px Poppins,sans-serif;cursor:pointer;max-width:100%}.jsel::after{content:'';position:absolute;right:17px;top:50%;width:8px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 #days{display:flex;overflow-x:auto;scrollbar-width:none;padding:6px 8px 10px;position:relative;scroll-snap-type:x proximity}
 #days::-webkit-scrollbar{display:none}
 #days button{flex:none;width:172px;border:0;background:none;text-align:left;padding:0 16px 0 0;position:relative;scroll-snap-align:start;color:var(--ink)}
@@ -123,7 +124,7 @@ body.lock{overflow:hidden}
 #tl::before,#tl::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
 #tl::before{left:0;background:linear-gradient(90deg,var(--sand),transparent)}#tl::after{right:0;background:linear-gradient(270deg,var(--sand),transparent)}
 #tl.l::before,#tl.r::after{opacity:1}
-#step{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:32px;margin-top:20px;background:#fff;border-radius:30px;padding:32px;box-shadow:0 1px 0 var(--line),0 24px 60px -30px rgba(92,11,55,.25)}
+#step{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:32px;margin-top:16px;background:#fff;border-radius:30px;padding:32px;box-shadow:0 1px 0 var(--line),0 24px 60px -30px rgba(92,11,55,.25)}
 #stxt{animation:fadeUp .4s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -183,6 +184,7 @@ button.chip{cursor:pointer}button.chip:hover{box-shadow:inset 0 0 0 1px var(--go
  <h2>Your journey, day by day</h2>
  <p class="lead">Most pilgrims travelling from the UK perform Hajj al-Tamattu': Umrah first, then Hajj from the 8th of Dhul Hijjah. Pick a stage to see what to do, why we do it, and a live demo.</p>
  <div id="tl"><button class="tla pv" id="tlp" aria-label="Earlier steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div id="days" role="tablist"></div><button class="tla nx" id="tln" aria-label="Later steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <label class="jsel" id="jsel"><select aria-label="Jump to step"></select></label>
  <div id="step"><div id="stxt"></div>
   <div id="demo"><div class="dhd"><span class="live"></span><span>Live demo</span><b id="dttl"></b></div>
    <div class="stage"><svg id="dsvg" viewBox="0 0 400 400" role="img" aria-label="Ritual demo"></svg></div>
@@ -553,15 +555,16 @@ let cur=0;
 function pick(i,user){cur=i;[...dEl.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);b.setAttribute('aria-selected',j===i);b.querySelector('i').textContent=j<i?'✓':j+1;});
  const s=STEPS[i],du=DUAS.find(d=>d.id===s.dua),pv=STEPS[i-1],nx=STEPS[i+1];
  const t=$('#stxt');t.style.animation='none';void t.offsetWidth;t.style.animation='';
- t.innerHTML=`<div class="chips"><span class="chip">${IC.clock}${esc(s.when)}</span><button class="chip" data-place="${s.place}" title="Show on the map">${IC.pin}${esc(PLACE_NAME[s.place]||'')}</button></div>
- <div class="sh"><span class="num">STEP ${String(i+1).padStart(2,'0')}</span></div><h3>${esc(s.t)}</h3>
+ $('#jsel select').value=i;t.innerHTML=`<div class="chips"><span class="chip">${IC.clock}${esc(s.when)}</span><button class="chip" data-place="${s.place}" title="Show on the map">${IC.pin}${esc(PLACE_NAME[s.place]||'')}</button></div>
+ <h3>${esc(s.t)}</h3>
  <ol class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>
  <div class="why"><div class="wi">${IC.heart}</div><div><b>Why we do it</b><p>${esc(s.why)}</p></div></div>`+
  (du?`<div class="duac"><div class="dh"><span>Du'a · ${esc(du.t)}</span><button class="cp" data-id="${du.id}">${IC.copy}<span>Copy</span></button></div><div class="ar">${du.ar}</div><div class="tr">${esc(du.tl)}</div><div class="en">${esc(du.en)}</div><div class="src">${esc(du.src)}</div></div>`:'')+
  `<div class="snav"><button class="sb" data-go="${i-1}" ${pv?'':'disabled'}>${IC.l}<span><small>Previous</small>${pv?esc(pv.t):'This is the first step'}</span></button><button class="sb nx" data-go="${i+1}" ${nx?'':'disabled'}><span><small>${nx?'Next step':'Hajj complete'}</small>${nx?esc(nx.t):'Hajj mabrur, in sha Allah'}</span>${IC.r}</button></div>`;
- const b=dEl.children[i];dEl.scrollTo({left:b.offsetLeft-(dEl.clientWidth-b.offsetWidth)/2,behavior:user?'smooth':'auto'});setTimeout(edge,350);
+ 
  store.step=i;save();setupDemo(s.demo);
  if(user&&!matchMedia('(prefers-reduced-motion: reduce)').matches)startDemo();}
+$('#jsel select').innerHTML=STEPS.map((x,j)=>`<option value="${j}">Step ${j+1} of ${STEPS.length} · ${esc(x.t)}</option>`).join('');$('#jsel select').onchange=e=>pick(+e.target.value,true);
 $('#stxt').addEventListener('click',async e=>{const go=e.target.closest('[data-go]');if(go&&!go.disabled){pick(+go.dataset.go,true);const r=$('#step').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('#tl').scrollIntoView({behavior:'smooth',block:'start'});return;}
  const pl=e.target.closest('[data-place]');if(pl){showPlace(pl.dataset.place);$('#map').scrollIntoView({behavior:'smooth'});return;}
  const cp=e.target.closest('.cp');if(cp){const d=DUAS.find(x=>x.id===cp.dataset.id);const sp=cp.querySelector('span');try{await navigator.clipboard.writeText(`${d.ar}\n${d.tl}\n${d.en}`);sp.textContent='Copied';}catch(_){sp.textContent='Copy blocked';}setTimeout(()=>sp.textContent='Copy',1600);}});
