@@ -414,13 +414,13 @@ function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.for
  const nav=$('#nav'),btn=$('#nmenu');$('#nlinks').innerHTML=NAVS.map(n=>`<a href="#${n[0]}" data-s="${n[0]}">${esc(n[2])}</a>`).join('');
  $('#ngrid').innerHTML=NAVS.map(n=>`<a class="it" href="#${n[0]}" data-s="${n[0]}"><span>${n[1]}</span><div>${esc(n[2])}<small>${esc(n[3])}</small></div></a>`).join('');
  const close=()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false');};
- btn.onclick=()=>{upd();const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);};
+ btn.onclick=()=>{navUpd();const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);};
  $('#npanel').addEventListener('click',e=>{if(e.target.closest('a'))close();});
  addEventListener('keydown',e=>{if(e.key==='Escape')close();});document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))close();});
  const secs=NAVS.map(n=>document.getElementById(n[0])).filter(Boolean),all=[...document.querySelectorAll('nav [data-s]')];
- let tick=false;function upd(){{tick=false;const y=scrollY+innerHeight*0.35;let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top+scrollY<=y)cur=s.id;});
+ let tick=false;function navUpd(){tick=false;const y=scrollY+innerHeight*0.35;let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top+scrollY<=y)cur=s.id;});
   all.forEach(a=>a.classList.toggle('on',a.dataset.s===cur));const h=document.documentElement.scrollHeight-innerHeight;$('#nprog').style.width=(h>0?scrollY/h*100:0)+'%';}
- addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();})();
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(navUpd);}},{passive:true});addEventListener('resize',navUpd);navUpd();})();
 /* ---------- 3D MAP ---------- */
 (function(){
  if(!window.THREE){$('#maphint').textContent='3D map unavailable; tap a place name below.';return;}
