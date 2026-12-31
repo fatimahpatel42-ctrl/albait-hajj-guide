@@ -132,7 +132,7 @@ body.lock{overflow:hidden}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--mag);font-weight:600;text-decoration:none;white-space:nowrap}.more::after{content:'→'}
 /* entry cards */
 #start{background:#fff}
-.entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.entry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}@media(max-width:1000px) and (min-width:761px){.entry{grid-template-columns:1fr 1fr}}
 .ecard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;padding:28px;isolation:isolate}
 .ecard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s ease}.ecard:hover img{transform:scale(1.05)}
 .ecard::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(42,5,24,.85))}
@@ -176,7 +176,7 @@ body.lock{overflow:hidden}
 .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tool{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:22px;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s;min-height:170px}
 .tool:hover{transform:translateY(-3px);background:#fff;box-shadow:0 20px 40px -24px rgba(92,11,55,.35),inset 0 0 0 1px var(--line)}
-.tool span{font-size:28px;line-height:1}.tool b{font-family:Cairo,sans-serif;font-size:20px;font-weight:600;margin-top:8px}.tool small{color:#6a4a58;font-size:14px;line-height:1.45}
+.tool .ti{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#f8ebf2;color:var(--mag)}.tool .ti svg{width:24px;height:24px}.tool:hover .ti{background:var(--mag);color:#fff}.tool b{font-family:Cairo,sans-serif;font-size:20px;font-weight:600;margin-top:8px}.tool small{color:#6a4a58;font-size:14px;line-height:1.45}
 .tool.new{position:relative}.tool.new::after{content:'New';position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--mag);color:#fff;padding:3px 9px;border-radius:999px}
 .topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
 .topics p{margin:0 8px 0 0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
@@ -194,20 +194,22 @@ body.lock{overflow:hidden}
   <div class="talb" lang="ar">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</div>
   <h1>Hajj. Beautifully Guided.</h1>
   <p class="sub">From your first Nusuk registration to your last pebble at the Jamarat, our team, scholars and guides walk every step of Hajj with you.</p>
-  <div class="btns"><a class="btn" href="https://albaitonnusuk.com/en/register" target="_blank" rel="noopener">Register for Hajj 2027</a><a class="btn o" href="#packages">Find your package</a><a class="btn o" href="#learn">Start learning</a></div>
-  <div class="cd" id="cd" aria-live="off"><div class="cdl"><b>Hajj 1448 begins in</b><small>Expected Fri 14 May 2027 · subject to moon sighting</small></div><div class="cdn"><span><i id="cdd">–</i>days</span><span><i id="cdh">–</i>hrs</span><span><i id="cdm">–</i>mins</span><span><i id="cds">–</i>secs</span></div></div>
- </div>
- <div class="w"><div class="hstats"><div><b>120+</b>countries served</div><div><b>4.9</b>Google rating</div><div><b>40+</b>years of Hajj service</div><div><b>3M+</b>pilgrims served</div></div></div>
+  <div class="btns"><a class="btn" href="https://albaitonnusuk.com/en/register" target="_blank" rel="noopener">Register for Hajj 2027</a><a class="btn o" href="#packages">Find your package</a><a class="btn o" href="#learn">Learn Hajj</a></div>
 </header>
 
 <section id="start" class="sec"><div class="w">
  <div class="shead"><div><h2>Where would you like to begin?</h2><p class="lead">Book your Hajj with a team that has served pilgrims for over 40 years, or start learning the rites today.</p></div></div>
  <div class="entry">
   <a class="ecard" href="#hajj"><img src="https://albaitonnusuk.com/home/register/register.png" alt="Pilgrims in ihram on the hills above Makkah" loading="lazy"><small>Hajj with us</small><h3>Your path to Hajj 2027</h3><p>Seminars before you book, scholars who travel with your group, and our team waiting for you on arrival.</p><span class="go">How it works</span></a>
+  <a class="ecard" href="#packages"><img src="https://albaitonnusuk.com/home/register/learn.png" alt="" loading="lazy"><small>Package explorer</small><h3>Find your package</h3><p>Choose how many days, then compare hotels, dates and prices.</p><span class="go">Explore packages</span></a>
   <a class="ecard" href="#learn"><img src="https://albaitonnusuk.com/home/register/dive-into-hajj.jpg" alt="" loading="lazy"><small>Get learning</small><h3>Learn Hajj, step by step</h3><p>A 3D map, live ritual demos, du'as with audio, a prep course, quizzes, kids' games and an AI guide.</p><span class="go">Explore the guide</span></a>
  </div>
 </div></section>
 
+<section id="homelearn" class="sec"><div class="w">
+ <div class="shead"><div><h2>Learn Hajj before you go</h2><p class="lead">Interactive tools built for Al Bait guests. Free for everyone.</p></div><a class="more" href="#learn">See all tools</a></div>
+ <div class="hl4" id="hl4"></div>
+</div></section>
 <section id="hajj" class="sec"><div class="w">
  <div class="shead"><div><h2>Every step of the way</h2><p class="lead">We take care of the details so you can focus on worship, from planning to the moment you return home.</p></div><a class="more" href="https://albaitonnusuk.com/en/go-hajj" target="_blank" rel="noopener">More about Hajj with us</a></div>
  <div class="serv">
@@ -233,21 +235,44 @@ body.lock{overflow:hidden}
  </div>
 </div></section>
 
+<style>
+#learnhead{background:linear-gradient(160deg,var(--deep),#7a1450);color:#fff;padding:38px 0 0;position:relative}
+#learnhead h1{font-family:Cairo,sans-serif;font-weight:300;font-size:clamp(34px,5vw,56px);margin:0}#learnhead p{margin:4px 0 20px;color:#f1d9e6;max-width:60ch}
+.ltabs{position:sticky;top:72px;z-index:30;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(92,11,55,.35)}
+.ltabs .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}.ltabs .w::-webkit-scrollbar{display:none}
+.ltabs a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
+.ltabs a svg{width:18px;height:18px;color:var(--mag)}.ltabs a:hover{background:var(--sand)}
+.ltabs a.on{background:var(--mag);color:#fff}.ltabs a.on svg{color:#fff}
+@media(max-width:600px){.ltabs{top:66px}}
+#learnnext{background:var(--sand);padding:0 0 64px}
+#learnnext .w{display:flex;gap:12px}
+#learnnext a{flex:1;display:flex;flex-direction:column;gap:2px;padding:18px 22px;border-radius:18px;text-decoration:none;color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+#learnnext a small{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#9a7a86}#learnnext a b{font-family:Cairo,sans-serif;font-size:20px;font-weight:600}
+#learnnext a.nx{background:var(--mag);color:#fff;text-align:right;box-shadow:none}#learnnext a.nx small{color:#f1c9dc}
+#learnnext a[hidden]{display:none}
+.page-hidden{display:none!important}
+#homelearn{background:var(--sand)}
+.hl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.hl4{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section id="learnhead"><div class="w"><h1>Learn Hajj</h1><p>Everything you need to understand and prepare for Hajj. Pick a tool below.</p></div>
+ </section>
+<nav class="ltabs" id="ltabsbar" aria-label="Learn Hajj"><div class="w" id="ltabs"></div></nav>
 <section id="learn" class="sec"><div class="w">
- <div class="shead"><div><span class="eyebrow">Resources</span><h2>Learn Hajj</h2><p class="lead">Everything you need to understand and prepare for Hajj, in one place. Start anywhere.</p></div><a class="more" href="https://albaitonnusuk.com/en/faq" target="_blank" rel="noopener">Frequently asked questions</a></div>
+ <div class="shead"><div><span class="eyebrow">Resources</span><h2>All tools</h2><p class="lead">Interactive tools to learn every rite, plus Al Bait&#39;s own guides and apps.</p></div><a class="more" href="https://albaitonnusuk.com/en/faq" target="_blank" rel="noopener">Frequently asked questions</a></div>
  <div class="tools">
-  <a class="tool new" href="#map"><span>🗺️</span><b>3D map</b><small>Fly from Makkah to Arafat and tap each place to learn its story.</small></a>
-  <a class="tool new" href="#journey"><span>🧭</span><b>Day by day</b><small>Every rite with an animated demo, the reason behind it and its du'a.</small></a>
-  <a class="tool new" href="#duas"><span>🤲</span><b>Du'as with audio</b><small>Arabic, transliteration and meaning, with a Listen button.</small></a>
-  <a class="tool new" href="#prep"><span>✅</span><b>Prep course</b><small>Six modules to tick off in the months before you fly.</small></a>
-  <a class="tool new" href="#quiz"><span>🏆</span><b>Hajj quiz</b><small>Four levels, from first steps to the stories behind each rite.</small></a>
-  <a class="tool new" href="#kids"><span>🧒</span><b>Little Pilgrims</b><small>Six games for children, with a certificate to print.</small></a>
-  <a class="tool new" href="#guide"><span>💬</span><b>Ask the guide</b><small>An AI guide for your questions, in any language.</small></a>
-  <a class="tool" href="https://albaitonnusuk.com/en/jamarat-simulator" target="_blank" rel="noopener"><span>🪨</span><b>Jamarat simulator</b><small>Preview the bridge, find quieter routes and practise.</small></a>
-  <a class="tool" href="https://albaitonnusuk.com/en/photo-convertor" target="_blank" rel="noopener"><span>🪪</span><b>Nusuk photo convertor</b><small>Resize your photo to Nusuk's 480×640 white-background format.</small></a>
-  <a class="tool" href="https://albaitonnusuk.com/en/rafiq-app" target="_blank" rel="noopener"><span>📱</span><b>Rafiq app</b><small>Your Hajj companion for guidance, navigation and support.</small></a>
-  <a class="tool" href="#types"><span>🕋</span><b>Types of Hajj</b><small>Tamattu', Qiran and Ifrad, side by side.</small></a>
-  <a class="tool" href="#events"><span>🎥</span><b>Webinars</b><small>Live sessions and recordings on Nusuk and packages.</small></a>
+  <a class="tool" href="#map"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><b>3D map</b><small>Fly from Makkah to Arafat and tap each place to learn its story.</small></a>
+  <a class="tool" href="#journey"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i><b>Day by day</b><small>Every rite with an animated demo, the reason behind it and its du'a.</small></a>
+  <a class="tool" href="#duas"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></i><b>Du'as with audio</b><small>Arabic, transliteration and meaning, with a Listen button.</small></a>
+  <a class="tool" href="#prep"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 2 2 4-4M8 16h8"/></svg></i><b>Prep course</b><small>Six modules to tick off in the months before you fly.</small></a>
+  <a class="tool" href="#quiz"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></svg></i><b>Hajj quiz</b><small>Four levels, from first steps to the stories behind each rite.</small></a>
+  <a class="tool" href="#kids"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M9 14l3 3 3-3"/></svg></i><b>Little Pilgrims</b><small>Six games for children, with a certificate to print.</small></a>
+  <a class="tool" href="#guide"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></i><b>Ask the guide</b><small>An AI guide for your questions, in any language.</small></a>
+  <a class="tool" href="https://albaitonnusuk.com/en/jamarat-simulator" target="_blank" rel="noopener"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="3"/><circle cx="15" cy="13" r="4"/><circle cx="11" cy="8" r="2.5"/></svg></i><b>Jamarat simulator</b><small>Preview the bridge, find quieter routes and practise.</small></a>
+  <a class="tool" href="https://albaitonnusuk.com/en/photo-convertor" target="_blank" rel="noopener"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 14h4"/></svg></i><b>Nusuk photo convertor</b><small>Resize your photo to Nusuk's 480×640 white-background format.</small></a>
+  <a class="tool" href="https://albaitonnusuk.com/en/rafiq-app" target="_blank" rel="noopener"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></i><b>Rafiq app</b><small>Your Hajj companion for guidance, navigation and support.</small></a>
+  <a class="tool" href="#types"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9M4 11l8 4 8-4"/></svg></i><b>Types of Hajj</b><small>Tamattu', Qiran and Ifrad, side by side.</small></a>
+  <a class="tool" href="#events"><i class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></i><b>Webinars</b><small>Live sessions and recordings on Nusuk and packages.</small></a>
  </div>
  <div class="topics"><p>Guides by topic</p>
   <a href="https://albaitonnusuk.com/en/learn-hajj/categories/before-travel" target="_blank" rel="noopener">Before travel</a><a href="https://albaitonnusuk.com/en/learn-hajj/categories/on-arrival" target="_blank" rel="noopener">On arrival</a><a href="https://albaitonnusuk.com/en/learn-hajj/categories/health" target="_blank" rel="noopener">Health</a><a href="https://albaitonnusuk.com/en/learn-hajj/categories/rituals" target="_blank" rel="noopener">Rituals</a><a href="https://albaitonnusuk.com/en/learn-hajj/categories/hotels" target="_blank" rel="noopener">Hotels</a><a href="https://albaitonnusuk.com/en/learn-hajj/categories/nusuk" target="_blank" rel="noopener">Nusuk</a>
@@ -580,7 +605,7 @@ footer .fcta h2{color:#fff;margin:6px 0 8px;max-width:16ch}footer .fcta p{color:
 .fsoc{display:flex;gap:16px}.fsoc a{display:inline-flex!important;padding:0!important;opacity:.85}.fsoc svg{width:20px;height:20px}
 .fbot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding-top:20px;border-top:1px solid rgba(244,230,204,.15);font-size:12.5px;color:#d9b3c6}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.eyebrow{display:none!important;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 .eyebrow::before{content:'';width:26px;height:2px;border-radius:2px;background:currentColor}.eyebrow.light{color:#ffd98a}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
@@ -641,6 +666,7 @@ footer p{margin:0}
 .cinfo a{color:#fff}.cinfo div{padding:10px 0;border-bottom:1px solid rgba(244,230,204,.12)}.cinfo div:last-child{border:0}.cinfo small{display:block;color:#ffd98a;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 @media(max-width:860px){#contact .w{grid-template-columns:1fr}#contact .cbg{opacity:.25}}
 </style>
+<section id="learnnext"><div class="w"><a id="lprev" href="#learn"><small>Previous</small><b></b></a><a id="lnext" class="nx" href="#learn"><small>Next</small><b></b></a></div></section>
 <section id="events" class="sec"><div class="w">
  <div class="shead"><div><span class="eyebrow">Events</span><h2>Webinars &amp; live sessions</h2><p class="lead">Join a live session before Nusuk sales open, or catch up on recordings any time.</p></div><a class="more" href="https://albaitonnusuk.com/en/events" target="_blank" rel="noopener">All events</a></div>
  <div class="evup">
@@ -649,21 +675,6 @@ footer p{margin:0}
   <a class="evc" href="https://tinyurl.com/nhy5up5w" target="_blank" rel="noopener"><span class="tag"><i></i>Upcoming · France</span><b>Your Hajj Sales Day Game Plan</b><small>The same session in French, online.</small><em>S'inscrire →</em></a>
  </div>
  <div class="evrec" id="evrec"></div>
-</div></section>
-
-<section id="highlights" class="sec"><div class="w">
- <div class="shead"><div><span class="eyebrow light">Highlights · Hajj 2026</span><h2>Discover the blessings</h2><p class="lead">Moments from last season, from arrival in Madinah to the last farewell in Makkah.</p></div><a class="more" style="color:#ffd98a" href="https://albaitonnusuk.com/en/experience-hajj" target="_blank" rel="noopener">Experience now</a></div>
- <div class="hl"><div class="hlimg"><img src="https://albaitonnusuk.com/home/gallery/26.png" alt="Guests being welcomed during Hajj" loading="lazy"><span>Guests being welcomed during Hajj 2026</span></div>
-  <div class="hlst"><div><b>~9,000</b><p>pilgrims moved between Mina and Muzdalifah in under six hours.</p></div><div><b>40+</b><p>nationalities travelled with us this season.</p></div><div><b>4.9★</b><p>average from verified Google reviews. <a href="https://albaitonnusuk.com/en/experience-hajj" target="_blank" rel="noopener">Read guest stories</a></p></div></div></div>
-</div></section>
-
-<section id="people" class="sec"><div class="w">
- <div class="shead"><div><span class="eyebrow">Our people</span><h2>Scholars, guides &amp; representatives</h2><p class="lead">Scholars travel with our groups to guide you through each rite, and local representatives support you at home before you fly.</p></div></div>
- <div class="ppl">
-  <a class="pcard" href="https://albaitonnusuk.com/en/scholars-guides" target="_blank" rel="noopener"><img src="https://albaitonnusuk.com/home/team/guides.png" alt="An Al Bait Guests scholar" loading="lazy"><div><h3>Scholars &amp; guides</h3><p>View all →</p></div></a>
-  <a class="pcard" href="https://albaitonnusuk.com/en/representatives" target="_blank" rel="noopener"><img src="https://albaitonnusuk.com/home/team/representative.webp" alt="An Al Bait Guests representative" loading="lazy"><div><h3>Local representatives</h3><p>View all →</p></div></a>
- </div>
- <div class="schol" id="schol"></div>
 </div></section>
 
 <section id="about" class="sec"><div class="w">
@@ -687,6 +698,21 @@ footer p{margin:0}
   <div><span>🏛️</span><div><b>Best Pavilion, Hajj Conference and Exhibition</b><small>Ministry of Hajj and Umrah · 2025</small></div></div>
   <div><span>✨</span><div><b>"Labbaytum" Award, International Pilgrims</b><small>Ministry of Hajj and Umrah · 2025</small></div></div>
  </div>
+</div></section>
+
+<section id="people" class="sec"><div class="w">
+ <div class="shead"><div><span class="eyebrow">Our people</span><h2>Scholars, guides &amp; representatives</h2><p class="lead">Scholars travel with our groups to guide you through each rite, and local representatives support you at home before you fly.</p></div></div>
+ <div class="ppl">
+  <a class="pcard" href="https://albaitonnusuk.com/en/scholars-guides" target="_blank" rel="noopener"><img src="https://albaitonnusuk.com/home/team/guides.png" alt="An Al Bait Guests scholar" loading="lazy"><div><h3>Scholars &amp; guides</h3><p>View all →</p></div></a>
+  <a class="pcard" href="https://albaitonnusuk.com/en/representatives" target="_blank" rel="noopener"><img src="https://albaitonnusuk.com/home/team/representative.webp" alt="An Al Bait Guests representative" loading="lazy"><div><h3>Local representatives</h3><p>View all →</p></div></a>
+ </div>
+ <div class="schol" id="schol"></div>
+</div></section>
+
+<section id="highlights" class="sec"><div class="w">
+ <div class="shead"><div><span class="eyebrow light">Highlights · Hajj 2026</span><h2>Discover the blessings</h2><p class="lead">Moments from last season, from arrival in Madinah to the last farewell in Makkah.</p></div><a class="more" style="color:#ffd98a" href="https://albaitonnusuk.com/en/experience-hajj" target="_blank" rel="noopener">Experience now</a></div>
+ <div class="hl"><div class="hlimg"><img src="https://albaitonnusuk.com/home/gallery/26.png" alt="Guests being welcomed during Hajj" loading="lazy"><span>Guests being welcomed during Hajj 2026</span></div>
+  <div class="hlst"><div><b>~9,000</b><p>pilgrims moved between Mina and Muzdalifah in under six hours.</p></div><div><b>40+</b><p>nationalities travelled with us this season.</p></div><div><b>4.9★</b><p>average from verified Google reviews. <a href="https://albaitonnusuk.com/en/experience-hajj" target="_blank" rel="noopener">Read guest stories</a></p></div></div></div>
 </div></section>
 
 <section id="contact" class="sec"><div class="cbg" role="img" aria-label="A pilgrim in ihram raising his hands in du'a"></div><div class="w">
@@ -734,24 +760,46 @@ function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.for
  pl.querySelector('h3').textContent=p.name;pl.querySelector('.d').textContent=p.days;pl.querySelector('.b').innerHTML=p.b;pl.style.display='block';flyTo&&flyTo(p);}
 
 /* ---------- NAV ---------- */
-(function(){const TOP=[['about','About us'],['people','Our people'],['hajj','Hajj with us'],['packages','Package explorer'],['learn','Resources'],['events','Events'],['highlights','Highlights']];
- const SUB=[['map','3D map'],['journey','Day by day'],['types','Types of Hajj'],['duas','Du\'as with audio'],['prep','Prep course'],['quiz','Quiz'],['kids','Kids'],['guide','Ask the guide']];
+(function(){const IC={"map": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>", "audio": "<path d=\"M4 10v4h4l5 4V6L8 10z\"/><path d=\"M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11\"/>", "check": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"m8 9 2 2 4-4M8 16h8\"/>", "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6\"/>", "kids": "<circle cx=\"12\" cy=\"7\" r=\"3\"/><path d=\"M6 21v-2a6 6 0 0 1 12 0v2M9 14l3 3 3-3\"/>", "chat": "<path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"/><path d=\"M8.5 12h.01M12 12h.01M15.5 12h.01\"/>", "stone": "<circle cx=\"8\" cy=\"15\" r=\"3\"/><circle cx=\"15\" cy=\"13\" r=\"4\"/><circle cx=\"11\" cy=\"8\" r=\"2.5\"/>", "id": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"11\" r=\"2\"/><path d=\"M6 16a3 3 0 0 1 6 0M14 10h4M14 14h4\"/>", "phone": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2\"/><path d=\"M11 18h2\"/>", "kaaba": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9M4 11l8 4 8-4\"/>", "video": "<rect x=\"3\" y=\"6\" width=\"13\" height=\"12\" rx=\"2\"/><path d=\"m16 10 5-3v10l-5-3z\"/>"};const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+ const TOP=[['hajj','Hajj with us'],['packages','Packages'],['learn','Learn Hajj'],['events','Events'],['about','About us']];
+ const SUB=[['learn','All tools','kaaba'],['map','3D map','map'],['journey','Day by day','compass'],['types','Types of Hajj','kaaba'],['duas','Du\'as','audio'],['prep','Prep course','check'],['quiz','Quiz','trophy'],['kids','Kids','kids'],['guide','Ask the guide','chat']];
+ const TOOLS=SUB.slice(1).map(x=>x[0]);
+ const VIEWS={home:['hero','start','homelearn','highlights','contact'],hajj:['hajj','packages','contact'],events:['events','contact'],about:['about','people','highlights','contact'],learn:['learnhead','ltabsbar','learn','contact']};
+ TOOLS.forEach(t=>VIEWS[t]=['learnhead','ltabsbar',t,'learnnext']);
+ const ALIAS={packages:['hajj','packages'],people:['about','people'],highlights:['about','highlights'],contact:['home','contact'],top:['home',null],start:['home','start'],homelearn:['home','homelearn']};
+ const ALLSECS=[...new Set(Object.values(VIEWS).flat())].map(id=>document.getElementById(id)).filter(Boolean);
  const nav=$('#nav'),btn=$('#nmenu'),pan=$('#npanel');document.body.appendChild(pan);
  $('#nlinks').innerHTML=TOP.map(n=>`<a href="#${n[0]}" data-s="${n[0]}">${esc(n[1])}</a>`).join('');
- $('#ngrid').innerHTML=TOP.map((n,i)=>n[0]==='learn'?`<div class="grp"><a href="#learn" data-s="learn" data-grp="1" style="transition-delay:${60+i*35}ms">${esc(n[1])}<span class="chev" aria-hidden="true"></span></a><div class="sub">${SUB.map(x=>`<a href="#${x[0]}" data-s="${x[0]}">${esc(x[1])}</a>`).join('')}</div></div>`:`<a href="#${n[0]}" data-s="${n[0]}" style="transition-delay:${60+i*35}ms">${esc(n[1])}</a>`).join('');
+ $('#ltabs').innerHTML=SUB.map(x=>`<a href="#${x[0]}" data-t="${x[0]}">${ico(x[2])}${esc(x[1])}</a>`).join('');
+ const PTOP=[['top','Home'],['hajj','Hajj with us'],['packages','Package explorer'],['learn','Learn Hajj'],['events','Events'],['about','About us'],['people','Our people'],['highlights','Highlights']];
+ $('#ngrid').innerHTML=PTOP.map((n,i)=>n[0]==='learn'?`<div class="grp"><a href="#learn" data-s="learn" data-grp="1" style="transition-delay:${60+i*35}ms">${esc(n[1])}<span class="chev" aria-hidden="true"></span></a><div class="sub">${SUB.map(x=>`<a href="#${x[0]}" data-s="${x[0]}">${esc(x[1])}</a>`).join('')}</div></div>`:`<a href="#${n[0]}" data-s="${n[0]}" style="transition-delay:${60+i*35}ms">${esc(n[1])}</a>`).join('');
+ const hl4=$('#hl4');if(hl4){const H=[['map','3D map','Fly from Makkah to Arafat and tap each place.'],['journey','Day by day','Every rite with a live demo and its du\'a.'],['duas','Du\'as with audio','Arabic, meaning and a Listen button.'],['kids','Little Pilgrims','Six games for children.']];
+  hl4.innerHTML=H.map(h=>`<a class="tool" href="#${h[0]}"><i class="ti">${ico(SUB.find(x=>x[0]===h[0])[2])}</i><b>${esc(h[1])}</b><small>${esc(h[2])}</small></a>`).join('');}
  const close=()=>{nav.classList.remove('open');pan.classList.remove('open');document.body.classList.remove('lock');btn.setAttribute('aria-expanded','false');};$('#npx').onclick=close;
- btn.onclick=()=>{navUpd();const o=nav.classList.toggle('open');pan.classList.toggle('open',o);document.body.classList.toggle('lock',o);btn.setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('#npx').focus(),50);};
+ btn.onclick=()=>{const o=nav.classList.toggle('open');pan.classList.toggle('open',o);document.body.classList.toggle('lock',o);btn.setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('#npx').focus(),50);};
  $('#npanel').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.grp){e.preventDefault();const g=a.parentNode;g.classList.toggle('open');g.querySelector('.sub').classList.toggle('open');return;}if(a.getAttribute('href').startsWith('#'))close();});
  addEventListener('keydown',e=>{if(e.key==='Escape')close();});document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!pan.contains(e.target))close();});
- const ORDER=['start','hajj','packages','learn','map','journey','types','duas','prep','quiz','kids','guide','events','highlights','people','about','contact'];
- const secs=ORDER.map(id=>document.getElementById(id)).filter(Boolean),all=[...document.querySelectorAll('nav [data-s], #npanel [data-s]')],hero=$('#hero');
- const subIds=SUB.map(x=>x[0]);
- let tick=false;function navUpd(){tick=false;const y=scrollY+innerHeight*0.45;let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top+scrollY<=y)cur=s.id;});
-  const topKey=subIds.includes(cur)?'learn':cur;
-  all.forEach(a=>a.classList.toggle('on',a.dataset.s===cur||(a.closest('#nlinks')&&a.dataset.s===topKey)||(a.dataset.grp&&topKey==='learn')));
-  nav.classList.toggle('top',!!hero&&scrollY<hero.offsetHeight-90&&!nav.classList.contains('open'));
+ let view='home';
+ function route(){const h=(location.hash||'').slice(1);let v,target=null;
+  if(VIEWS[h]){v=h;}else if(ALIAS[h]){v=ALIAS[h][0];target=ALIAS[h][1];}else{const el=h&&document.getElementById(h);if(el){const owner=Object.keys(VIEWS).find(k=>VIEWS[k].some(id=>{const s=document.getElementById(id);return s&&s.contains(el);}));v=owner||'home';target=h;}else v='home';}
+  if(v==='packages')v='hajj';
+  view=v;const show=new Set(VIEWS[v]);ALLSECS.forEach(sec=>sec.classList.toggle('page-hidden',!show.has(sec.id)));
+  const fab=$('.fab');if(fab)fab.style.display=(v==='guide')?'none':'';
+  // tabs + next
+  $('#ltabs').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.t===v));const on=$('#ltabs a.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+  const i=TOOLS.indexOf(v);if(i>=0){const pv=TOOLS[i-1],nx=TOOLS[i+1],nm=k=>SUB.find(x=>x[0]===k)[1];const P=$('#lprev'),N=$('#lnext');P.hidden=!pv;N.hidden=!nx;if(pv){P.href='#'+pv;P.querySelector('b').textContent=nm(pv);}if(nx){N.href='#'+nx;N.querySelector('b').textContent=nm(nx);}}
+  document.title=(v==='home'?'Al Bait Guests · Hajj. Beautifully Guided.':(({hajj:'Hajj with us',events:'Events',about:'About us',learn:'Learn Hajj'})[v]||SUB.find(x=>x[0]===v)?.[1]||'')+' · Al Bait Guests');
+  requestAnimationFrame(()=>{const t=target&&document.getElementById(target);if(t&&target!==VIEWS[v][0]){t.scrollIntoView({block:'start'});}else window.scrollTo(0,0);dispatchEvent(new Event('resize'));navUpd();});
+  close();}
+ addEventListener('hashchange',route);
+ const all=[...document.querySelectorAll('nav [data-s], #npanel [data-s]')],hero=$('#hero');
+ let tick=false;function navUpd(){tick=false;const pk=$('#packages');const inPk=view==='hajj'&&pk&&pk.getBoundingClientRect().top<innerHeight*0.45;
+  const topKey=TOOLS.includes(view)||view==='learn'?'learn':view==='hajj'?(inPk?'packages':'hajj'):view;
+  all.forEach(a=>a.classList.toggle('on',a.dataset.s===topKey||a.dataset.s===view||(a.dataset.grp&&topKey==='learn')||(view==='home'&&a.dataset.s==='top')));
+  nav.classList.toggle('top',view==='home'&&!!hero&&scrollY<hero.offsetHeight-90&&!nav.classList.contains('open'));
   const h=document.documentElement.scrollHeight-innerHeight;$('#nprog').style.width=(h>0?scrollY/h*100:0)+'%';}
- addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(navUpd);}},{passive:true});addEventListener('resize',navUpd);navUpd();})();
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(navUpd);}},{passive:true});addEventListener('resize',()=>{if(!tick){tick=true;requestAnimationFrame(navUpd);}});
+ route();})();
 /* ---------- SITE: steps, packages, events, people, places ---------- */
 (function(){const IMG='https://albaitonnusuk.com/home/steps/';
  const S5=[['Register your interest','Tell us you are thinking of Hajj 2027, and we keep you updated at every stage.','steps.png'],['Join our live webinars','Learn how Nusuk works, how to choose a package and what to expect, with time for your questions.','live-webinars.webp'],['Nusuk opens for the season','When sales open on the Nusuk portal, you choose your Al Bait package and pay through Nusuk.','news-nusuk-opens.webp'],['Your package is confirmed','We confirm your place, then help with your visa, preparation and travel plans.','news-package-confirmed.webp'],['Begin your Hajj journey','Our team welcomes you on arrival and walks every rite with you, from Mina to the Farewell Tawaf.','your-hajj-journey.webp']];
@@ -774,7 +822,7 @@ function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.for
  const ft=$('.fsoc'),ns=$('.nps');if(ft&&ns)ft.innerHTML=ns.innerHTML;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('section h2, section .lead, section .eyebrow, #step, .tcard, #dlist, #qbox, #kpanel, .pguide, #chat, .gl, .fgrid, .entry, .serv, .steps5, .pfind, .tools, .evup, .evrec, .hl, .ppl, .ab, .awards, .cinfo, #mapwrap').forEach(el=>{el.classList.add('rv');io.observe(el);});}
- const T=Date.UTC(2027,4,13,21,0,0);const pad=n=>String(n).padStart(2,'0');const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5);d-=D*864e5;const H=Math.floor(d/36e5);d-=H*36e5;const M=Math.floor(d/6e4);d-=M*6e4;const S=Math.floor(d/1e3);$('#cdd').textContent=D;$('#cdh').textContent=pad(H);$('#cdm').textContent=pad(M);$('#cds').textContent=pad(S);};tick();setInterval(tick,1000);
+ if($('#cdd')){const T=Date.UTC(2027,4,13,21,0,0);const pad=n=>String(n).padStart(2,'0');const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5);d-=D*864e5;const H=Math.floor(d/36e5);d-=H*36e5;const M=Math.floor(d/6e4);d-=M*6e4;const S=Math.floor(d/1e3);$('#cdd').textContent=D;$('#cdh').textContent=pad(H);$('#cdm').textContent=pad(M);$('#cds').textContent=pad(S);};tick();setInterval(tick,1000);}
  const fab=$('.fab'),g=$('#guide');if(fab&&g){fab.classList.add('show');const f=()=>{const r=g.getBoundingClientRect();fab.classList.toggle('hide',scrollY<innerHeight*0.8||(r.top<innerHeight&&r.bottom>0));};addEventListener('scroll',f,{passive:true});f();}
 })();
 /* ---------- 3D MAP ---------- */
@@ -845,15 +893,15 @@ function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.for
  cv.addEventListener('touchend',()=>pinch=null);
  let lastA=0;const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const a=w/h;if(Math.abs(a-lastA)>.15){lastA=a;if(!goal)frame();}PLACES.forEach(p=>p.w=0);});ro.observe(box);
  const v=new THREE.Vector3();const ORDER=['arafat','muzdalifah','mina','jamarat','haram','safa'].map(id=>PLACES.find(p=>p.id===id)).filter(Boolean).concat(PLACES.filter(p=>!['arafat','muzdalifah','mina','jamarat','haram','safa'].includes(p.id)));const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
- (function loop(){requestAnimationFrame(loop);
+ (function loop(){requestAnimationFrame(loop);if(!box.clientWidth)return;
   if(goal){tgt.x+=(goal.x-tgt.x)*0.08;tgt.z+=(goal.z-tgt.z)*0.08;dist+=(goal.dist-dist)*0.08;if(Math.abs(goal.dist-dist)<0.05)goal=null;}
   else if(!drag&&!still&&!userMoved)az=az0+Math.sin((performance.now()-t0)/9000)*0.18;
   S.fog.near=Math.max(dist*0.9,9);S.fog.far=Math.max(dist*2.8,34);
   setCam();R.render(S,C);
-  const w=box.clientWidth,h=box.clientHeight;const placed=[];
+  const w=box.clientWidth,h=box.clientHeight;const placed=[];if(!w||!h)return;
   ORDER.forEach(p=>{v.set(p.x,({arafat:0.9,jamarat:0.75})[p.id]||0.3,p.z).project(C);const vis=v.z<1&&v.x>-1.15&&v.x<1.15&&v.y>-1.1&&v.y<1.2;p.el.style.display=vis?'block':'none';if(!vis)return;
    if(!p.w){p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;}const px=(v.x+1)/2*w,py=(1-v.y)/2*h;const cx=Math.max(p.w/2+8,Math.min(w-p.w/2-8,px));let lift=0;
-   const hit=l=>placed.some(q=>Math.abs(q.x-cx)<(q.w+p.w)/2+4&&Math.abs(q.y-(py-lift))<(q.h+p.h)/2+2);while(hit(lift)&&lift<160)lift+=p.h*0.55;
+   const hit=l=>placed.some(q=>Math.abs(q.x-cx)<(q.w+p.w)/2+4&&Math.abs(q.y-(py-lift))<(q.h+p.h)/2+2);while(hit(lift)&&lift<160)lift+=Math.max(12,p.h*0.55);
    placed.push({x:cx,y:py-lift,w:p.w,h:p.h});p.el.style.left=cx+'px';p.el.style.top=py+'px';p.el.style.setProperty('--lift',lift+'px');p.el.style.setProperty('--ax',(px-cx)+'px');p.el.style.zIndex=10-placed.length;});
  })();
 })();
@@ -937,7 +985,7 @@ function pick(i,user){cur=i;[...dEl.children].forEach((b,j)=>{b.classList.toggle
  if(user&&!matchMedia('(prefers-reduced-motion: reduce)').matches)startDemo();}
 $('#jsel select').innerHTML=STEPS.map((x,j)=>`<option value="${j}">Step ${j+1} of ${STEPS.length} · ${esc(x.t)}</option>`).join('');$('#jsel select').onchange=e=>pick(+e.target.value,true);
 $('#stxt').addEventListener('click',async e=>{const go=e.target.closest('[data-go]');if(go&&!go.disabled){pick(+go.dataset.go,true);const r=$('#step').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('#tl').scrollIntoView({behavior:'smooth',block:'start'});return;}
- const pl=e.target.closest('[data-place]');if(pl){showPlace(pl.dataset.place);$('#mapwrap').scrollIntoView({behavior:'smooth',block:'center'});return;}
+ const pl=e.target.closest('[data-place]');if(pl){showPlace(pl.dataset.place);location.hash='#map';return;}
  const cp=e.target.closest('.cp');if(cp){const d=DUAS.find(x=>x.id===cp.dataset.id);const sp=cp.querySelector('span');try{await navigator.clipboard.writeText(`${d.ar}\n${d.tl}\n${d.en}`);sp.textContent='Copied';}catch(_){sp.textContent='Copy blocked';}setTimeout(()=>sp.textContent='Copy',1600);}});
 
 /* ---------- DEMOS ---------- */
