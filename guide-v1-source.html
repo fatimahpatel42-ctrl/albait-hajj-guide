@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hajj, step by step · Al Bait Guests</title>
+<meta name="claude:search" content="An interactive Hajj guide from Al Bait Guests. Explore a 3D map of Makkah, Mina, Muzdalifah and Arafat, follow each day of Hajj with animated ritual demos, read du'as in Arabic with meanings, take a quiz, track a prep course and ask an AI guide. Magenta and cream branding with gold accents, like a pilgrimage companion website.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Titillium+Web:wght@300;400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mag:#8a1353;--deep:#5c0b37;--ink:#2a0d1c;--cream:#f4e6cc;--sand:#fbf6ee;--gold:#c9a35c;--line:#ead9bd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:600}
+h2{font-size:clamp(30px,4.4vw,46px)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.ar{font-family:Amiri,serif;direction:rtl;font-size:28px;line-height:1.9}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<style>
+nav{position:sticky;top:0;z-index:50;background:rgba(74,8,44,.94);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);color:#fff;box-shadow:0 1px 0 rgba(244,230,204,.12)}
+nav .w{display:flex;align-items:center;gap:14px;height:72px}
+nav .lg{flex:none;display:flex;align-items:center}nav img{height:54px;width:auto;display:block}
+nav .links{display:flex;gap:2px;margin-left:auto}
+nav .links a{flex:none;color:#f4e6cc;text-decoration:none;font-size:14px;font-weight:500;padding:9px 12px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+nav .links a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav .links a.on{background:rgba(244,230,204,.16);color:#fff}
+.nbook{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 18px;border-radius:6px;background:#dccbb5;color:#2a0d1c;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
+.nbook svg{width:15px;height:15px}
+.nmenu{display:none;flex:none;width:46px;height:46px;border-radius:14px;border:0;background:rgba(244,230,204,.12);color:#fff;place-items:center;margin-left:auto}
+.nmenu i,.nmenu i::before,.nmenu i::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:transform .25s,background .25s}
+.nmenu i::before,.nmenu i::after{content:'';position:absolute;left:0}.nmenu i::before{top:-6px}.nmenu i::after{top:6px}
+nav.open .nmenu i{background:transparent}nav.open .nmenu i::before{transform:translateY(6px) rotate(45deg)}nav.open .nmenu i::after{transform:translateY(-6px) rotate(-45deg)}
+.nprog{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#c9a35c,#ffd98a)}
+.npanel{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:linear-gradient(165deg,#5c0b37 0%,#7a1450 55%,#8a1353 100%);color:#fff;padding:18px 28px max(22px,env(safe-area-inset-bottom));overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .28s ease,transform .28s ease,visibility 0s .28s}
+.npanel.open{visibility:visible;opacity:1;transform:none;transition:opacity .28s ease,transform .28s ease}
+.nph{display:flex;align-items:center;justify-content:space-between;min-height:56px}.nph img{height:50px}
+.npx{width:48px;height:48px;border:0;background:none;color:#fff;display:grid;place-items:center;margin-right:-10px}.npx svg{width:30px;height:30px}
+.npl{list-style:none;margin:34px 0 0;padding:0;display:flex;flex-direction:column}
+.npl a{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;text-decoration:none;font-family:'Titillium Web',Poppins,sans-serif;font-weight:300;font-size:clamp(28px,7.6vw,40px);line-height:1.15;padding:11px 0;opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .35s,color .2s}
+.npanel.open .npl a{opacity:1;transform:none}
+.npl a small{font-family:Poppins,sans-serif;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,230,204,.55)}
+.npl a.on{color:#ffd98a}.npl a.on small{color:#ffd98a}
+.npl a:active{color:#f4e6cc}
+.npb{margin-top:auto;padding-top:34px;display:grid;gap:14px}
+.npb a{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:6px;text-decoration:none;font-size:17px;font-weight:500}
+.npb .o{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(244,230,204,.45)}.npb .f{background:#dccbb5;color:#2a0d1c}
+.nps{display:flex;justify-content:center;gap:26px;padding:26px 0 4px}.nps a{color:#fff;opacity:.9}.nps svg{width:24px;height:24px;display:block}
+body.lock{overflow:hidden}
+@media(max-width:1180px){nav .links{display:none}.nmenu{display:grid}nav .w>.nbook{margin-left:0}}
+@media(max-width:600px){nav .w{height:66px;gap:10px}nav img{height:48px}nav .w>.nbook{display:none}html{scroll-padding-top:70px}}
+@media(min-width:700px){.npanel{padding:24px 48px 30px}.npl,.npb{width:100%;max-width:640px;margin-left:auto;margin-right:auto}.npl{margin-top:40px}}
+</style>
+<nav id="nav"><div class="w"><a class="lg" href="#top" aria-label="Al Bait Guests, back to top"><img src="data:image/png;base64,{{LOGO}}" alt="Al Bait Guests"></a>
+<div class="links" id="nlinks"></div><button class="nmenu" id="nmenu" aria-label="Menu" aria-expanded="false" aria-controls="npanel"><i></i></button>
+<a class="nbook" href="https://albaitonnusuk.com/en/register" target="_blank" rel="noopener">Register Your Interest</a></div>
+<div class="npanel" id="npanel" role="dialog" aria-modal="true" aria-label="Menu"><div class="nph"><a href="#top" class="lg"><img src="data:image/png;base64,{{LOGO}}" alt="Al Bait Guests"></a><button class="npx" id="npx" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="npl" id="ngrid"></div><div class="npb"><a class="o" href="https://albaitonnusuk.com/en/join-telegram" target="_blank" rel="noopener">Join Telegram</a><a class="f" href="https://albaitonnusuk.com/en/register" target="_blank" rel="noopener">Register Your Interest</a></div><div class="nps"><a href="https://www.tiktok.com/@albaitonnusuk" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.4-1.6z"/></svg></a><a href="https://www.youtube.com/@Albaitonnusuk" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://www.linkedin.com/company/albaitonnusukk" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a><a href="https://www.instagram.com/albaitonnusuk" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://x.com/albaitonnusuk" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a><a href="https://facebook.com/AlBaitOnNusuk" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.6c0-.4.3-.6.7-.6H17V4h-3c-2.8 0-4 1.7-4 4.3V11H7v4h3v6h4v-6h2.8l.7-4H14z"/></svg></a></div></div>
+<div class="nprog" id="nprog"></div></nav>
+
+<style>
+#hero{background:radial-gradient(ellipse at 70% 30%,#a01d64,var(--mag) 45%,var(--deep));color:#fff;position:relative;overflow:hidden}
+#hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;padding-top:36px;padding-bottom:36px}
+#hero::before{content:'';position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6l7.6 18.4L58 32l-18.4 7.6L32 58l-7.6-18.4L6 32l18.4-7.6z' fill='none' stroke='%23f4e6cc' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='32' r='6' fill='none' stroke='%23f4e6cc'/%3E%3C/svg%3E")}
+#hero .w{position:relative}
+#hero h1{font-size:clamp(40px,6vw,66px);font-weight:700;line-height:1.02;letter-spacing:-.02em;margin:4px 0 14px}
+.talb{font-family:Amiri,serif;font-size:clamp(26px,3vw,34px);color:#ffd98a;line-height:1.4}
+.cd{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px;padding:14px 18px;border-radius:20px;background:rgba(42,5,24,.35);box-shadow:inset 0 0 0 1px rgba(244,230,204,.18);max-width:520px}
+.cdl b{display:block;font-size:14px}.cdl small{display:block;font-size:11.5px;color:#e9c9d9;margin-top:2px}
+.cdn{display:flex;gap:8px;margin-left:auto}.cdn span{min-width:54px;text-align:center;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#e9c9d9}
+.cdn i{display:block;font-style:normal;font-size:24px;font-weight:700;color:#fff;letter-spacing:0;font-variant-numeric:tabular-nums;background:rgba(244,230,204,.1);border-radius:12px;padding:6px 0;margin-bottom:4px}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px;max-width:520px}
+.hstats div{font-size:12px;line-height:1.3;color:#f1d9e6}.hstats b{display:block;font-size:26px;color:#ffd98a;font-weight:700;line-height:1.1}
+@media(max-width:520px){.cdn{margin-left:0;width:100%;justify-content:space-between}.cdn span{min-width:0;flex:1}.hstats{grid-template-columns:repeat(2,1fr)}}
+#hero p{color:#f4e6cc;max-width:46ch;font-size:17px}
+.pill{display:inline-block;background:var(--cream);color:var(--mag);font-weight:500;padding:6px 20px;border-radius:999px;margin-bottom:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--cream);color:var(--mag);font-weight:600;text-decoration:none}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(244,230,204,.6)}
+#mapbox{position:relative;height:min(62vh,600px);min-height:380px;border-radius:28px;overflow:hidden;background:#3b0726;box-shadow:0 30px 80px rgba(30,0,15,.45)}
+#mapbox canvas{display:block;width:100%;height:100%;touch-action:none}
+.pin{position:absolute;transform:translate(-50%,calc(-100% - 7px - var(--lift,0px)));--ax:0px;z-index:1;pointer-events:auto;background:#fff;color:var(--mag);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:0;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.pin::after{content:"";position:absolute;left:calc(50% + var(--ax));bottom:-6px;translate:-50% 0;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+.pin::before{content:"";position:absolute;left:calc(50% + var(--ax));top:calc(100% + 5px);width:2px;height:var(--lift,0px);translate:-50% 0;background:rgba(255,255,255,.85)}
+.pin.on::before{background:var(--gold)}
+#mapbox:has(#place[style*="block"]) #maphint{opacity:0}
+#mapbox::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 80px rgba(42,5,24,.55)}
+.pin.on{background:var(--gold);color:#fff}.pin.on::after{border-top-color:var(--gold)}
+#maphint{position:absolute;left:12px;bottom:12px;z-index:2;color:#fff;font-size:12.5px;background:rgba(42,5,24,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
+#place{position:absolute;z-index:30;right:12px;top:12px;width:min(330px,calc(100% - 24px));background:#fbf6ee;color:var(--ink);border-radius:20px;padding:18px 18px 14px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:none;max-height:calc(100% - 24px);overflow:auto}
+#place h3{font-size:22px;color:var(--mag)}#place .d{font-size:13px;color:#7a5a66;margin-bottom:6px}#place p{font-size:14.5px;margin:.4em 0;color:var(--ink);max-width:none}
+#place .x{position:absolute;right:8px;top:6px;width:36px;height:36px;border:0;background:none;font-size:22px;color:#7a5a66}
+@media(max-width:900px){#hero .w{grid-template-columns:1fr}#mapbox{height:min(68vh,560px)}}
+@media(max-width:600px){#place{top:auto;bottom:10px;left:10px;right:10px;width:auto;max-height:44%;padding:14px 16px 10px}#place h3{font-size:19px}#place p{font-size:14px}}
+</style>
+<header id="hero"><div class="w">
+ <div>
+  <span class="pill">Your Pathway to Hajj</span>
+  <div class="talb" lang="ar">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</div>
+  <h1>Hajj, <span style="white-space:nowrap">step by step</span></h1>
+  <p>Walk the route from Makkah to Arafat and back. Tap a place to learn its story, follow each day with animated demos, learn the du'as, and test yourself before you go.</p>
+  <div class="btns"><a class="btn" href="#journey">Start the journey</a><a class="btn o" href="#guide">Ask the Hajj guide</a></div>
+  <div class="cd" id="cd" aria-live="off"><div class="cdl"><b>Hajj 1448 begins in</b><small>Expected Fri 14 May 2027 · subject to moon sighting</small></div><div class="cdn"><span><i id="cdd">–</i>days</span><span><i id="cdh">–</i>hrs</span><span><i id="cdm">–</i>mins</span><span><i id="cds">–</i>secs</span></div></div>
+  <div class="hstats"><div><b>9</b>steps with live demos</div><div><b>11</b>du'as with audio</div><div><b>4</b>quiz levels</div><div><b>6</b>kids' games</div></div>
+ </div>
+ <div id="map"><div id="mapbox"><canvas id="cv"></canvas><div id="pins"></div><div id="maphint">Drag to turn · pinch or scroll to zoom · tap a place</div>
+  <div id="place"><button class="x" aria-label="Close">×</button><h3></h3><div class="d"></div><div class="b"></div></div></div></div>
+</div></header>
+
+<style>
+#journey{padding:80px 0;background:var(--sand)}
+.lead{max-width:62ch;color:#5a3a48;font-size:17px}
+#tl{display:none}
+.jsel{position:relative;display:flex;width:fit-content;max-width:100%;align-items:center;margin-top:24px}.jsel select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 42px 0 16px;border-radius:999px;border:0;background:var(--mag);color:#fff;font:600 14px Poppins,sans-serif;cursor:pointer;max-width:100%}.jsel::after{content:'';position:absolute;right:17px;top:50%;width:8px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+#days{display:flex;overflow-x:auto;scrollbar-width:none;padding:6px 8px 10px;position:relative;scroll-snap-type:x proximity}
+#days::-webkit-scrollbar{display:none}
+#days button{flex:none;width:172px;border:0;background:none;text-align:left;padding:0 16px 0 0;position:relative;scroll-snap-align:start;color:var(--ink)}
+#days button::before{content:'';position:absolute;left:44px;right:6px;top:19px;height:2px;border-radius:2px;background:var(--line)}
+#days button:last-child::before{display:none}
+#days button.done::before{background:var(--gold)}
+#days i{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-style:normal;font-weight:600;color:#7a5a66;font-size:14px;margin-bottom:10px;transition:background .25s,box-shadow .25s,transform .25s}
+#days button:hover i{box-shadow:inset 0 0 0 2px var(--gold)}
+#days .done i{background:var(--gold);color:#fff;box-shadow:none}
+#days .on i{background:var(--mag);color:#fff;box-shadow:0 0 0 7px rgba(138,19,83,.14);transform:scale(1.06)}
+#days b{display:block;font-size:14.5px;line-height:1.3;font-weight:600}
+#days .on b{color:var(--mag)}
+#days span{display:block;font-size:12.5px;color:#7a5a66;margin-top:2px}
+.tla{position:absolute;top:2px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--mag);box-shadow:0 6px 18px rgba(42,13,28,.16);display:none;place-items:center}
+.tla svg{width:18px;height:18px}
+.tla.pv{left:-8px}.tla.nx{right:-8px}
+#tl.l .tla.pv,#tl.r .tla.nx{display:grid}
+#tl::before,#tl::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
+#tl::before{left:0;background:linear-gradient(90deg,var(--sand),transparent)}#tl::after{right:0;background:linear-gradient(270deg,var(--sand),transparent)}
+#tl.l::before,#tl.r::after{opacity:1}
+#step{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:32px;margin-top:16px;background:#fff;border-radius:30px;padding:32px;box-shadow:0 1px 0 var(--line),0 24px 60px -30px rgba(92,11,55,.25)}
+#stxt{animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 13px;border-radius:999px;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;color:#5a3a48;border:0;line-height:1.35;text-align:left}
+.chip svg{width:15px;height:15px;flex:none;color:var(--mag)}
+button.chip{cursor:pointer}button.chip:hover{box-shadow:inset 0 0 0 1px var(--gold);color:var(--mag)}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sh .num{font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+#step h3{font-size:clamp(26px,3vw,34px);color:var(--mag);margin:0}
+.how{list-style:none;counter-reset:h;padding:0;margin:14px 0 20px}
+.how li{counter-increment:h;position:relative;padding:11px 0 11px 46px;border-bottom:1px dashed var(--line);font-size:15.5px}
+.how li:last-child{border-bottom:0}
+.how li::before{content:counter(h);position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:50%;background:#f8ebf2;color:var(--mag);font-weight:600;display:grid;place-items:center;font-size:13.5px}
+.why{display:flex;gap:14px;background:linear-gradient(135deg,#f8eedb,#f4e6cc);border-radius:20px;padding:16px 18px}
+.why .wi{flex:none;width:36px;height:36px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--mag)}
+.why .wi svg{width:18px;height:18px}
+.why b{display:block;color:var(--mag);font-size:14px;margin-bottom:2px}
+.why p{margin:0;font-size:15px;color:#4a2a38}
+.duac{margin-top:16px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);padding:18px 20px 16px;background:radial-gradient(120% 90% at 50% 0%,#fffaf2,#fff)}
+.duac .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.duac .cp{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line);color:var(--mag);font-size:13px;font-weight:600;text-transform:none;letter-spacing:0}
+.duac .cp svg{width:15px;height:15px;flex:none}
+.duac .ar{text-align:center;font-size:clamp(23px,2.5vw,30px);line-height:2.05;color:var(--mag);margin:10px 0 6px;text-wrap:balance}
+.duac .tr{text-align:center;font-style:italic;color:#7a5a66;font-size:14px;text-wrap:balance}
+.duac .en{text-align:center;font-size:15px;margin-top:6px;text-wrap:balance}
+.duac .src{text-align:center;font-size:12px;color:#9a7a86;margin-top:8px}
+.snav{display:flex;gap:10px;margin-top:20px}
+.sb{flex:1;display:flex;align-items:center;gap:8px;min-height:50px;padding:8px 16px;border-radius:16px;border:0;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:14px;text-align:left;line-height:1.3}
+.sb small{display:block;font-size:11.5px;color:#9a7a86;text-transform:uppercase;letter-spacing:.06em}
+.sb.nx{background:var(--mag);color:#fff;box-shadow:none;justify-content:flex-end;text-align:right}.sb.nx small{color:#f1c9dc}
+.sb svg{width:18px;height:18px;flex:none}
+.sb:disabled{opacity:.45;cursor:default}
+#demo{position:relative;border-radius:26px;color:#fff;padding:14px;display:flex;flex-direction:column;gap:12px;align-self:start;position:sticky;top:84px;
+ background:radial-gradient(130% 70% at 50% 0%,#9a1a5f 0%,#5c0b37 55%,#3a0624 100%)}
+#demo::before{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.09;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4l5.7 14.3L44 24l-14.3 5.7L24 44l-5.7-14.3L4 24l14.3-5.7z' fill='none' stroke='%23f4e6cc' stroke-width='1.2'/%3E%3C/svg%3E")}
+.dhd{position:relative;display:flex;align-items:center;gap:8px;padding:4px 6px 0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f1c9dc}
+.dhd>span:not(.live){white-space:nowrap}.dhd b{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;color:#fff;font-size:13px;text-align:right}
+.live{width:8px;height:8px;border-radius:50%;background:#ffcf6e;box-shadow:0 0 0 0 rgba(255,207,110,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,207,110,0)}100%{box-shadow:0 0 0 0 rgba(255,207,110,0)}}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#2a0518;box-shadow:0 0 0 1px rgba(244,230,204,.12)}
+#dsvg{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.dbar{position:relative;height:4px;border-radius:4px;background:rgba(244,230,204,.18);overflow:hidden}
+.dbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#c9a35c,#ffd98a);border-radius:inherit}
+.ctl{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#dplay{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px 0 14px;border-radius:999px;border:0;background:var(--cream);color:var(--mag);font-weight:600;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+#dplay svg{width:20px;height:20px}
+#dpips{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#dpips i{width:9px;height:9px;border-radius:50%;background:rgba(244,230,204,.22);transition:background .2s,transform .2s}
+#dpips i.f{background:#ffd98a;transform:scale(1.1)}
+#dpips .g{width:6px}
+.cnt{font-size:14px;font-weight:600;color:var(--cream);margin-left:auto}
+.cap{position:relative;margin:0;font-size:14px;line-height:1.55;color:#f6dcea;padding:0 4px 4px}
+@media(max-width:520px){.dhd b{font-size:12px}#days button{width:140px}}
+@media(max-width:900px){#step{grid-template-columns:1fr;padding:20px;gap:22px}#demo{position:relative;top:0;order:-1}#days button{width:150px}}
+</style>
+<section id="journey"><div class="w">
+ <h2>Your journey, day by day</h2>
+ <p class="lead">Most pilgrims travelling from the UK perform Hajj al-Tamattu': Umrah first, then Hajj from the 8th of Dhul Hijjah. Pick a stage to see what to do, why we do it, and a live demo.</p>
+ <div id="tl"><button class="tla pv" id="tlp" aria-label="Earlier steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div id="days" role="tablist"></div><button class="tla nx" id="tln" aria-label="Later steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <label class="jsel" id="jsel"><select aria-label="Jump to step"></select></label>
+ <div id="step"><div id="stxt"></div>
+  <div id="demo"><div class="dhd"><span class="live"></span><span>Live demo</span><b id="dttl"></b></div>
+   <div class="stage"><svg id="dsvg" viewBox="0 0 400 400" role="img" aria-label="Ritual demo"></svg></div>
+   <div class="dbar"><i id="dbari"></i></div>
+   <div class="ctl"><button id="dplay"><svg viewBox="0 0 24 24" fill="currentColor"><path id="dpico" d="M8 5.5v13l11-6.5z"/></svg><span id="dplbl">Play demo</span></button><div id="dpips"></div><span class="cnt" id="dcnt"></span></div>
+   <p class="cap" id="dcap"></p></div></div>
+ <p style="font-size:13px;color:#7a5a66;margin-top:14px">A general guide based on the common Hanafi and Shafi'i positions. Follow your group scholar for details of your own madhhab.</p>
+</div></section>
+
+<style>
+#types{padding:72px 0;background:var(--mag);color:#fff}
+#types .lead{color:#f4e6cc}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.tcard{background:rgba(255,255,255,.07);border-radius:24px;padding:22px}
+.tcard h3{font-size:26px;color:var(--cream)}.tcard .ar{font-size:24px;color:var(--gold);line-height:1.4}
+.flow{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.flow div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;font-size:14px}
+.flow div.h{background:var(--cream);color:var(--mag);font-weight:600}
+.tcard p{font-size:14px;color:#f1d9e6;margin:0}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+</style>
+<section id="types"><div class="w">
+ <h2>The three types of Hajj</h2>
+ <p class="lead">All three include the same core days of Hajj. They differ in how Umrah is joined to it, and whether a sacrifice is required.</p>
+ <div class="tgrid" id="tgrid"></div>
+</div></section>
+
+<style>
+#duas{padding:72px 0}
+#dfilter{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}
+#dfilter button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+#dfilter button.on{background:var(--mag);color:#fff;box-shadow:none}
+#dlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.dua{background:#fff;border-radius:24px;padding:22px;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:8px}
+.dua .t{font-weight:600;color:var(--mag)}.dua .w{padding:0;margin:0;font-size:13px;color:#7a5a66}
+.dua{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}.dua:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(92,11,55,.35)}
+.dua::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--gold),var(--mag))}
+.dtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dcat{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.dua .ar{color:var(--mag);text-align:center;font-size:clamp(23px,2.4vw,28px)!important;line-height:2;margin:10px 0 4px;text-wrap:balance}
+.dua .tl,.dua .en{text-align:center;text-wrap:balance}
+.dfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.dua .tl{font-style:italic;color:#6b4b58;font-size:15px}
+.dua .en{font-size:15.5px}
+.dua .src{font-size:12.5px;color:#9a7a86}
+.dua .dfoot button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--cream);color:var(--mag);font-weight:600;font-size:14px}
+@media(max-width:860px){#dlist{grid-template-columns:1fr}}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 6px!important;border-radius:999px;border:0;background:var(--mag)!important;color:#fff!important;font-weight:600;font-size:14px;cursor:pointer}
+.play .pi{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}.play .pi svg{width:13px;height:13px}
+.play .eq{display:none;gap:2px;align-items:flex-end;height:12px}.play .eq i{width:3px;background:#ffd98a;border-radius:2px;animation:eq .8s ease-in-out infinite}.play .eq i:nth-child(2){animation-delay:.15s}.play .eq i:nth-child(3){animation-delay:.3s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.play.on .eq{display:flex}.play.on .pi{display:none}.play.on{padding-left:14px!important}
+.play.ld{opacity:.7}
+.duac .dh{flex-wrap:wrap;row-gap:10px}.duac .dh>span:first-child{flex:1 1 180px;min-width:0;line-height:1.5}.duac .dh .bt{display:flex;gap:8px;flex:none}.duac .cp,.play{flex:none;white-space:nowrap}.duac .play{min-height:36px;font-size:13px}.duac .play .pi{width:24px;height:24px}
+</style>
+<section id="duas"><div class="w">
+ <h2>Key du'as, with meanings</h2>
+ <p class="lead">Arabic, transliteration and meaning together, so you can learn them before you travel.</p>
+ <div id="dfilter"></div><div id="dlist"></div>
+</div></section>
+
+<style>
+#prep{padding:72px 0;background:var(--cream)}
+#prog{height:14px;border-radius:999px;background:#fff;overflow:hidden;margin:14px 0 6px}#prog i{display:block;height:100%;width:0;background:var(--mag);transition:width .3s}
+#progt{font-size:14px;color:#6b4b58}
+#mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.mod{background:#fff;border-radius:22px;padding:20px}
+.mod h3{font-size:20px;color:var(--mag)}.mod p{font-size:14px;color:#6b4b58;margin:0 0 10px}
+.mod label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;border-top:1px solid #f3e7d3;cursor:pointer}
+.mod input{width:20px;height:20px;accent-color:var(--mag);flex:none;margin-top:3px}
+@media(max-width:960px){#mods{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){#mods{grid-template-columns:1fr}}
+</style>
+<section id="prep"><div class="w">
+ <h2>Virtual Hajj prep course</h2>
+ <p class="lead">Six short modules to work through in the months before you fly. Tick things off as you go; your progress stays on this device.</p>
+ <div id="prog"><i id="progi"></i></div><div id="progt"></div>
+ <div id="mods"></div>
+</div></section>
+
+<style>
+#quiz{padding:80px 0;background:radial-gradient(120% 80% at 80% 0%,#7a1450,var(--deep) 60%);color:#fff}
+#qbox{background:rgba(255,255,255,.06);border-radius:28px;padding:28px;max-width:900px;margin-top:22px;box-shadow:inset 0 0 0 1px rgba(244,230,204,.12)}
+.lvls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lvl{position:relative;text-align:left;border:0;border-radius:22px;padding:20px;background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(244,230,204,.14);min-height:150px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,background .2s}
+.lvl:hover:not(:disabled){transform:translateY(-2px);background:rgba(255,255,255,.13)}
+.lvl .lk{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.lvl h3{font-size:21px;margin:0}.lvl p{margin:0;font-size:14px;color:#f1d9e6}
+.lvl .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#f1d9e6}
+.stars{letter-spacing:2px;font-size:18px;color:rgba(244,230,204,.25)}.stars b{color:#ffd98a;font-weight:400}
+.lvl:disabled{opacity:.55;cursor:not-allowed}
+.lvl .lock{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center}
+.lvl .lock svg{width:15px;height:15px}
+.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:#f1d9e6}
+.qtop b{color:var(--gold);font-weight:600}.qtop .sp{margin-left:auto}
+.qbar{height:6px;border-radius:6px;background:rgba(244,230,204,.15);margin:12px 0 18px;overflow:hidden}.qbar i{display:block;height:100%;background:linear-gradient(90deg,#c9a35c,#ffd98a);border-radius:inherit;transition:width .4s}
+#qbox h3{font-size:clamp(21px,2.6vw,26px);margin:0 0 18px}
+#qopts{display:grid;gap:10px}
+#qopts button{display:flex;align-items:center;gap:14px;min-height:56px;text-align:left;padding:10px 16px;border-radius:16px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;transition:background .2s,transform .15s}
+#qopts button:hover:not(.ok):not(.no){background:rgba(255,255,255,.16)}
+#qopts button i{flex:none;width:30px;height:30px;border-radius:10px;background:rgba(244,230,204,.16);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:13px;color:var(--cream)}
+#qopts button.ok{background:#2e8a57}#qopts button.no{background:#a3324f;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#qfb{margin-top:14px;color:#f1d9e6;min-height:1.6em;font-size:15px}#qfb b{color:#fff}
+.qb{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--cream);color:var(--mag);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.qb.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(244,230,204,.5)}
+.qres{text-align:center}.qres .big{font-size:58px;letter-spacing:6px;color:rgba(244,230,204,.25)}.qres .big b{color:#ffd98a;font-weight:400}
+.qres .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.miss{text-align:left;margin-top:22px;display:grid;gap:8px}.miss div{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;font-size:14px;color:#f1d9e6}.miss b{color:#fff;display:block}
+@media(max-width:640px){.lvls{grid-template-columns:1fr}#qbox{padding:20px}}
+</style>
+<section id="quiz"><div class="w">
+ <h2>Test yourself</h2>
+ <p class="lead" style="color:#f1d9e6">Four levels, from first steps to the stories behind every rite. Score 7 or more to unlock the next level, and collect three stars on each.</p>
+ <div id="qbox"></div>
+</div></section>
+
+<style>
+#kids{padding:80px 0;background:#fff7e8;position:relative;overflow:hidden}
+#kids::before{content:'';position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:radial-gradient(#f0d9a8 1.5px,transparent 1.6px);background-size:26px 26px}
+#kids .w{position:relative}
+.ktag{display:inline-block;background:#ffd98a;color:#5c0b37;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+#kids h2{color:var(--mag)}
+.khead{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.kstars{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 18px;box-shadow:0 10px 30px -16px rgba(92,11,55,.35)}
+.kstars .s{font-size:28px;font-weight:700;color:var(--mag)}.kstars small{display:block;color:#7a5a66;font-size:12px}
+.kstars .bd{display:flex;gap:6px}.kstars .bd span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:#f4ead9;filter:grayscale(1);opacity:.45;transition:.3s}.kstars .bd span.on{filter:none;opacity:1;background:#ffe9b8;transform:scale(1.08)}
+#ktabs{display:flex;gap:10px;overflow-x:auto;padding:22px 2px 12px;scrollbar-width:none}
+#ktabs button{flex:none;display:flex;align-items:center;gap:10px;border:0;border-radius:18px;background:#fff;padding:10px 16px 10px 10px;min-height:58px;box-shadow:0 4px 14px -8px rgba(92,11,55,.3);color:var(--ink);font-weight:600;font-size:15px}
+#ktabs button span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#fff1d6}
+#ktabs button.on{background:var(--mag);color:#fff}#ktabs button.on span{background:rgba(255,255,255,.18)}
+#ktabs button em{font-style:normal;color:#e0a92e;font-size:14px}
+#kpanel{background:#fff;border-radius:30px;padding:28px;box-shadow:0 24px 60px -30px rgba(92,11,55,.3);min-height:420px}
+#kpanel h3{font-size:26px;color:var(--mag);margin-bottom:4px}#kpanel .kd{color:#6a4a58;margin:0 0 18px}
+.kbtn{min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--mag);color:#fff;font-weight:700;font-size:16px;box-shadow:0 6px 0 #5c0b37;transition:transform .1s,box-shadow .1s}
+.kbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #5c0b37}.kbtn.y{background:#ffc94d;color:#5c0b37;box-shadow:0 6px 0 #d89a14}
+.kmsg{min-height:30px;font-weight:600;color:var(--mag);margin-top:12px;font-size:16px}
+.bag{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.items button{border:0;border-radius:18px;background:#fff7e8;box-shadow:inset 0 0 0 2px #f2e2c2;padding:12px 8px;min-height:110px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink);transition:transform .15s}
+.items button:hover{transform:translateY(-2px)}.items button b{font-size:36px;line-height:1}
+.items button.in{background:#e3f6ea;box-shadow:inset 0 0 0 2px #7fd19f;opacity:.5}.items button.bad{animation:shake .35s;background:#fde4ea;box-shadow:inset 0 0 0 2px #f08aa3}
+.suit{background:linear-gradient(160deg,#8a1353,#5c0b37);border-radius:26px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:10px;min-height:260px}
+.suit .sl{display:flex;flex-wrap:wrap;gap:8px;min-height:60px}.suit .sl span{font-size:30px;animation:pop .35s}
+@keyframes pop{from{transform:scale(.2)}70%{transform:scale(1.2)}}
+.suit .bar{height:10px;border-radius:10px;background:rgba(255,255,255,.18);overflow:hidden}.suit .bar i{display:block;height:100%;background:#ffd98a;transition:width .3s}
+.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+#twsvg{width:100%;max-width:380px;aspect-ratio:1;display:block;margin:auto;border-radius:50%;box-shadow:0 20px 40px -20px rgba(92,11,55,.5);touch-action:manipulation;cursor:pointer}
+.laps{display:flex;gap:8px;margin:14px 0}.laps i{width:34px;height:34px;border-radius:50%;background:#f4ead9;display:grid;place-items:center;font-style:normal;font-weight:700;color:#b9a27c}.laps i.on{background:#ffc94d;color:#5c0b37}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match .col{display:grid;gap:10px}
+.match button{min-height:66px;border:0;border-radius:18px;background:#fff7e8;box-shadow:inset 0 0 0 2px #f2e2c2;font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:12px;padding:8px 14px;text-align:left}
+.match button b{font-size:30px}
+.match button.sel{box-shadow:inset 0 0 0 3px var(--mag);background:#fbe9f2}.match button.ok{background:#e3f6ea;box-shadow:inset 0 0 0 2px #7fd19f;opacity:.6}.match button.bad{animation:shake .35s}
+.order{display:grid;gap:10px}
+.cards{display:flex;flex-wrap:wrap;gap:10px}
+.cards button{border:0;border-radius:16px;background:#fff7e8;box-shadow:inset 0 0 0 2px #f2e2c2;min-height:56px;padding:8px 14px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.cards button b{font-size:22px}.cards button.bad{animation:shake .35s;background:#fde4ea}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;counter-reset:o}
+.slots div{counter-increment:o;min-height:56px;border-radius:16px;border:2px dashed #e7d3ad;display:flex;align-items:center;gap:8px;padding:8px 12px;font-weight:600;color:#b9a27c;font-size:14px}
+.slots div::before{content:counter(o);width:26px;height:26px;border-radius:50%;background:#f4ead9;display:grid;place-items:center;font-size:12px;flex:none}
+.slots div.f{border-style:solid;border-color:#7fd19f;background:#e3f6ea;color:var(--ink);animation:pop .3s}
+.kq h4{font-size:22px;margin:6px 0 16px}.kq .op{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kq .op button{min-height:80px;border:0;border-radius:20px;background:#fff7e8;box-shadow:inset 0 0 0 2px #f2e2c2;font-size:16px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px}
+.kq .op button b{font-size:30px}.kq .op button.ok{background:#e3f6ea;box-shadow:inset 0 0 0 2px #7fd19f}.kq .op button.no{background:#fde4ea;animation:shake .35s}
+.cert{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
+.cert input{width:100%;min-height:52px;border-radius:16px;border:2px solid #f2e2c2;padding:0 16px;font:inherit;font-size:17px}
+#certc{background:#fffdf8;border-radius:22px;padding:26px;text-align:center;border:3px double #c9a35c;box-shadow:inset 0 0 0 8px #fff7e8}
+#certc .ct{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#b08a3e;font-weight:700}
+#certc .nm{font-size:clamp(26px,3.5vw,38px);font-weight:700;color:var(--mag);margin:6px 0;min-height:1.3em}
+#certc .bd{font-size:30px;letter-spacing:6px}
+.pguide{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pguide div{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:inset 0 0 0 1px #f2e2c2;font-size:14.5px;color:#5a3a48}.pguide b{display:block;color:var(--mag);margin-bottom:2px}
+@media(max-width:820px){.suit{order:-1;min-height:0;position:sticky;top:72px;z-index:2}.suit .sl{min-height:36px}.suit .sl span{font-size:24px}.items{grid-template-columns:repeat(3,minmax(0,1fr))}.items button{min-height:96px;font-size:12.5px}.items button b{font-size:30px}.bag,.tw,.cert{grid-template-columns:1fr}.pguide{grid-template-columns:1fr}#kpanel{padding:20px}.kq .op{grid-template-columns:1fr 1fr}}
+@media print{body *{visibility:hidden}#certc,#certc *{visibility:visible}#certc{position:fixed;inset:40px}}
+</style>
+<section id="kids"><div class="w">
+ <div class="khead"><div><span class="ktag">Little Pilgrims · ages 5–11</span><h2>Kids' Hajj adventure</h2><p class="lead">Six games to learn Hajj by playing. Earn a star for each game, then print your own Little Pilgrim certificate.</p></div>
+  <div class="kstars"><div><div class="s" id="kscount">0 / 5</div><small>stars earned</small></div><div class="bd" id="kbadges"></div></div></div>
+ <div id="ktabs" role="tablist"></div>
+ <div id="kpanel"></div>
+ <div class="pguide">
+  <div><b>For parents</b>Play together and read the questions aloud for younger children. Each game takes 2 to 5 minutes.</div>
+  <div><b>Talk about it</b>After each game, ask: "Why do you think pilgrims do this?" Use the stories of Ibrahim, Hajar and Isma'il.</div>
+  <div><b>Make it real</b>Act out Tawaf around a table, or walk "Safa to Marwa" across the room seven times.</div>
+ </div>
+</div></section>
+
+<style>
+#guide{padding:72px 0}
+#guide{background:linear-gradient(180deg,var(--sand),#f5ead8)}
+.gwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.gtry{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+#guide #sugg{padding:0;flex-direction:column;align-items:flex-start}#guide #sugg button{text-align:left;background:#fff;min-height:44px}
+#chat{background:#fff;border-radius:28px;box-shadow:0 30px 60px -30px rgba(92,11,55,.35),0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column}
+.chd{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(135deg,var(--mag),var(--deep));color:#fff}
+.chd .av{width:40px;height:40px;border-radius:50%;background:#ffd98a;color:var(--deep);display:grid;place-items:center;font-weight:700;font-size:14px}
+.chd b{display:block;font-size:15px}.chd small{font-size:12px;color:#f1d9e6;display:flex;align-items:center;gap:6px}.chd small i{width:7px;height:7px;border-radius:50%;background:#5cff9e}
+#msgs{min-height:380px!important}
+@media(max-width:900px){.gwrap{grid-template-columns:1fr;gap:20px}#guide #sugg{flex-direction:row;flex-wrap:wrap}}
+#msgs{padding:22px;display:flex;flex-direction:column;gap:12px;min-height:260px;max-height:520px;overflow:auto}
+.m{max-width:85%;padding:12px 16px;border-radius:18px;font-size:15.5px;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:var(--mag);color:#fff;border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:var(--cream);border-bottom-left-radius:6px}
+#sugg{display:flex;gap:8px;flex-wrap:wrap;padding:0 22px 14px}
+#sugg button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--ink)}
+#cform{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
+#cin{flex:1;font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--sand)}
+#cform button{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--mag);color:#fff;font-weight:600}
+#gnote{font-size:13px;color:#7a5a66;margin-top:10px;max-width:900px}
+</style>
+<section id="guide"><div class="w gwrap">
+ <div class="gl"><h2>Ask the Hajj guide</h2>
+ <p class="lead">Questions about rituals, preparation or Nusuk? Ask in English, Arabic, Urdu or any language you like.</p>
+ <p class="gtry">Try asking</p><div id="sugg"></div>
+ <p id="gnote">Answers come from AI and can be wrong. For rulings on your own situation, check with a qualified scholar or the Al Bait team.</p></div>
+ <div id="chat"><div class="chd"><span class="av">AB</span><div><b>Al Bait Hajj guide</b><small><i></i>Online · replies in seconds</small></div></div><div id="msgs"><div class="m a">Assalamu alaykum! I can help with the steps of Hajj, du'as, packing, ihram rules and getting ready. What would you like to know?</div></div>
+  <form id="cform"><input id="cin" placeholder="Type your question…" autocomplete="off" aria-label="Your question"><button>Ask</button></form></div>
+</div></section>
+
+<style>
+footer{background:radial-gradient(120% 90% at 85% 0%,#9a1a5f,var(--deep) 60%,#3a0624);color:#fff;padding:64px 0 28px;position:relative;overflow:hidden}
+footer .fcta{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;padding-bottom:40px;border-bottom:1px solid rgba(244,230,204,.15)}
+footer .fcta h2{color:#fff;margin:6px 0 8px;max-width:16ch}footer .fcta p{color:#f1d9e6!important;max-width:46ch}
+.fbtns{display:flex;flex-wrap:wrap;gap:10px}.fbtns a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:6px;text-decoration:none;font-weight:600}
+.fbtns .f1{background:#dccbb5;color:#2a0d1c}.fbtns .f2{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(244,230,204,.45)}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding:36px 0}
+.fgrid b{display:block;color:#ffd98a;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.fgrid a{display:block;color:#f4e6cc!important;text-decoration:none;padding:5px 0;font-size:15px}.fgrid a:hover{color:#fff!important}
+.fb img{height:64px!important}.fb p{color:#e9c9d9!important;font-size:14px;margin:12px 0!important}
+.fsoc{display:flex;gap:16px}.fsoc a{display:inline-flex!important;padding:0!important;opacity:.85}.fsoc svg{width:20px;height:20px}
+.fbot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding-top:20px;border-top:1px solid rgba(244,230,204,.15);font-size:12.5px;color:#d9b3c6}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.eyebrow::before{content:'';width:26px;height:2px;border-radius:2px;background:currentColor}.eyebrow.light{color:#ffd98a}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:none;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;background:var(--mag);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 14px 30px -10px rgba(92,11,55,.7);transition:opacity .3s,transform .3s}
+.fab svg{width:22px;height:22px}.fab.show{display:inline-flex}.fab.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+
+footer p{margin:0}
+</style>
+<footer><div class="w">
+ <div class="fcta"><div><span class="eyebrow light">Hajj 1448 · 2027</span><h2>Ready to go? We walk it with you.</h2><p>Hajj packages through Nusuk, with guidance from your first click to your last pebble.</p></div>
+  <div class="fbtns"><a class="f1" href="https://albaitonnusuk.com/en/register" target="_blank" rel="noopener">Register Your Interest</a><a class="f2" href="https://albaitonnusuk.com/en/package-explorer" target="_blank" rel="noopener">Explore packages</a><a class="f2" href="https://albaitonnusuk.com/en/join-telegram" target="_blank" rel="noopener">Join Telegram</a></div></div>
+ <div class="fgrid"><div class="fb"><img src="data:image/png;base64,{{LOGO}}" alt="Al Bait Guests"><p>Al Bait Guests · ضيوف البيت<br>Pilgrim services on Nusuk.</p><div class="fsoc"></div></div>
+  <div><b>Learn</b><a href="#map">3D map</a><a href="#journey">Journey</a><a href="#types">Types of Hajj</a><a href="#duas">Du'as</a></div>
+  <div><b>Practise</b><a href="#prep">Prep course</a><a href="#quiz">Quiz</a><a href="#kids">Kids</a><a href="#guide">Ask the guide</a></div>
+  <div><b>Al Bait</b><a href="https://albaitonnusuk.com/en" target="_blank" rel="noopener">albaitonnusuk.com</a><a href="https://albaitonnusuk.com/en/register" target="_blank" rel="noopener">Register interest</a><a href="https://albaitonnusuk.com/en/package-explorer" target="_blank" rel="noopener">Package explorer</a></div></div>
+ <div class="fbot"><span>© 2026 Al Bait Guests</span><span>A learning guide. For rulings on your own situation, follow your group scholar.</span></div>
+</div></footer>
+<a class="fab" href="#guide" aria-label="Ask the Hajj guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask</span></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('albait-hajj')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('albait-hajj',JSON.stringify(store))}catch(e){}};
+
+/* ---------- PLACES ---------- */
+const PLACES=[
+ {id:'haram',name:'Masjid al-Haram',x:0,z:0,days:'Umrah · Tawaf al-Ifadah · Farewell',
+  b:"<p>The Sacred Mosque surrounds the Ka'bah, the first House built for the worship of Allah, raised by Ibrahim and Isma'il عليهما السلام.</p><p>Tawaf is seven anticlockwise circuits of the Ka'bah, starting and ending at the Black Stone. The mosque has been expanded many times, from the Ottoman colonnades to today's vast Saudi expansions that hold well over a million worshippers.</p>"},
+ {id:'safa',name:'Safa & Marwa',x:0.35,z:-0.1,days:"Sa'i",
+  b:"<p>Two small hills, now inside the mosque. Hajar ran between them seven times searching for water for baby Isma'il, until Allah brought forth Zamzam.</p><p>Pilgrims walk seven times between them, starting at Safa and ending at Marwa, with men jogging lightly between the green lights as Hajar ran.</p>"},
+ {id:'mina',name:'Mina',x:6.9,z:1.0,days:'8th, 11th–13th Dhul Hijjah',
+  b:"<p>The tent city, about 7 km from the Haram, where pilgrims spend the Day of Tarwiyah and the days of Tashriq. Over 100,000 fire-resistant tents fill the valley.</p><p>It is here Ibrahim عليه السلام was tested with the sacrifice of his son, and where the Jamarat stand.</p>"},
+ {id:'jamarat',name:'Jamarat',x:4.6,z:0,days:'10th–13th Dhul Hijjah',
+  b:"<p>Three pillars, now tall walls in a multi-storey bridge, marking where Shaytan tried to turn Ibrahim عليه السلام away from Allah's command. Ibrahim stoned him at each place.</p><p>On the 10th only the large Jamrat al-Aqabah is stoned; on the 11th to 13th all three, small, middle then large, with seven pebbles each.</p>"},
+ {id:'muzdalifah',name:'Muzdalifah',x:11.5,z:3.4,days:'Night of the 10th',
+  b:"<p>An open plain between Mina and Arafat. Pilgrims arrive after sunset on the Day of Arafah, pray Maghrib and Isha together, and spend the night under the sky.</p><p>Many collect their pebbles for the Jamarat here. The Prophet ﷺ stayed at al-Mash'ar al-Haram and made du'a until it was very bright before dawn.</p>"},
+ {id:'arafat',name:'Arafat',x:16.4,z:7.5,days:'9th Dhul Hijjah',
+  b:"<p>\"Hajj is Arafah.\" Standing on this plain from midday to sunset on the 9th is the heart of Hajj, and without it there is no Hajj.</p><p>Jabal ar-Rahmah, the Mount of Mercy, rises in the middle. Near it the Prophet ﷺ gave the Farewell Sermon in 10 AH, and Masjid Namirah marks where he prayed.</p>"},
+];
+const pinsEl=$('#pins');PLACES.forEach(p=>{const b=document.createElement('button');b.className='pin';b.textContent=p.name;b.onclick=()=>showPlace(p.id);pinsEl.appendChild(b);p.el=b;});
+const pl=$('#place');pl.querySelector('.x').onclick=()=>{pl.style.display='none';PLACES.forEach(p=>p.el.classList.remove('on'));};
+let flyTo=null;
+function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.forEach(q=>q.el.classList.toggle('on',q===p));
+ pl.querySelector('h3').textContent=p.name;pl.querySelector('.d').textContent=p.days;pl.querySelector('.b').innerHTML=p.b;pl.style.display='block';flyTo&&flyTo(p);}
+
+/* ---------- NAV ---------- */
+(function(){const NAVS=[['map','🗺️','Map','Explore Makkah to Arafat in 3D'],['journey','🧭','Journey','Day by day, with demos'],['types','🕋','Types of Hajj','Tamattu\', Qiran, Ifrad'],['duas','🤲','Du\'as','Arabic, meaning and when'],['prep','✅','Prep course','Your checklist to be ready'],['quiz','🏆','Quiz','Four levels to master'],['kids','🧒','Kids','Games for little pilgrims'],['guide','💬','Ask the guide','AI answers your questions']];
+ const nav=$('#nav'),btn=$('#nmenu'),pan=$('#npanel');document.body.appendChild(pan);$('#nlinks').innerHTML=NAVS.map(n=>`<a href="#${n[0]}" data-s="${n[0]}">${esc(n[2])}</a>`).join('');
+ $('#ngrid').innerHTML=NAVS.map((n,i)=>`<a href="#${n[0]}" data-s="${n[0]}" style="transition-delay:${60+i*35}ms">${esc(n[2])}<small>${String(i+1).padStart(2,'0')}</small></a>`).join('');
+ const close=()=>{nav.classList.remove('open');pan.classList.remove('open');document.body.classList.remove('lock');btn.setAttribute('aria-expanded','false');};$('#npx').onclick=close;
+ btn.onclick=()=>{navUpd();const o=nav.classList.toggle('open');pan.classList.toggle('open',o);document.body.classList.toggle('lock',o);btn.setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('#npx').focus(),50);};
+ $('#npanel').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href').startsWith('#'))close();});
+ addEventListener('keydown',e=>{if(e.key==='Escape')close();});document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!pan.contains(e.target))close();});
+ const secs=NAVS.map(n=>document.getElementById(n[0])).filter(Boolean),all=[...document.querySelectorAll('nav [data-s]')];
+ let tick=false;function navUpd(){tick=false;const y=scrollY+innerHeight*0.5;let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top+scrollY<=y)cur=s.id;});
+  all.forEach(a=>a.classList.toggle('on',a.dataset.s===cur));const h=document.documentElement.scrollHeight-innerHeight;$('#nprog').style.width=(h>0?scrollY/h*100:0)+'%';}
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(navUpd);}},{passive:true});addEventListener('resize',navUpd);navUpd();})();
+/* ---------- POLISH: eyebrows, reveal, countdown, fab ---------- */
+(function(){const EB={journey:'Day by day',types:'Choose your Hajj',duas:'Learn by heart',prep:'Get ready',quiz:'Test yourself',kids:'',guide:'Ask anything'};
+ Object.entries(EB).forEach(([id,t],k)=>{const sec=document.getElementById(id);const h=sec&&sec.querySelector('h2');if(!h||!t)return;const e=document.createElement('span');e.className='eyebrow'+(id==='types'||id==='quiz'?' light':'');e.textContent=t;h.parentNode.insertBefore(e,h);});
+ const ft=$('.fsoc'),ns=$('.nps');if(ft&&ns)ft.innerHTML=ns.innerHTML;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('section h2, section .lead, section .eyebrow, #step, .tcard, #dlist, .mods, #qbox, #kpanel, .pguide, #chat, .gl, .fcta, .fgrid').forEach(el=>{el.classList.add('rv');io.observe(el);});}
+ const T=Date.UTC(2027,4,13,21,0,0);const pad=n=>String(n).padStart(2,'0');const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5);d-=D*864e5;const H=Math.floor(d/36e5);d-=H*36e5;const M=Math.floor(d/6e4);d-=M*6e4;const S=Math.floor(d/1e3);$('#cdd').textContent=D;$('#cdh').textContent=pad(H);$('#cdm').textContent=pad(M);$('#cds').textContent=pad(S);};tick();setInterval(tick,1000);
+ const fab=$('.fab'),g=$('#guide');if(fab&&g){fab.classList.add('show');const f=()=>{const r=g.getBoundingClientRect();fab.classList.toggle('hide',scrollY<innerHeight*0.8||(r.top<innerHeight&&r.bottom>0));};addEventListener('scroll',f,{passive:true});f();}
+})();
+/* ---------- 3D MAP ---------- */
+(function(){
+ if(!window.THREE){$('#maphint').textContent='3D map unavailable; tap a place name below.';return;}
+ const cv=$('#cv'),box=$('#mapbox');
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+ const S=new THREE.Scene();const HZ=0xe0a882;S.fog=new THREE.Fog(HZ,30,80);{const c=document.createElement('canvas');c.width=2;c.height=256;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#2e0828');gr.addColorStop(.45,'#7a2a55');gr.addColorStop(.8,'#d08a78');gr.addColorStop(1,'#e8b48a');x.fillStyle=gr;x.fillRect(0,0,2,256);const tx=new THREE.CanvasTexture(c);S.background=tx;}
+ const C=new THREE.PerspectiveCamera(40,1,0.1,200);
+ S.add(new THREE.HemisphereLight(0xffe9d0,0x6b2a3a,0.55));const sun=new THREE.DirectionalLight(0xffe2b8,1.05);sun.position.set(-14,9,-4);S.add(sun);
+ // terrain: valley corridor from Haram to Arafat, mountains elsewhere
+ const seg=300,W=80,D=60,cx=8.5,cz=3.5;const g=new THREE.PlaneGeometry(W,D,seg,Math.round(seg*D/W));g.rotateX(-Math.PI/2);
+ const route=[[0,0],[2.4,0],[4.6,0],[6.9,1.0],[9,2.2],[11.5,3.4],[14,5.5],[16.4,7.5]];
+ function dSeg(x,z){let m=1e9;for(let i=0;i<route.length-1;i++){const[a,b]=route[i],[c,d]=route[i+1];const vx=c-a,vz=d-b,t=Math.max(0,Math.min(1,((x-a)*vx+(z-b)*vz)/(vx*vx+vz*vz)));m=Math.min(m,Math.hypot(x-a-vx*t,z-b-vz*t));}return m;}
+ const n=(x,z)=>Math.sin(x*1.3+Math.sin(z*.7))*Math.cos(z*1.1-x*.3)+.5*Math.sin(x*2.7+z*2.1)+.25*Math.sin(x*5.3-z*4.7);
+ const pos=g.attributes.position,col=[];const cA=new THREE.Color(0xb98a5a),cB=new THREE.Color(0x6e3f2a),cC=new THREE.Color(0xe3cba0);
+ for(let i=0;i<pos.count;i++){const x=pos.getX(i)+cx,z=pos.getZ(i)+cz;const d=dSeg(x,z);const plain=(Math.hypot(x-16.4,z-7.5)<3.2)||(Math.hypot(x-11.5,z-3.4)<1.6);
+  const m=Math.max(0,Math.min(1,(d-(plain?2.6:1.0))/2.2));const far=Math.min(1,Math.max(0,(d-6)/14));const h=m*m*(0.75+0.45*n(x*.45,z*.45)+far*(1.4+0.8*n(x*.2,z*.2)))+0.08*n(x*2,z*2)*m;pos.setY(i,Math.max(0,h));
+  const c=cC.clone().lerp(cA,Math.min(1,m*1.5)).lerp(cB,Math.max(0,Math.min(1,h/1.2)));col.push(c.r,c.g,c.b);}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();
+ const terr=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));terr.position.set(cx,0,cz);S.add(terr);
+ // route line
+ const curve=new THREE.CatmullRomCurve3(route.map(([x,z])=>new THREE.Vector3(x,0.12,z)));
+ S.add(new THREE.Mesh(new THREE.TubeGeometry(curve,200,0.07,8,false),new THREE.MeshBasicMaterial({color:0x8a1353})));
+ // Mina tents
+ const tg=new THREE.InstancedMesh(new THREE.BoxGeometry(0.09,0.06,0.09),new THREE.MeshLambertMaterial({color:0xffffff}),900);const o=new THREE.Object3D();let k=0;
+ for(let i=0;i<30;i++)for(let j=0;j<30;j++){const x=6.15+i*0.09,z=0.1+j*0.07+i*0.012;if(dSeg(x,z)>1.1)continue;o.position.set(x,0.05,z);o.updateMatrix();tg.setMatrixAt(k++,o.matrix);}tg.count=k;S.add(tg);
+ // Haram: kaaba + ring
+ const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.18,40,1,true),new THREE.MeshLambertMaterial({color:0xf3eadb,side:THREE.DoubleSide}));ring.position.set(0,0.09,0);S.add(ring);
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(0.55,40),new THREE.MeshLambertMaterial({color:0xfbf6ee}));fl.rotation.x=-Math.PI/2;fl.position.y=0.02;S.add(fl);
+ const kb=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.14,0.13),new THREE.MeshLambertMaterial({color:0x111111}));kb.position.set(0,0.09,0);S.add(kb);
+ const tw=new THREE.Mesh(new THREE.BoxGeometry(0.16,1.2,0.16),new THREE.MeshLambertMaterial({color:0xd9cbb3}));tw.position.set(0,0.6,0.9);S.add(tw);
+ // jamarat bridge
+ {const JM=new THREE.Group();JM.position.set(4.6,0.02,0);JM.rotation.y=-0.2;S.add(JM);
+  const M={};const mt=c=>M[c]||(M[c]=new THREE.MeshLambertMaterial({color:c,emissive:new THREE.Color(c).multiplyScalar(0.38)}));const bx=(w,h,d,c,x,y,z,p)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mt(c));m.position.set(x,y,z);(p||JM).add(m);return m;};
+  const L=1.25,Wd=0.26,F=5,FH=0.058;
+  bx(L*0.97,F*FH,Wd*0.78,0x8a7466,0,F*FH/2,0);
+  for(let f=0;f<=F;f++)bx(L,0.016,Wd,f===F?0xf7f1e6:0xeee5d6,0,0.01+f*FH,0);
+  for(let i=-6;i<=6;i++)[-1,1].forEach(sd=>bx(0.014,F*FH,0.014,0xe8decd,i*0.1,F*FH/2,sd*Wd*0.46));
+  [-1,1].forEach(sd=>{const r=bx(0.46,0.014,0.13,0xe9e0d0,sd*(L/2+0.2),F*FH*0.42,sd*0.03);r.rotation.z=sd*-0.36;});
+  [-1,1].forEach(sd=>[-1,1].forEach(sz=>{const t=bx(0.05,F*FH+0.1,0.05,0xf4ede1,sd*L*0.48,(F*FH+0.1)/2,sz*Wd*0.55);}));
+  const top=F*FH+0.012;
+  [[-0.4,0.24,'large'],[0.02,0.17,'middle'],[0.42,0.15,'small']].forEach(([x,len])=>{
+   const WH=top+0.34;bx(len,WH,0.034,0xead9bb,x,WH/2,0);[-1,1].forEach(e=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.017,0.017,WH,12),mt(0xead9bb));c.position.set(x+e*len/2,WH/2,0);JM.add(c);});
+   const ring=new THREE.Mesh(new THREE.RingGeometry(0.075,0.095,40),new THREE.MeshLambertMaterial({color:0xb79f7d,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.scale.set(len/0.13+0.4,1,1);ring.position.set(x,top+0.004,0);JM.add(ring);
+   const pit=new THREE.Mesh(new THREE.CircleGeometry(0.075,40),mt(0x8f7f6a));pit.rotation.x=-Math.PI/2;pit.scale.set(len/0.13+0.4,1,1);pit.position.set(x,top+0.002,0);JM.add(pit);
+   [-1,1].forEach(e=>{const u=new THREE.Mesh(new THREE.ConeGeometry(0.075,0.035,8),mt(0xffffff));u.position.set(x+e*(len/2+0.07),top+0.2,e*0.06);JM.add(u);bx(0.006,0.18,0.006,0xffffff,x+e*(len/2+0.07),top+0.09,e*0.06);});});
+  const pp=[];for(let i=0;i<700;i++){const x=(Math.random()-.5)*L*0.95,z=(Math.random()-.5)*Wd*0.85;if(Math.abs(z)<0.03&&[-0.4,0.02,0.42].some(c=>Math.abs(x-c)<0.13))continue;pp.push(x,top+0.012,z);}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));JM.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:0.014})));}
+ // jabal rahmah
+ const jr=new THREE.Mesh(new THREE.ConeGeometry(0.45,0.55,16),new THREE.MeshLambertMaterial({color:0x8d6448}));jr.position.set(16.4,0.27,7.5);S.add(jr);
+ const pil=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.3,8),new THREE.MeshLambertMaterial({color:0xffffff}));pil.position.set(16.4,0.68,7.5);S.add(pil);
+ // muzdalifah glow dots + arafat crowd
+ const dots=(cx,cz,r,nn,c)=>{const p=[];for(let i=0;i<nn;i++){const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*r;p.push(cx+Math.cos(a)*rr,0.04,cz+Math.sin(a)*rr);}const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(p,3));S.add(new THREE.Points(bg,new THREE.PointsMaterial({color:c,size:0.04})));};
+ dots(16.4,7.5,2.6,2500,0xffffff);dots(11.5,3.4,1.3,800,0xfff0c8);
+ // camera orbit
+ let tgt=new THREE.Vector3(8.2,0,3.8),az=-0.35,el=1.0,dist=27,az0=az;let goal=null,t0=performance.now();
+ const frame=()=>{const a=box.clientWidth/box.clientHeight;C.aspect=a;C.updateProjectionMatrix();if(a<0.9){az0=-2.0;el=0.98;tgt.set(8.4,0,3.9);}else{az0=-0.35;el=0.82;tgt.set(8.2,0,3.6);}az=az0;dist=20;
+  const pv=new THREE.Vector3();for(let k=0;k<30;k++){setCam();C.updateMatrixWorld();let mx=0,my=0;PLACES.forEach(p=>{pv.set(p.x,0.4,p.z).project(C);mx=Math.max(mx,Math.abs(pv.x));my=Math.max(my,Math.abs(pv.y+(a<0.9?0.05:0.1)));});const m=Math.max(mx/0.8,my/0.7);if(Math.abs(m-1)<0.03)break;dist*=Math.pow(m,0.8);}};
+ const setCam=()=>{C.position.set(tgt.x+dist*Math.cos(el)*Math.sin(az),tgt.y+dist*Math.sin(el),tgt.z+dist*Math.cos(el)*Math.cos(az));C.lookAt(tgt);};
+ flyTo=p=>{goal={x:p.x,z:p.z,dist:({safa:6,haram:6,jamarat:4.6})[p.id]||9};userMoved=true;};
+ let drag=null,pinch=null;
+ let userMoved=false;cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};userMoved=true;});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag.x)*0.006;el=Math.max(0.25,Math.min(1.35,el+(e.clientY-drag.y)*0.004));drag={x:e.clientX,y:e.clientY};goal=null;});
+ cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
+ cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(4,Math.min(40,dist*(1+Math.sign(e.deltaY)*0.1)));goal=null;},{passive:false});
+ cv.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.max(4,Math.min(40,dist*pinch/d));pinch=d;drag=null;}},{passive:true});
+ cv.addEventListener('touchend',()=>pinch=null);
+ let lastA=0;const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const a=w/h;if(Math.abs(a-lastA)>.15){lastA=a;if(!goal)frame();}PLACES.forEach(p=>p.w=0);});ro.observe(box);
+ const v=new THREE.Vector3();const ORDER=['arafat','muzdalifah','mina','jamarat','haram','safa'].map(id=>PLACES.find(p=>p.id===id)).filter(Boolean).concat(PLACES.filter(p=>!['arafat','muzdalifah','mina','jamarat','haram','safa'].includes(p.id)));const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ (function loop(){requestAnimationFrame(loop);
+  if(goal){tgt.x+=(goal.x-tgt.x)*0.08;tgt.z+=(goal.z-tgt.z)*0.08;dist+=(goal.dist-dist)*0.08;if(Math.abs(goal.dist-dist)<0.05)goal=null;}
+  else if(!drag&&!still&&!userMoved)az=az0+Math.sin((performance.now()-t0)/9000)*0.18;
+  S.fog.near=Math.max(dist*0.9,9);S.fog.far=Math.max(dist*2.8,34);
+  setCam();R.render(S,C);
+  const w=box.clientWidth,h=box.clientHeight;const placed=[];
+  ORDER.forEach(p=>{v.set(p.x,({arafat:0.9,jamarat:0.75})[p.id]||0.3,p.z).project(C);const vis=v.z<1&&v.x>-1.15&&v.x<1.15&&v.y>-1.1&&v.y<1.2;p.el.style.display=vis?'block':'none';if(!vis)return;
+   if(!p.w){p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;}const px=(v.x+1)/2*w,py=(1-v.y)/2*h;const cx=Math.max(p.w/2+8,Math.min(w-p.w/2-8,px));let lift=0;
+   const hit=l=>placed.some(q=>Math.abs(q.x-cx)<(q.w+p.w)/2+4&&Math.abs(q.y-(py-lift))<(q.h+p.h)/2+2);while(hit(lift)&&lift<160)lift+=p.h*0.55;
+   placed.push({x:cx,y:py-lift,w:p.w,h:p.h});p.el.style.left=cx+'px';p.el.style.top=py+'px';p.el.style.setProperty('--lift',lift+'px');p.el.style.setProperty('--ax',(px-cx)+'px');p.el.style.zIndex=10-placed.length;});
+ })();
+})();
+
+/* ---------- JOURNEY ---------- */
+const STEPS=[
+ {d:'Before',t:'Ihram at the miqat',place:'haram',when:'Before reaching the miqat · for UK flights, usually on the plane',
+  how:['Have a bath, trim nails and wear the two plain white sheets (men). Women wear modest, normal clothing.','Pray two rak\'ahs if it is not a disliked time.','Make the intention for Umrah (Tamattu\') and begin the Talbiyah.','From now, avoid the restrictions of ihram: perfume, cutting hair or nails, hunting, marital relations, and for men stitched clothing and covering the head.'],
+  why:"Ihram is a state of devotion, not just clothing. Every pilgrim dresses the same, rich and poor, like the shroud we will all wear.",demo:'talbiyah',dua:'talbiyah'},
+ {d:'Arrival',t:'Umrah: Tawaf',place:'haram',when:'On arrival in Makkah',
+  how:['Enter Masjid al-Haram with the right foot and the du\'a for entering the masjid.','Start at the Black Stone: face it, raise your hand and say "Bismillah, Allahu Akbar".','Walk seven circuits anticlockwise, keeping the Ka\'bah on your left.','Between the Yemeni Corner and the Black Stone, recite "Rabbana atina…".','Pray two rak\'ahs behind Maqam Ibrahim if possible, then drink Zamzam.'],
+  why:"We circle the House that Ibrahim and Isma'il عليهما السلام built, as the angels circle above. Your whole life revolves around Allah.",demo:'tawaf',dua:'rabbana'},
+ {d:'Arrival',t:"Umrah: Sa'i",place:'safa',when:'Straight after Tawaf',
+  how:['Go to Safa, recite "Inna as-Safa wal-Marwata min sha\'a\'irillah" and face the Ka\'bah to make du\'a.','Walk to Marwa: that is one lap. Marwa back to Safa is the second.','Complete seven laps, ending at Marwa. Men jog lightly between the green lights.','Men shave or trim their hair; women cut a fingertip\'s length. Umrah is complete, and you leave ihram.'],
+  why:"Hajar ran between these hills searching for water for Isma'il. Allah honoured her trust by making her steps a rite for every pilgrim until the end of time.",demo:'sai',dua:'safa'},
+ {d:'8 Dhul Hijjah',t:'Day of Tarwiyah: to Mina',place:'mina',when:'8th Dhul Hijjah',
+  how:['Enter ihram again for Hajj from where you are staying, and begin the Talbiyah.','Travel to Mina (your group will take you to your tent).','Pray Dhuhr, Asr, Maghrib, Isha and the next Fajr in Mina, shortening the four-rak\'ah prayers.','Rest, read Qur\'an and prepare your heart for Arafah.'],
+  why:"Following the Prophet ﷺ, pilgrims gather in Mina the day before Arafah. Tarwiyah means 'quenching', from the days pilgrims stocked up on water here.",demo:'travel',dua:'talbiyah'},
+ {d:'9 Dhul Hijjah',t:'The Day of Arafah',place:'arafat',when:'9th Dhul Hijjah · midday to sunset',
+  how:['Travel to Arafat after sunrise.','Pray Dhuhr and Asr together, shortened, at the time of Dhuhr.','From midday to sunset, stand, sit or rest in Arafat, facing the qiblah, in du\'a and dhikr.','Do not leave the boundaries of Arafat before sunset.'],
+  why:"\"Hajj is Arafah.\" There is no day on which Allah frees more people from the Fire. It is the day of mercy, forgiveness and the Farewell Sermon.",demo:'arafah',dua:'arafah'},
+ {d:'Night of 10th',t:'The night in Muzdalifah',place:'muzdalifah',when:'After sunset on the 9th',
+  how:['Leave Arafat after sunset, calmly, with Talbiyah.','In Muzdalifah, pray Maghrib and Isha together.','Sleep under the sky; collect small pebbles (about 49, or 70 if staying until the 13th).','After Fajr, make du\'a facing the qiblah until it is bright, then leave for Mina before sunrise.'],
+  why:"The Prophet ﷺ spent this night here and rested. It is a night of stillness between the great day of Arafah and the work of the 10th.",demo:'stars',dua:'takbir'},
+ {d:'10 Dhul Hijjah',t:'Eid: Jamarat, Qurbani, Halq',place:'jamarat',when:'10th Dhul Hijjah',
+  how:['Stone Jamrat al-Aqabah (the large pillar) with seven pebbles, saying "Allahu Akbar" with each. Stop the Talbiyah.','The sacrifice (Qurbani) is made for you: Al Bait arranges this for Tamattu\' pilgrims.','Men shave or trim the head; women cut a fingertip\'s length. Most ihram restrictions are lifted.','Go to Makkah for Tawaf al-Ifadah and the Sa\'i of Hajj, then return to Mina.'],
+  why:"Ibrahim عليه السلام stoned Shaytan when he tried to stop him obeying Allah, and was ready to sacrifice his son. We follow his example of rejecting temptation and submitting to Allah.",demo:'jamarat',dua:'jamarat'},
+ {d:'11–13',t:'Days of Tashriq in Mina',place:'mina',when:'11th, 12th (and 13th) Dhul Hijjah',
+  how:['Each day after midday, stone all three Jamarat in order: small, middle, then large, seven pebbles each.','After the small and middle pillars, step aside, face the qiblah and make long du\'a.','You may leave on the 12th before sunset, or stay and stone on the 13th too.','Fill these days with takbir and remembrance.'],
+  why:"Allah says: \"Remember Allah during the appointed days.\" These are days of eating, drinking and remembering Allah.",demo:'jamarat3',dua:'takbir'},
+ {d:'Departure',t:'Farewell Tawaf',place:'haram',when:'Your last act before leaving Makkah',
+  how:['Perform seven circuits of the Ka\'bah, as before (no Sa\'i needed).','Make du\'a for yourself, your family and the Ummah.','Leave straight after, without lingering for other activities.','Women in menses are excused from this tawaf.'],
+  why:"The Prophet ﷺ commanded that the last thing a pilgrim does is be with the House. We leave with our hearts still circling it.",demo:'tawaf',dua:'rabbana'},
+];
+const DUAS=[
+ {id:'talbiyah',cat:'Ihram',t:'The Talbiyah',when:'From entering ihram until stoning on the 10th',ar:'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',tl:"Labbayk Allahumma labbayk, labbayk la sharika laka labbayk, innal-hamda wan-ni'mata laka wal-mulk, la sharika lak.",en:'Here I am, O Allah, here I am. Here I am, You have no partner, here I am. All praise, all blessings and all sovereignty belong to You. You have no partner.',src:'Sahih al-Bukhari & Muslim'},
+ {id:'masjid',cat:'Makkah',t:'Entering the masjid',when:'Step in with the right foot',ar:'بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَىٰ رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',tl:"Bismillah, was-salatu was-salamu 'ala Rasulillah. Allahumma-ftah li abwaba rahmatik.",en:'In the name of Allah, and peace and blessings be upon the Messenger of Allah. O Allah, open for me the doors of Your mercy.',src:'Sahih Muslim; Abu Dawud'},
+ {id:'stone',cat:'Tawaf',t:'At the Black Stone',when:'At the start of each circuit',ar:'بِسْمِ اللَّهِ، وَاللَّهُ أَكْبَرُ',tl:'Bismillah, wallahu akbar.',en:'In the name of Allah, and Allah is the Greatest.',src:'Reported from Ibn Umar; al-Bayhaqi'},
+ {id:'rabbana',cat:'Tawaf',t:'Yemeni Corner to the Black Stone',when:'Each circuit, between the two corners',ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',tl:"Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",en:'Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.',src:'Qur\'an 2:201; Abu Dawud'},
+ {id:'maqam',cat:'Tawaf',t:'At Maqam Ibrahim',when:'Before the two rak\'ahs after tawaf',ar:'وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى',tl:'Wattakhidhu min maqami Ibrahima musalla.',en:'And take the standing place of Ibrahim as a place of prayer.',src:"Qur'an 2:125; Sahih Muslim"},
+ {id:'safa',cat:"Sa'i",t:'Approaching Safa',when:"At the start of Sa'i",ar:'إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ، أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ',tl:"Innas-Safa wal-Marwata min sha'a'irillah. Abda'u bima bada'allahu bih.",en:'Indeed Safa and Marwa are among the symbols of Allah. I begin with what Allah began with.',src:"Qur'an 2:158; Sahih Muslim"},
+ {id:'onsafa',cat:"Sa'i",t:'On Safa and Marwa',when:'Facing the Ka\'bah, three times with du\'a between',ar:'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ',tl:"La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir. La ilaha illallahu wahdah, anjaza wa'dah, wa nasara 'abdah, wa hazamal-ahzaba wahdah.",en:'None has the right to be worshipped but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things. None has the right to be worshipped but Allah alone. He fulfilled His promise, helped His servant, and alone defeated the confederates.',src:'Sahih Muslim'},
+ {id:'arafah',cat:'Arafah',t:'The best du\'a of Arafah',when:'Throughout the 9th',ar:'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',tl:"La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir.",en:'None has the right to be worshipped but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things.',src:'Jami\' at-Tirmidhi'},
+ {id:'jamarat',cat:'Jamarat',t:'With each pebble',when:'Seven times at each pillar',ar:'اللَّهُ أَكْبَرُ',tl:'Allahu akbar.',en:'Allah is the Greatest.',src:'Sahih al-Bukhari'},
+ {id:'takbir',cat:'Mina',t:'Takbirat of the days of Tashriq',when:'From Fajr on the 9th to Asr on the 13th',ar:'اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ',tl:'Allahu akbar, Allahu akbar, la ilaha illallah, wallahu akbar, Allahu akbar, wa lillahil-hamd.',en:'Allah is the Greatest, Allah is the Greatest. None has the right to be worshipped but Allah. Allah is the Greatest, Allah is the Greatest, and to Allah belongs all praise.',src:'Reported from Ibn Mas\'ud; Ibn Abi Shaybah'},
+ {id:'zamzam',cat:'Makkah',t:'Drinking Zamzam',when:'Facing the qiblah, in three sips',ar:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ',tl:"Allahumma inni as'aluka 'ilman nafi'an, wa rizqan wasi'an, wa shifa'an min kulli da'.",en:'O Allah, I ask You for beneficial knowledge, abundant provision, and a cure for every illness.',src:'Reported from Ibn Abbas; ad-Daraqutni. "Zamzam is for whatever it is drunk for" (Ibn Majah)'},
+];
+const AUD_BASE='https://albait-hajj-guide.fatimahpatel42.workers.dev/audio/';
+const PICO='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+function playBtn(id){return `<button class="play" data-aud="${id}" aria-label="Listen"><span class="pi">${PICO}</span><span class="eq"><i></i><i></i><i></i></span><span class="lb">Listen</span></button>`;}
+const player=new Audio();player.preload='none';let playingId=null;
+function setPlayUI(){document.querySelectorAll('.play').forEach(b=>{const on=b.dataset.aud===playingId&&!player.paused;b.classList.toggle('on',on);b.querySelector('.lb').textContent=on?'Playing':'Listen';});}
+['play','pause','ended'].forEach(ev=>player.addEventListener(ev,()=>{if(ev==='ended')playingId=null;setPlayUI();}));
+player.addEventListener('error',()=>{const b=document.querySelector(`.play[data-aud="${playingId}"] .lb`);playingId=null;setPlayUI();if(b){b.textContent='Audio coming soon';setTimeout(setPlayUI,1800);}});
+document.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;e.preventDefault();const id=b.dataset.aud;
+ if(playingId===id&&!player.paused){player.pause();return;}playingId=id;player.src=AUD_BASE+id+'.mp3';b.classList.add('ld');player.play().catch(()=>{}).finally(()=>b.classList.remove('ld'));setPlayUI();});
+const PLACE_NAME={haram:'Masjid al-Haram, Makkah',safa:'Safa & Marwa, Makkah',mina:'Mina',arafat:'Arafat',muzdalifah:'Muzdalifah',jamarat:'Jamarat, Mina'};
+const IC={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.1 2 5 4.4 2.6 7.5 2.6c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1C19.6 2.6 22 5 22 8.1c0 3.8-3.4 6.9-8.6 11.6z"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>',
+ l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'};
+const dEl=$('#days'),tl=$('#tl');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<i>${i+1}</i><b>${esc(s.t)}</b><span>${esc(s.d)}</span>`;b.onclick=()=>pick(i,true);dEl.appendChild(b);});
+function edge(){tl.classList.toggle('l',dEl.scrollLeft>4);tl.classList.toggle('r',dEl.scrollLeft+dEl.clientWidth<dEl.scrollWidth-4);}
+dEl.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);
+$('#tlp').onclick=()=>dEl.scrollBy({left:-dEl.clientWidth*.7,behavior:'smooth'});$('#tln').onclick=()=>dEl.scrollBy({left:dEl.clientWidth*.7,behavior:'smooth'});
+let cur=0;
+function pick(i,user){cur=i;[...dEl.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);b.setAttribute('aria-selected',j===i);b.querySelector('i').textContent=j<i?'✓':j+1;});
+ const s=STEPS[i],du=DUAS.find(d=>d.id===s.dua),pv=STEPS[i-1],nx=STEPS[i+1];
+ const t=$('#stxt');t.style.animation='none';void t.offsetWidth;t.style.animation='';
+ $('#jsel select').value=i;t.innerHTML=`<div class="chips"><span class="chip">${IC.clock}${esc(s.when)}</span><button class="chip" data-place="${s.place}" title="Show on the map">${IC.pin}${esc(PLACE_NAME[s.place]||'')}</button></div>
+ <h3>${esc(s.t)}</h3>
+ <ol class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>
+ <div class="why"><div class="wi">${IC.heart}</div><div><b>Why we do it</b><p>${esc(s.why)}</p></div></div>`+
+ (du?`<div class="duac"><div class="dh"><span>Du'a · ${esc(du.t)}</span><span class="bt">${playBtn(du.id)}<button class="cp" data-id="${du.id}">${IC.copy}<span>Copy</span></button></span></div><div class="ar">${du.ar}</div><div class="tr">${esc(du.tl)}</div><div class="en">${esc(du.en)}</div><div class="src">${esc(du.src)}</div></div>`:'')+
+ `<div class="snav"><button class="sb" data-go="${i-1}" ${pv?'':'disabled'}>${IC.l}<span><small>Previous</small>${pv?esc(pv.t):'This is the first step'}</span></button><button class="sb nx" data-go="${i+1}" ${nx?'':'disabled'}><span><small>${nx?'Next step':'Hajj complete'}</small>${nx?esc(nx.t):'Hajj mabrur, in sha Allah'}</span>${IC.r}</button></div>`;
+ 
+ store.step=i;save();setupDemo(s.demo);
+ if(user&&!matchMedia('(prefers-reduced-motion: reduce)').matches)startDemo();}
+$('#jsel select').innerHTML=STEPS.map((x,j)=>`<option value="${j}">Step ${j+1} of ${STEPS.length} · ${esc(x.t)}</option>`).join('');$('#jsel select').onchange=e=>pick(+e.target.value,true);
+$('#stxt').addEventListener('click',async e=>{const go=e.target.closest('[data-go]');if(go&&!go.disabled){pick(+go.dataset.go,true);const r=$('#step').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('#tl').scrollIntoView({behavior:'smooth',block:'start'});return;}
+ const pl=e.target.closest('[data-place]');if(pl){showPlace(pl.dataset.place);$('#map').scrollIntoView({behavior:'smooth'});return;}
+ const cp=e.target.closest('.cp');if(cp){const d=DUAS.find(x=>x.id===cp.dataset.id);const sp=cp.querySelector('span');try{await navigator.clipboard.writeText(`${d.ar}\n${d.tl}\n${d.en}`);sp.textContent='Copied';}catch(_){sp.textContent='Copy blocked';}setTimeout(()=>sp.textContent='Copy',1600);}});
+
+/* ---------- DEMOS ---------- */
+const svg=$('#dsvg'),cnt=$('#dcnt'),cap=$('#dcap'),play=$('#dplay'),pips=$('#dpips'),bari=$('#dbari');let anim=null,demo=null,defs=null;
+const NS='http://www.w3.org/2000/svg';
+function E(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+function T(x,y,s,a,p){const t=E('text',Object.assign({x,y,'text-anchor':'middle',fill:'#fff','font-size':14,'font-family':'Poppins,sans-serif'},a||{}),p);t.textContent=s;return t;}
+function G(id,stops,o){const g=E((o&&o.r)?'radialGradient':'linearGradient',Object.assign({id},(o&&o.r)?{cx:o.cx||.5,cy:o.cy||.5,r:o.rr||.5}:(o&&o.h)?{x1:0,y1:0,x2:1,y2:0}:{x1:0,y1:0,x2:0,y2:1}),defs);g._s=stops.map(([of,c,op])=>E('stop',{offset:of,'stop-color':c,'stop-opacity':op==null?1:op},g));return g;}
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647;}
+function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function pill(y,s){const g=E('g',{});const r=E('rect',{y:y-17,height:30,rx:15,fill:'rgba(42,5,24,.72)',stroke:'rgba(244,230,204,.25)'},g);const t=T(200,y+3,s,{'font-size':13,'font-weight':500,fill:'#f4e6cc'},g);g.set=v=>{if(t.textContent===v)return;t.textContent=v;const w=Math.min(380,v.length*7+36);r.setAttribute('x',200-w/2);r.setAttribute('width',w);};g.set(s+' ');g.set(s);return g;}
+function fig(p,col){const g=E('g',{},p);E('ellipse',{cx:0,cy:2,rx:13,ry:3.5,fill:'rgba(0,0,0,.28)'},g);E('path',{d:'M-10,0 L-8,-26 Q0,-33 8,-26 L10,0Z',fill:col||'#fbf8f2',stroke:'#d6cab4','stroke-width':1},g);E('path',{d:'M-8,-26 Q2,-22 9,-8',fill:'none',stroke:'#e4dac8','stroke-width':1.4},g);E('circle',{cx:0,cy:-35,r:7,fill:'#c98e66'},g);return g;}
+function pos(g,x,y,s){g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})${s?` scale(${s},${Math.abs(s)})`:''}`);}
+const DEMOS={
+ talbiyah:{ttl:'Entering ihram on the flight',dur:13000,cap:'Your pilot announces the miqat. Be in ihram before you cross it, make the intention, and begin the Talbiyah: men aloud, women quietly.',
+  draw(){const r=rng(7);G('sk',[[0,'#1a0312'],[.6,'#5c0b37'],[1,'#b5476f']]);E('rect',{width:400,height:400,fill:'url(#sk)'});
+   for(let i=0;i<50;i++)E('circle',{cx:r()*400,cy:r()*200,r:r()*1.3+.3,fill:'#fff',opacity:r()*.6+.2});
+   G('sun',[[0,'#ffe2a8',.9],[1,'#ffb37a',0]],{r:1});E('circle',{cx:330,cy:330,r:120,fill:'url(#sun)'});
+   this.cl=[[60,90,1],[250,60,.7],[140,200,1.2],[320,170,.9]].map(([x,y,s])=>{const g=E('g',{opacity:.22});[[0,0,40,12],[22,-8,26,12],[-20,-4,22,9]].forEach(([a,b,c,d])=>E('ellipse',{cx:a,cy:b,rx:c,ry:d,fill:'#f4e6cc'},g));g._x=x;g._y=y;g._s=s;return g;});
+   E('path',{d:'M0,345 Q100,320 200,338 T400,330 L400,400 L0,400Z',fill:'#2a0518',opacity:.9});
+   E('line',{x1:210,y1:46,x2:210,y2:338,stroke:'#ffd98a','stroke-width':2,'stroke-dasharray':'6 7',opacity:.85});T(210,36,'MIQAT',{'font-size':12,'font-weight':600,fill:'#ffd98a','letter-spacing':3});
+   this.trail=E('line',{y1:0,y2:0,stroke:'#fff','stroke-width':3,'stroke-linecap':'round',opacity:.18});
+   this.pl=E('g',{});E('path',{d:'M-30,-4 L-40,-22 L-32,-22 L-18,-5Z',fill:'#e9dcc8'},this.pl);E('path',{d:'M-38,0 Q-38,-7 -27,-7 L26,-7 Q42,-7 47,0 Q42,7 26,7 L-27,7 Q-38,7 -38,0Z',fill:'#fbf6ee'},this.pl);
+   E('path',{d:'M-4,3 L-22,26 L-13,26 L14,3Z',fill:'#e9dcc8'},this.pl);E('rect',{x:-26,y:-2,width:52,height:2.2,rx:1,fill:'#8a1353',opacity:.7},this.pl);for(let k=0;k<8;k++)E('circle',{cx:-20+k*6,cy:-3.3,r:1.1,fill:'#5c0b37'},this.pl);E('path',{d:'M38,-4 Q43,-3 44,0 L37,0Z',fill:'#5c0b37'},this.pl);
+   this.rings=[0,1,2].map(()=>E('circle',{cx:200,cy:262,r:30,fill:'none',stroke:'#ffd98a','stroke-width':2,opacity:0}));
+   this.ar=T(200,268,'',{'font-family':'Amiri,serif','font-size':34,fill:'#fff','font-weight':700});this.tr=T(200,298,'',{'font-size':13,fill:'#f4e6cc','font-style':'italic'});
+   this.st=pill(370,'Approaching the miqat: be in ihram');},
+  P:[['لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ','Labbayk Allahumma labbayk'],['لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ','Labbayka la sharika laka labbayk'],['إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ','Innal-hamda wan-ni\'mata laka wal-mulk'],['لَا شَرِيكَ لَكَ','La sharika lak']],
+  at(u){const p=Math.min(1,u/.42),x=-60+p*520,y=128+Math.sin(p*5)*4;pos(this.pl,x,y);this.trail.setAttribute('x1',Math.max(-60,x-300));this.trail.setAttribute('x2',x-40);this.trail.setAttribute('y1',y);this.trail.setAttribute('y2',y);
+   this.cl.forEach(c=>pos(c,((c._x-u*160*c._s)%480+480)%480-40,c._y,c._s));
+   const crossed=x>210;this.st.set(u>=1?'Keep repeating the Talbiyah until the Jamarat on the 10th':crossed?'Intention made: "Labbayk Allahumma Umrah"':'Approaching the miqat: be in ihram');
+   if(u>.26){const k=Math.min(3.999,(u-.26)/.74*4),i=Math.floor(k),f=k-i,o=u>=1?1:Math.min(1,f*5,(1-f)*5);this.ar.textContent=this.P[i][0];this.tr.textContent=this.P[i][1];this.ar.setAttribute('opacity',o);this.tr.setAttribute('opacity',o);
+    this.rings.forEach((c,j)=>{const q=(u*4+j/3)%1;c.setAttribute('r',40+q*120);c.setAttribute('opacity',(1-q)*.7);});}else{this.ar.textContent='';this.tr.textContent='';this.rings.forEach(c=>c.setAttribute('opacity',0));}return 0;}},
+ tawaf:{ttl:'Tawaf around the Ka\'bah',unit:'Circuit',n:7,cap:'Seven circuits anticlockwise, keeping the Ka\'bah on your left. Each one starts and ends level with the Black Stone (gold line).',
+  draw(){const r=rng(3);G('mt',[[0,'#fbf7ef'],[.75,'#e9dfcd'],[1,'#c9b896']],{r:1});E('rect',{width:400,height:400,fill:'#3a0624'});E('circle',{cx:200,cy:200,r:196,fill:'url(#mt)'});
+   [150,175].forEach(rr=>E('circle',{cx:200,cy:200,r:rr,fill:'none',stroke:'#d9ccb3','stroke-width':1}));
+   this.crowd=[];for(let i=0;i<190;i++){const rr=70+Math.pow(r(),.8)*118;if(rr>106&&rr<130&&r()<.6)continue;this.crowd.push({rr,a:r()*6.283,s:(0.9-rr/400)*(.8+r()*.4),e:E('circle',{r:2.3+r()*1.1,fill:r()<.85?'#fff':'#e8d6b8',stroke:'#bfae8e','stroke-width':.6})});}
+   E('line',{x1:226,y1:230,x2:338,y2:342,stroke:'#c9a35c','stroke-width':3,opacity:.75,'stroke-linecap':'round'});
+   E('path',{d:'M174,170 C174,128 226,128 226,170',fill:'#f3ecdf',stroke:'#cfc2aa','stroke-width':5});T(200,154,'Hijr Isma\'il',{'font-size':9.5,fill:'#8a6a50'});
+   E('rect',{x:172,y:172,width:56,height:60,fill:'rgba(0,0,0,.25)',transform:'translate(4,5)'});E('rect',{x:172,y:170,width:56,height:62,fill:'#151214'});E('rect',{x:177,y:175,width:46,height:52,fill:'none',stroke:'#c9a35c','stroke-width':2.2});
+   this.bs=E('circle',{cx:227,cy:231,r:12,fill:'#ffd98a',opacity:.35});E('circle',{cx:227,cy:231,r:4.5,fill:'#c9a35c',stroke:'#fff','stroke-width':1.5});
+   E('path',{d:'M249,182 l6,-4 6,4 v7 h-12z',fill:'#c9a35c',stroke:'#fff','stroke-width':1});
+   T(282,252,'Black Stone',{'font-size':11.5,'font-weight':600,fill:'#8a1353'});T(272,176,'Maqam Ibrahim',{'font-size':9.5,fill:'#8a6a50','text-anchor':'start'});
+   E('circle',{cx:200,cy:200,r:118,fill:'none',stroke:'#8a1353','stroke-width':1.5,'stroke-dasharray':'3 6',opacity:.4});
+   this.tr=E('path',{fill:'none',stroke:'#8a1353','stroke-width':6,'stroke-linecap':'round',opacity:.85});
+   this.p=E('circle',{r:9,fill:'#8a1353',stroke:'#fff','stroke-width':3});
+   this.st=pill(30,'Start level with the Black Stone');},
+  at(u){this.crowd.forEach(c=>{const a=c.a+u*c.s*14;c.e.setAttribute('cx',200+Math.cos(a)*c.rr);c.e.setAttribute('cy',200-Math.sin(a)*c.rr);});
+   const f=u*7,lap=Math.min(7,Math.floor(f)),fr=u>=1?0:f%1,a0=-Math.PI/4,R=118,pt=a=>`${(200+Math.cos(a)*R).toFixed(1)},${(200-Math.sin(a)*R).toFixed(1)}`;
+   const a=a0+fr*6.283;this.p.setAttribute('cx',200+Math.cos(a)*R);this.p.setAttribute('cy',200-Math.sin(a)*R);
+   let d='';if(fr>0){d='M'+pt(a0);for(let k=1;k<=40;k++)d+=' L'+pt(a0+fr*6.283*k/40);}this.tr.setAttribute('d',d);
+   this.bs.setAttribute('opacity',.25+.25*Math.sin(u*60));
+   this.st.set(u>=1?'Seven circuits complete: pray two rak\'ahs':u===0?'Start level with the Black Stone':fr>.72&&fr<.98?'Rabbana atina fid-dunya hasanah…':fr<.06?'Bismillah, Allahu Akbar':'Circuit '+(lap+1)+': Ka\'bah on your left');return lap;}},
+ sai:{ttl:'Sa\'i between Safa and Marwa',unit:'Lap',n:7,cap:'Seven laps: Safa to Marwa is one, Marwa back to Safa is two. You finish at Marwa. Men jog lightly between the green lights.',
+  draw(){G('in',[[0,'#2a0518'],[1,'#5c0b37']]);E('rect',{width:400,height:400,fill:'url(#in)'});
+   for(let k=0;k<9;k++){const x=k*50;E('path',{d:`M${x},150 L${x},90 Q${x+25},55 ${x+50},90 L${x+50},150`,fill:'none',stroke:'#f4e6cc','stroke-width':2,opacity:.14});}
+   for(let k=0;k<12;k++)E('circle',{cx:20+k*33,cy:72,r:3,fill:'#ffd98a',opacity:.5});
+   G('gz',[[0,'#3ef08a',.42],[1,'#3ef08a',0]]);E('rect',{x:160,y:60,width:80,height:205,fill:'url(#gz)'});E('rect',{x:160,y:58,width:80,height:7,rx:3,fill:'#5cff9e'});
+   T(200,44,'GREEN LIGHTS',{'font-size':10.5,'font-weight':600,fill:'#9effc4','letter-spacing':2});
+   G('fl',[[0,'#efe7da'],[1,'#c9bba3']]);E('rect',{y:262,width:400,height:138,fill:'url(#fl)'});for(let k=0;k<8;k++)E('line',{x1:0,y1:276+k*16,x2:400,y2:276+k*16,stroke:'#b8aa90',opacity:.35});
+   G('rk',[[0,'#c49a72'],[1,'#7b5236']]);E('path',{d:'M0,264 L0,170 C30,150 70,168 92,205 C104,226 112,248 116,264Z',fill:'url(#rk)'});E('path',{d:'M400,264 L400,176 C372,156 330,170 308,206 C296,228 288,248 284,264Z',fill:'url(#rk)'});
+   T(52,302,'SAFA',{'font-size':15,'font-weight':700,fill:'#8a1353','letter-spacing':2});T(348,302,'MARWA',{'font-size':15,'font-weight':700,fill:'#8a1353','letter-spacing':2});
+   this.f=fig();this.st=pill(352,'Lap 1: Safa → Marwa');},
+  at(u){const f=u*7,lap=Math.min(7,Math.floor(f)),a=u>=1?1:f%1,go=lap%2===0||u>=1;let x=go?120+a*160:280-a*160;if(u>=1)x=280;const g=x>160&&x<240&&u>0&&u<1;
+   const y=270+(u>0&&u<1?-Math.abs(Math.sin(u*(g?260:150)))*(g?5:2):0);pos(this.f,x,y,go?1.05:-1.05);
+   this.st.set(u>=1?'Sa\'i complete at Marwa: now shave or trim':u===0?'Start at Safa, facing the Ka\'bah':`Lap ${lap+1}: ${go?'Safa → Marwa':'Marwa → Safa'}${g?' · jog lightly':''}`);return lap;}},
+ travel:{ttl:'Makkah to Mina',dur:8000,cap:'On the 8th your group takes you from Makkah to Mina, about 7 km. You pray Dhuhr to the next Fajr there, in your tent.',
+  draw(){G('dw',[[0,'#3a0a26'],[.55,'#a24a5c'],[1,'#f2b77e']]);E('rect',{width:400,height:400,fill:'url(#dw)'});E('circle',{cx:300,cy:215,r:30,fill:'#ffe0a6',opacity:.9});
+   E('path',{d:'M0,230 L40,190 L80,215 L130,170 L190,220 L240,180 L300,222 L350,186 L400,214 L400,260 L0,260Z',fill:'#6e2342',opacity:.8});
+   G('gd',[[0,'#d8b98e'],[1,'#a77b52']]);E('rect',{y:250,width:400,height:150,fill:'url(#gd)'});
+   const k='#2a0d1c';E('rect',{x:46,y:150,width:22,height:102,fill:k});E('rect',{x:50,y:134,width:14,height:18,fill:k});E('path',{d:'M57,108 L60,134 L54,134Z',fill:k});E('circle',{cx:57,cy:162,r:6,fill:'#ffd98a'});
+   [[20,190],[90,180],[110,196]].forEach(([x,y])=>{E('rect',{x,y,width:7,height:252-y,fill:k});E('path',{d:`M${x},${y} L${x+3.5},${y-12} L${x+7},${y}Z`,fill:k});});E('rect',{x:0,y:222,width:140,height:32,fill:k});
+   T(70,280,'Makkah',{'font-size':14,'font-weight':600,fill:'#5c0b37'});
+   for(let rw=0;rw<4;rw++)for(let c=0;c<6;c++){const x=262+c*22-rw*6,y=262+rw*16;E('path',{d:`M${x-10},${y+8} L${x},${y-4} L${x+10},${y+8}Z`,fill:'#fbf8f2',stroke:'#d6cab4','stroke-width':.8});}
+   T(318,346,'Mina',{'font-size':14,'font-weight':600,fill:'#5c0b37'});
+   this.rd=E('path',{d:'M88,300 C150,372 200,250 262,318',fill:'none',stroke:'#4a2a38','stroke-width':15,'stroke-linecap':'round'});E('path',{d:'M88,300 C150,372 200,250 262,318',fill:'none',stroke:'#f4e6cc','stroke-width':2,'stroke-dasharray':'7 9'});
+   T(176,300,'≈ 7 km',{'font-size':12,'font-weight':600,fill:'#fff'});
+   this.bus=E('g',{});E('rect',{x:-17,y:-10,width:34,height:17,rx:4,fill:'#8a1353',stroke:'#fff','stroke-width':1.2},this.bus);E('rect',{x:-13,y:-7,width:26,height:5,rx:1.5,fill:'#f4e6cc'},this.bus);[-9,9].forEach(x=>E('circle',{cx:x,cy:8,r:3,fill:'#2a0d1c'},this.bus));
+   this.st=pill(30,'Morning of the 8th: re-enter ihram for Hajj');},
+  at(u){const L=this.rd.getTotalLength(),p=this.rd.getPointAtLength(u*L),q=this.rd.getPointAtLength(Math.min(L,u*L+2)),o=this.rd.getPointAtLength(Math.max(0,u*L-2));const ang=Math.atan2(q.y-o.y,q.x-o.x)*57.3;
+   this.bus.setAttribute('transform',`translate(${p.x.toFixed(1)},${(p.y-4).toFixed(1)}) rotate(${ang.toFixed(1)})`);
+   this.st.set(u>=1?'In Mina: Dhuhr, Asr, Maghrib, Isha & Fajr':u===0?'Morning of the 8th: re-enter ihram for Hajj':'On the way with your group, saying the Talbiyah');return 0;}},
+ arafah:{ttl:'Standing at Arafah',dur:11000,cap:'From midday to sunset on the 9th. Dhuhr and Asr are prayed together, then du\'a and dhikr until the sun goes down. Stay inside the boundary of Arafat.',
+  draw(){this.g=G('as',[[0,'#5f9fd3'],[1,'#f6e7c8']]);E('rect',{width:400,height:400,fill:'url(#as)'});
+   this.sun=E('circle',{r:22,fill:'#fff3c4'});this.glow=E('circle',{r:46,fill:'#fff3c4',opacity:.25});
+   E('path',{d:'M0,250 L50,214 L110,236 L160,206 L230,230 L290,200 L350,226 L400,210 L400,280 L0,280Z',fill:'#9a7a6a',opacity:.55});
+   G('pl',[[0,'#e6cfa6'],[1,'#c9a77a']]);E('rect',{y:268,width:400,height:132,fill:'url(#pl)'});
+   G('hl',[[0,'#b48a66'],[1,'#7d5539']]);E('path',{d:'M110,284 C150,232 172,196 200,192 C228,196 250,232 290,284Z',fill:'url(#hl)'});
+   E('rect',{x:196,y:150,width:8,height:44,rx:2,fill:'#fbf8f2'});T(200,140,'Jabal ar-Rahmah',{'font-size':11,'font-weight':600,fill:'#2a0d1c'});
+   const r=rng(11);for(let i=0;i<220;i++){let x=r()*400,y=286+r()*110;if(i<60){x=140+r()*120;y=284-r()*(80-Math.abs(x-200)*.9);if(y<200)continue;}E('circle',{cx:x,cy:y,r:1.5+r()*1.3,fill:'#fff',opacity:.9});}
+   for(let c=0;c<7;c++){const x=26+c*56;E('path',{d:`M${x-16},${380} L${x},${364} L${x+16},${380}Z`,fill:'#fbf8f2',stroke:'#d6cab4'});}
+   this.st=pill(30,'Midday: Dhuhr & Asr together');},
+  at(u){const s=this.g._s;s[0].setAttribute('stop-color',u<.7?mix('#5f9fd3','#7a3a6a',u/.7):mix('#7a3a6a','#2a0518',(u-.7)/.3));s[1].setAttribute('stop-color',u<.7?mix('#f6e7c8','#ffb27a',u/.7):mix('#ffb27a','#c2506a',(u-.7)/.3));
+   const a=u*Math.PI*.5,x=200+Math.sin(a)*165,y=70+(1-Math.cos(a))*200,c=mix('#fff3c4','#ff7a45',u);[this.sun,this.glow].forEach(e=>{e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('fill',c);});
+   this.st.set(u<.12?'Midday: Dhuhr & Asr together':u<.96?'Du\'a and dhikr, facing the qiblah':'Sunset: leave calmly for Muzdalifah');return 0;}},
+ stars:{ttl:'The night in Muzdalifah',dur:11000,cap:'Under the open sky: Maghrib and Isha together, rest, and pick up small pebbles. After Fajr, make du\'a until it is bright, then leave for Mina.',
+  draw(){G('ns',[[0,'#05010f'],[.7,'#2b0b3a'],[1,'#5c0b37']]);E('rect',{width:400,height:400,fill:'url(#ns)'});
+   G('dn',[[0,'#ff9a5c',.85],[1,'#ff9a5c',0]]);this.dawn=E('rect',{y:160,width:400,height:150,fill:'url(#dn)',opacity:0,transform:'rotate(180 200 235)'});
+   const r=rng(5);this.st_=[];for(let i=0;i<110;i++)this.st_.push({e:E('circle',{cx:r()*400,cy:r()*260,r:r()*1.5+.3,fill:'#fff'}),b:r()*.7+.3,p:r()*6});
+   E('circle',{cx:320,cy:70,r:17,fill:'#f4e6cc'});E('circle',{cx:328,cy:64,r:15,fill:'#0b0318'});
+   E('path',{d:'M0,290 Q120,260 220,284 T400,278 L400,400 L0,400Z',fill:'#3b0726'});E('path',{d:'M0,330 Q150,306 260,326 T400,320 L400,400 L0,400Z',fill:'#2a0518'});
+   for(let i=0;i<42;i++)E('ellipse',{cx:14+r()*372,cy:300+r()*78,rx:9,ry:3,fill:'#f4ece0',opacity:.85});
+   this.pb=[];for(let i=0;i<49;i++)this.pb.push(E('circle',{cx:150+(i%10)*10+r()*3,cy:372-Math.floor(i/10)*6,r:3,fill:'#a89f95',stroke:'#6d655d','stroke-width':.6,opacity:0}));
+   this.cnt=T(200,396,'',{'font-size':11,fill:'#f4e6cc'});this.st=pill(30,'After sunset: Maghrib & Isha together');},
+  at(u){this.st_.forEach(s=>s.e.setAttribute('opacity',(s.b*(.65+.35*Math.sin(u*50+s.p))*(1-Math.max(0,u-.75)*2.4)).toFixed(2)));
+   const n=Math.min(49,Math.floor(Math.max(0,u-.15)/.5*49));this.pb.forEach((p,i)=>p.setAttribute('opacity',i<n?1:0));this.cnt.textContent=n?`Pebbles collected: ${n}`:'';
+   this.dawn.setAttribute('opacity',Math.max(0,(u-.72)/.28));
+   this.st.set(u<.15?'After sunset: Maghrib & Isha together':u<.72?'Rest under the open sky, collect pebbles':'After Fajr: du\'a facing the qiblah, then leave');return 0;}},
+ jamarat:{ttl:'Stoning Jamrat al-Aqabah',unit:'Pebble',n:7,cap:'On the 10th, seven pebbles at the large pillar only, Jamrat al-Aqabah, saying "Allahu Akbar" with each. The Talbiyah stops with the first pebble.',
+  draw(){G('jb',[[0,'#7a1a4c'],[1,'#2a0518']]);E('rect',{width:400,height:400,fill:'url(#jb)'});
+   for(let k=0;k<4;k++)E('rect',{x:0,y:40+k*55,width:400,height:3,fill:'#f4e6cc',opacity:.06});
+   G('jf',[[0,'#efe7da'],[1,'#cbbfa9']]);E('rect',{y:300,width:400,height:100,fill:'url(#jf)'});
+   E('ellipse',{cx:250,cy:305,rx:130,ry:26,fill:'#b7a98f',stroke:'#9d8f75','stroke-width':3});
+   G('jw',[[0,'#f5efe4'],[1,'#c4b79f']],{h:1});E('path',{d:'M218,96 L282,96 L290,306 L210,306Z',fill:'url(#jw)'});E('rect',{x:214,y:88,width:72,height:10,rx:3,fill:'#e2d8c6'});
+   T(250,356,'Jamrat al-Aqabah',{'font-size':13,'font-weight':600,fill:'#5c0b37'});
+   this.pile=[];const r=rng(9);for(let i=0;i<7;i++)this.pile.push(E('circle',{cx:226+r()*48,cy:300+r()*10,r:3,fill:'#8f877e',opacity:0}));
+   this.f=fig();pos(this.f,86,318,1.15);this.p=E('circle',{r:4,fill:'#a89f95',stroke:'#fff','stroke-width':1});
+   this.ak=T(250,60,'',{'font-size':24,'font-weight':700,fill:'#ffd98a'});this.st=pill(386,'Seven pebbles, one at a time');},
+  at(u){const f=u*7,i=Math.min(7,Math.floor(f)),a=f%1,fly=u>0&&u<1;const x=98+a*140,y=272+(300-272)*a-Math.sin(a*Math.PI)*120;
+   this.p.setAttribute('cx',x);this.p.setAttribute('cy',y);this.p.setAttribute('opacity',fly&&a<.97?1:0);
+   this.pile.forEach((p,k)=>p.setAttribute('opacity',k<i?1:0));const ak=fly&&a>.72;this.ak.textContent=ak||u>=1?'اللّٰهُ أَكْبَر':'';this.ak.setAttribute('font-family','Amiri,serif');
+   this.st.set(u>=1?'Done: next, Qurbani, then shave or trim':u===0?'Seven pebbles, one at a time':'Pebble '+(i+1)+' · "Allahu Akbar"');return i;}},
+ jamarat3:{ttl:'All three Jamarat',unit:'Pebble',n:21,cap:'11th–13th, after midday: the small, middle and large pillars in order, seven pebbles each. Step aside and make du\'a after the first two.',
+  draw(){G('jb',[[0,'#7a1a4c'],[1,'#2a0518']]);E('rect',{width:400,height:400,fill:'url(#jb)'});
+   G('jf',[[0,'#efe7da'],[1,'#cbbfa9']]);E('rect',{y:296,width:400,height:104,fill:'url(#jf)'});G('jw',[[0,'#f5efe4'],[1,'#c4b79f']],{h:1});
+   this.X=[78,200,322];this.W=[['Small',110],['Middle',135],['Large',165]].map(([n,h],k)=>{const x=this.X[k];E('ellipse',{cx:x,cy:300,rx:52,ry:13,fill:'#b7a98f',stroke:'#9d8f75','stroke-width':2});const w=E('path',{d:`M${x-16},${300-h} L${x+16},${300-h} L${x+20},300 L${x-20},300Z`,fill:'url(#jw)',stroke:'#ffd98a','stroke-width':0});T(x,330,n,{'font-size':13,'font-weight':600,fill:'#5c0b37'});return w;});
+   this.f=fig();this.p=E('circle',{r:3.5,fill:'#a89f95',stroke:'#fff','stroke-width':1});this.st=pill(30,'Start at the small pillar');this.ak=T(200,72,'',{'font-size':16,fill:'#ffd98a','font-weight':600});},
+  at(u){const f=u*21,i=Math.min(21,Math.floor(f)),a=f%1,pi=Math.min(2,Math.floor(Math.min(20.999,f)/7)),px=this.X[pi],fly=u>0&&u<1;
+   this.W.forEach((w,k)=>w.setAttribute('stroke-width',k===pi&&fly?3:0));pos(this.f,px-50,384,.95);
+   const x=px-44+a*44,y=350-a*55-Math.sin(a*Math.PI)*80;this.p.setAttribute('cx',x);this.p.setAttribute('cy',y);this.p.setAttribute('opacity',fly&&a<.95?1:0);
+   const du=fly&&i%7===6&&a>.5&&pi<2;this.ak.textContent=fly?(du?'':'Allahu Akbar'):'';
+   this.st.set(u>=1?'Done for today, alhamdulillah':u===0?'Start at the small pillar':du?'Step aside, face the qiblah and make du\'a':['Small','Middle','Large'][pi]+' pillar · pebble '+(i%7+1)+' of 7');return i;}},
+};
+function setPips(n){pips.innerHTML='';if(!n||n<2)return;for(let k=0;k<n;k++){if(k&&k%7===0)pips.appendChild(Object.assign(document.createElement('span'),{className:'g'}));pips.appendChild(document.createElement('i'));}}
+function fillPips(v){[...pips.querySelectorAll('i')].forEach((p,k)=>p.classList.toggle('f',k<v));}
+function setBtn(s){$('#dplbl').textContent=s;$('#dpico').setAttribute('d',s==='Pause'?'M7 5h4v14H7zM13 5h4v14h-4z':s==='Replay'?'M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z':'M8 5.5v13l11-6.5z');}
+function setupDemo(k){cancelAnimationFrame(anim);anim=null;svg.innerHTML='';defs=E('defs',{});demo=DEMOS[k];demo.draw();demo.at(0);cap.textContent=demo.cap;$('#dttl').textContent=demo.ttl;bari.style.width='0%';
+ upos=0;setPips(demo.unit?demo.n:0);cnt.textContent=demo.unit?`${demo.unit} 0 of ${demo.n}`:'';setBtn('Play demo');}
+let upos=0;function startDemo(from){cancelAnimationFrame(anim);from=from||0;const dur=demo.dur||Math.min(21000,demo.n*2200);const t0=performance.now()-from*dur;setBtn('Pause');
+ const f=now=>{const u=Math.min(1,(now-t0)/dur);upos=u;const i=demo.at(u);bari.style.width=(u*100)+'%';if(demo.unit){const v=u>=1?demo.n:Math.min(demo.n,i+1);cnt.textContent=`${demo.unit} ${v} of ${demo.n}${u>=1?' ✓':''}`;fillPips(u>=1?demo.n:i);}
+  if(u<1)anim=requestAnimationFrame(f);else{anim=null;setBtn('Replay');}};anim=requestAnimationFrame(f);}
+function __demoAt(u){demo.at(u);}
+play.onclick=()=>{if(anim){cancelAnimationFrame(anim);anim=null;setBtn('Resume');return;}startDemo(upos>0&&upos<1?upos:0);};
+pick(Math.min(STEPS.length-1,store.step|0),false);
+// map pins focus journey
+PLACES.forEach(p=>p.el.addEventListener('dblclick',()=>{const i=STEPS.findIndex(s=>s.place===p.id);if(i>=0){pick(i,true);location.hash='journey';}}));
+
+/* ---------- TYPES ---------- */
+const TYPES=[
+ {n:"Tamattu'",ar:'التمتع',f:['Ihram for Umrah','Umrah: Tawaf, Sa\'i, cut hair','Out of ihram until the 8th','Ihram for Hajj on the 8th','Hajj days 8th–13th','Sacrifice required'],h:[3,5],p:"The most common choice for pilgrims from the UK, and the one recommended by the Prophet ﷺ for those who did not bring an animal."},
+ {n:'Qiran',ar:'القران',f:['Ihram for Umrah and Hajj together','Tawaf al-Qudum (and Sa\'i)','Stay in ihram throughout','Hajj days 8th–13th','Sacrifice required'],h:[2,3],p:"Umrah and Hajj combined in one ihram. The Prophet ﷺ performed Qiran in his Farewell Hajj."},
+ {n:'Ifrad',ar:'الإفراد',f:['Ihram for Hajj only','Tawaf al-Qudum (and Sa\'i)','Stay in ihram throughout','Hajj days 8th–13th','No sacrifice required'],h:[3],p:"Hajj on its own, with no Umrah joined to it. Often chosen by those living near Makkah."},
+];
+$('#tgrid').innerHTML=TYPES.map(t=>`<div class="tcard"><div class="ar">${t.ar}</div><h3>${t.n}</h3><div class="flow">${t.f.map((s,i)=>`<div class="${t.h.includes(i)?'h':''}">${esc(s)}</div>`).join('')}</div><p>${esc(t.p)}</p></div>`).join('');
+
+/* ---------- DUAS ---------- */
+const cats=['All',...new Set(DUAS.map(d=>d.cat))];let dcat='All';
+function renderDuas(){$('#dfilter').innerHTML=cats.map(c=>`<button class="${c===dcat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ $('#dlist').innerHTML=DUAS.filter(d=>dcat==='All'||d.cat===dcat).map(d=>`<div class="dua"><div class="dtop"><div><span class="dcat">${esc(d.cat)}</span><div class="t">${esc(d.t)}</div><p class="w">${esc(d.when)}</p></div>${playBtn(d.id)}</div><div class="ar">${d.ar}</div><div class="tl">${esc(d.tl)}</div><div class="en">${esc(d.en)}</div><div class="dfoot"><span class="src">${esc(d.src)}</span><button data-copy="${esc(d.id)}">Copy</button></div></div>`).join('');}
+renderDuas();
+$('#dfilter').onclick=e=>{const c=e.target.dataset.c;if(c){dcat=c;renderDuas();}};
+$('#dlist').onclick=async e=>{if(e.target.closest('.play'))return;const id=e.target.dataset.copy;if(!id)return;const d=DUAS.find(x=>x.id===id);try{await navigator.clipboard.writeText(`${d.ar}\n${d.tl}\n${d.en}`);e.target.textContent='Copied';}catch(_){e.target.textContent='Copy not allowed here';}setTimeout(()=>e.target.textContent='Copy',1600);};
+
+/* ---------- PREP COURSE ---------- */
+const MODS=[
+ {t:'1. Registration & documents',p:'Get booked and paperwork ready.',i:['Create your Nusuk Hajj account','Add companions and choose an Al Bait package','Passport valid for 6+ months','Hajj visa issued through Nusuk','Travel insurance arranged']},
+ {t:'2. Health',p:'See your GP well before you fly.',i:['Meningitis ACWY vaccine certificate','Check other vaccines your GP recommends','Enough regular medication, with prescriptions','Start walking daily to build stamina','Comfortable, broken-in sandals']},
+ {t:'3. Learn the rituals',p:'Use the journey section above.',i:['Understand the 3 types of Hajj','Learn the steps of Tawaf and Sa\'i','Know what to do on each day, 8th–13th','Watch every demo in the journey','Score 8+ on the quiz']},
+ {t:'4. Ihram rules',p:'Know what is not allowed in ihram.',i:['No perfume or scented soap','No cutting hair or nails','Men: no stitched clothing, head uncovered','No hunting or marital relations','Unscented toiletries packed']},
+ {t:'5. Packing',p:'Pack light; you will walk a lot.',i:['2 sets of ihram (men) / modest clothing (women)','Small backpack and pebble pouch','Refillable water bottle','Power bank and phone charger','Pocket Qur\'an and du\'a list']},
+ {t:'6. Heart & soul',p:'The most important preparation.',i:['Make sincere tawbah','Settle debts and ask forgiveness from people','Write your personal du\'a list','Write a will','Learn the Talbiyah by heart']},
+];
+store.prep=store.prep||{};
+function renderPrep(){$('#mods').innerHTML=MODS.map((m,mi)=>`<div class="mod"><h3>${esc(m.t)}</h3><p>${esc(m.p)}</p>${m.i.map((x,ii)=>{const id=`p${mi}-${ii}`;return `<label><input type="checkbox" id="${id}" ${store.prep[id]?'checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('');upd();}
+function upd(){const tot=MODS.reduce((a,m)=>a+m.i.length,0),done=Object.values(store.prep).filter(Boolean).length;$('#progi').style.width=(done/tot*100)+'%';$('#progt').textContent=`${done} of ${tot} done`+(done===tot?' · Masha\'Allah, you are ready!':'');}
+renderPrep();$('#mods').addEventListener('change',e=>{if(e.target.type==='checkbox'){store.prep[e.target.id]=e.target.checked;save();upd();}});
+
+/* ---------- QUIZ ---------- */
+const Q=[
+ ['What is the most important pillar of Hajj, without which there is no Hajj?',['Tawaf al-Wada\'','Standing at Arafah','Stoning the Jamarat','Drinking Zamzam'],1,'The Prophet ﷺ said: "Hajj is Arafah."'],
+ ['In which direction is Tawaf performed?',['Clockwise','Anticlockwise, with the Ka\'bah on your left','Either direction','Anticlockwise, with the Ka\'bah on your right'],1,'Tawaf is anticlockwise, keeping the Ka\'bah on your left.'],
+ ['Where does Sa\'i begin and end?',['Begins at Marwa, ends at Safa','Begins and ends at Safa','Begins at Safa, ends at Marwa','Begins at the Black Stone'],2,'Seven laps from Safa, finishing at Marwa.'],
+ ['Whose search for water does Sa\'i commemorate?',['Sarah','Maryam','Hajar','Khadijah'],2,'Hajar ran between Safa and Marwa for her son Isma\'il, and Allah brought forth Zamzam.'],
+ ['Which pillar alone is stoned on the 10th of Dhul Hijjah?',['The small Jamrah','The middle Jamrah','Jamrat al-Aqabah (the large one)','All three'],2,'Only Jamrat al-Aqabah on the 10th; all three on the days after.'],
+ ['How many pebbles are thrown at each pillar?',['3','5','7','10'],2,'Seven pebbles, saying "Allahu Akbar" with each.'],
+ ['Where do pilgrims spend the night after the Day of Arafah?',['Mina','Muzdalifah','Makkah','Arafat'],1,'They pray Maghrib and Isha together in Muzdalifah and spend the night there.'],
+ ['Which type of Hajj is most common for UK pilgrims?',['Ifrad','Qiran','Tamattu\'','Umrah only'],2,'Tamattu\': Umrah first, then Hajj, with a sacrifice.'],
+ ['Which of these is NOT allowed in the state of ihram?',['Drinking water','Wearing perfume','Making du\'a','Sleeping'],1,'Perfume is one of the restrictions of ihram.'],
+ ['What is the last act before leaving Makkah?',['Sa\'i','Tawaf al-Wada\' (the Farewell Tawaf)','Visiting Arafat','Stoning'],1,'The Farewell Tawaf, so the last thing you do is be with the House.'],
+];
+const Q2=[
+ ['On which day do pilgrims go to Mina for the Day of Tarwiyah?',['7th Dhul Hijjah','8th Dhul Hijjah','9th Dhul Hijjah','10th Dhul Hijjah'],1,'The 8th is the Day of Tarwiyah, spent in Mina.'],
+ ['What is the 9th of Dhul Hijjah called?',['Yawm an-Nahr','The Day of Tarwiyah','The Day of Arafah','A Day of Tashriq'],2,'The 9th is the Day of Arafah, the heart of Hajj.'],
+ ['When do pilgrims leave Arafat?',['Before Dhuhr','At Asr time','After sunset','After Fajr on the 10th'],2,'Pilgrims stay until sunset, then leave calmly for Muzdalifah.'],
+ ['How are Maghrib and Isha prayed in Muzdalifah?',['Separately, each at its time','Together, after arriving in Muzdalifah','Only Isha is prayed','They are prayed back in Makkah'],1,'They are joined together once pilgrims reach Muzdalifah.'],
+ ['Which tawaf is a pillar of Hajj, done on or after the 10th?',['Tawaf al-Qudum','Tawaf al-Ifadah','Tawaf al-Wada\'','A voluntary tawaf'],1,'Tawaf al-Ifadah (also called Tawaf az-Ziyarah) is a pillar of Hajj.'],
+ ['What are the 11th, 12th and 13th of Dhul Hijjah called?',['The Days of Tashriq','The Days of Tarwiyah','The White Days','The Days of Arafah'],0,'The Days of Tashriq, spent in Mina stoning the Jamarat.'],
+ ['What is the earliest a pilgrim may leave Mina at the end of Hajj?',['On the 10th, after stoning','On the 11th, after stoning','On the 12th, after stoning and before sunset','Only on the 14th'],2,'Leaving on the 12th is allowed if you set off before sunset.'],
+ ['In what order are the three Jamarat stoned on the 11th–13th?',['Large, middle, small','Small, middle, large','Middle, small, large','Any order'],1,'Small first, then middle, then Jamrat al-Aqabah.'],
+ ['When does the Talbiyah stop?',['On reaching Makkah','At sunset on the Day of Arafah','When stoning Jamrat al-Aqabah on the 10th begins','After the Farewell Tawaf'],2,'It stops with the first pebble at Jamrat al-Aqabah.'],
+ ['Where is Masjid Namirah?',['Mina','Muzdalifah','Arafah','Makkah'],2,'Masjid Namirah is at Arafah, where the Arafah sermon is given.'],
+ ['Where is Masjid al-Khayf?',['Mina','Arafah','Madinah','Muzdalifah'],0,'Masjid al-Khayf is in Mina.'],
+ ['Where is Jabal ar-Rahmah, the Mount of Mercy?',['Mina','Arafat','Makkah','Muzdalifah'],1,'It is the hill in the plain of Arafat.'],
+];
+const Q3=[
+ ['Which of these is not allowed for men in ihram?',['Wearing sandals','Covering the head','Carrying a bag','Using unscented soap'],1,'Men must not cover the head in ihram.'],
+ ['Which two things should a woman not wear in ihram?',['Socks and shoes','Niqab and gloves','Coloured clothes and a hijab','A coat and a scarf'],1,'The Prophet ﷺ said a woman in ihram should not wear the niqab or gloves (al-Bukhari).'],
+ ['What is a miqat?',['A tent in Mina','A boundary where pilgrims must enter ihram','A type of tawaf','The rope around the Ka\'bah'],1,'Pilgrims may not pass the miqat towards Makkah without ihram.'],
+ ['What is the miqat for people coming from Madinah?',['Yalamlam','Dhul Hulayfah (Abyar Ali)','Qarn al-Manazil','Al-Juhfah'],1,'Dhul Hulayfah, known today as Abyar Ali.'],
+ ['In Hajj Tamattu\', what happens between Umrah and the 8th?',['You stay in ihram the whole time','You leave ihram until the 8th','You must stay in Mina','You perform Sa\'i every day'],1,'After Umrah you leave ihram, then enter it again on the 8th.'],
+ ['Which pilgrims must offer a sacrifice (hady)?',['Only Ifrad pilgrims','Tamattu\' and Qiran pilgrims','Everyone who visits Madinah','No one'],1,'Tamattu\' and Qiran require a hady.'],
+ ['Raml (walking briskly) is done by men in…',['All seven circuits of every tawaf','The first three circuits of the first tawaf','Sa\'i only','The Farewell Tawaf'],1,'Men walk briskly in the first three circuits of the arrival or Umrah tawaf.'],
+ ['When is idtiba\' (uncovering the right shoulder) done?',['The whole time in ihram','During prayer','During the tawaf that is followed by Sa\'i','While stoning'],2,'Only during that tawaf, not in prayer or the rest of ihram.'],
+ ['How many rak\'ahs are prayed after completing tawaf?',['One','Two','Four','None'],1,'Two rak\'ahs, behind Maqam Ibrahim if possible.'],
+ ['For men leaving ihram, which is better?',['Trimming','Shaving the head','Cutting one strand','Neither'],1,'The Prophet ﷺ made du\'a three times for those who shaved, then once for those who trimmed.'],
+ ['How much hair do women cut to leave ihram?',['A fingertip\'s length','Half the hair','All of it','None'],0,'About a fingertip\'s length from the end.'],
+ ['How often is Hajj obligatory?',['Every year','Every five years','Once in a lifetime, for those able','Only for scholars'],2,'Once in a lifetime for every Muslim who is able.'],
+];
+const Q4=[
+ ['Who built the Ka\'bah with his son Isma\'il?',['Nuh','Ibrahim','Musa','Adam'],1,'Ibrahim and Isma\'il عليهما السلام raised its foundations (Qur\'an 2:127).'],
+ ['The well of Zamzam first gushed out for…',['Hajar and Isma\'il','Ibrahim and Sarah','The Quraysh','Abdul Muttalib'],0,'Allah brought forth Zamzam for Hajar and baby Isma\'il.'],
+ ['Where did the Prophet ﷺ deliver his Farewell Sermon?',['Madinah','Arafah','Ta\'if','Badr'],1,'He delivered it at Arafah during his only Hajj.'],
+ ['In which year did the Prophet ﷺ perform his only Hajj?',['2 AH','6 AH','8 AH','10 AH'],3,'The Farewell Hajj was in 10 AH.'],
+ ['Stoning the Jamarat recalls…',['Ibrahim rejecting Shaytan','The Battle of Badr','The building of Masjid an-Nabawi','Musa crossing the sea'],0,'Shaytan tried to stop Ibrahim from obeying Allah, and he stoned him.'],
+ ['The Qurbani (sacrifice) recalls…',['Nuh\'s ark','Ibrahim\'s readiness to sacrifice his son','Yusuf\'s dream','Isa\'s birth'],1,'Allah ransomed Isma\'il with a great sacrifice (Qur\'an 37:107).'],
+ ['What does "Labbayk" mean?',['Thank you','Here I am, at Your service','Peace be upon you','God is great'],1,'It is the pilgrim answering the call of Allah.'],
+ ['What is Maqam Ibrahim?',['A tent in Mina','The stone Ibrahim stood on while building the Ka\'bah','A mountain at Arafat','The door of the Ka\'bah'],1,'The stone bearing his footprints, near the Ka\'bah.'],
+ ['According to the hadith, what is the reward for an accepted Hajj?',['Nothing less than Paradise','A long life','Wealth','Good health'],0,'"An accepted Hajj has no reward except Paradise" (al-Bukhari and Muslim).'],
+ ['A pilgrim who avoids obscenity and wrongdoing returns…',['Rich','Like the day his mother bore him','A scholar','Famous'],1,'Free of sins, like a newborn (al-Bukhari).'],
+ ['What does "Hajj mabrur" mean?',['A short Hajj','An accepted, righteous Hajj','A Hajj done twice','A Hajj by plane'],1,'A Hajj done sincerely and correctly, then followed by good deeds.'],
+ ['Who called people to Hajj when Allah commanded it?',['Ibrahim','Sulayman','Dawud','Yunus'],0,'"And proclaim the Hajj among the people" (Qur\'an 22:27) was said to Ibrahim.'],
+];
+const LV=[{t:'First steps',d:'The basics every pilgrim needs',q:Q},{t:'The days of Hajj',d:'What happens from the 8th to the 13th',q:Q2},{t:'Ihram & rulings',d:'For the well-prepared pilgrim',q:Q3},{t:'Stories & meanings',d:'The why behind every rite',q:Q4}];
+store.lv=store.lv||{};if(store.best&&!store.lv[0])store.lv[0]=store.best;
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nstar=s=>s>=10?3:s>=9?2:s>=7?1:0;const starH=n=>`<span class="stars">${'<b>★</b>'.repeat(n)}${'★'.repeat(3-n)}</span>`;
+let L=null,qs=[],qi=0,score=0,streak=0,missed=[];
+function unlocked(i){return i===0||(store.lv[i-1]|0)>=7;}
+function startLv(i){L=i;qs=shuf(LV[i].q).slice(0,10).map(([q,o,c,e])=>{const ord=shuf(o.map((x,k)=>k));return{q,o:ord.map(k=>o[k]),c:ord.indexOf(c),e};});qi=0;score=0;streak=0;missed=[];renderQ();}
+function renderQ(){const b=$('#qbox');
+ if(L===null){b.innerHTML=`<div class="lvls">${LV.map((l,i)=>{const ok=unlocked(i),best=store.lv[i]|0;return `<button class="lvl" data-l="${i}" ${ok?'':'disabled'}>${ok?'':`<span class="lock">${LOCK}</span>`}<span class="lk">Level ${i+1}</span><h3>${esc(l.t)}</h3><p>${ok?esc(l.d):'Score 7 or more on level '+i+' to unlock'}</p><span class="ft">${starH(nstar(best))}<span>${best?`Best ${best}/10`:ok?'Not played yet':''}</span></span></button>`;}).join('')}</div>`;
+  b.querySelectorAll('.lvl').forEach(x=>x.onclick=()=>startLv(+x.dataset.l));return;}
+ if(qi>=qs.length){const prev=store.lv[L]|0;store.lv[L]=Math.max(prev,score);if(L===0)store.best=store.lv[0];save();const st=nstar(score),nx=L+1<LV.length&&score>=7;
+  b.innerHTML=`<div class="qres"><div class="qtop" style="justify-content:center"><b>Level ${L+1} · ${esc(LV[L].t)}</b></div><div class="big">${'<b>★</b>'.repeat(st)}${'★'.repeat(3-st)}</div><h3 style="margin:6px 0">${score} out of ${qs.length}</h3>
+   <p style="color:#f1d9e6;margin:0">${score===10?'Perfect score, masha\'Allah!':score>=7?'Well done, masha\'Allah.'+(nx&&prev<7?' Level '+(L+2)+' is unlocked.':''):'Score 7 or more to unlock the next level. Review the journey and try again.'}</p>
+   <div class="btns">${nx?`<button class="qb" id="qnx">Next level →</button>`:''}<button class="qb ${nx?'o':''}" id="qag">Try again</button><button class="qb o" id="qall">All levels</button></div>
+   ${missed.length?`<div class="miss"><p style="margin:0;color:var(--gold);font-weight:600;font-size:14px">Review what you missed</p>${missed.map(m=>`<div><b>${esc(m.q)}</b>${esc(m.o[m.c])}. ${esc(m.e)}</div>`).join('')}</div>`:''}</div>`;
+  $('#qag').onclick=()=>startLv(L);$('#qall').onclick=()=>{L=null;renderQ();};if(nx)$('#qnx').onclick=()=>startLv(L+1);return;}
+ const it=qs[qi];b.innerHTML=`<div class="qtop"><b>Level ${L+1} · ${esc(LV[L].t)}</b><span>Question ${qi+1} of ${qs.length}</span><span class="sp">${streak>=2?`🔥 ${streak} in a row · `:''}Score ${score}</span></div><div class="qbar"><i style="width:${qi/qs.length*100}%"></i></div>
+  <h3>${esc(it.q)}</h3><div id="qopts">${it.o.map((x,i)=>`<button data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(x)}</span></button>`).join('')}</div><div id="qfb"></div><div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="qb" id="qnext" style="display:none">${qi+1<qs.length?'Next question':'See my score'} →</button><button class="qb o" id="qquit">Quit level</button></div>`;
+ $('#qquit').onclick=()=>{L=null;renderQ();};
+ $('#qopts').onclick=e=>{const bt=e.target.closest('button');if(!bt||$('#qopts').dataset.done)return;const i=+bt.dataset.i;$('#qopts').dataset.done=1;const ok=i===it.c;if(ok){score++;streak++;}else{streak=0;missed.push(it);}
+  [...$('#qopts').children].forEach((c,j)=>{if(j===it.c)c.classList.add('ok');else if(j===i)c.classList.add('no');});$('#qfb').innerHTML=`<b>${ok?'Correct!':'Not quite.'}</b> ${esc(it.e)}`;$('#qnext').style.display='inline-flex';$('#qnext').focus();};
+ $('#qnext').onclick=()=>{qi++;renderQ();};}
+renderQ();
+
+/* ---------- KIDS ---------- */
+store.kids=store.kids||{};
+const KG=[{id:'bag',e:'🎒',t:'Pack the bag'},{id:'tawaf',e:'🕋',t:'Tawaf time'},{id:'match',e:'🧩',t:'Match the places'},{id:'order',e:'🔢',t:'Hajj in order'},{id:'kq',e:'❓',t:'Kids quiz'},{id:'cert',e:'🏅',t:'My certificate'}];
+let kcur='bag';const kp=$('#kpanel');
+function kStars(){const n=['bag','tawaf','match','order','kq'].filter(k=>store.kids[k]).length;$('#kscount').textContent=`${n} / 5`;$('#kbadges').innerHTML=KG.slice(0,5).map(g=>`<span class="${store.kids[g.id]?'on':''}" title="${esc(g.t)}">${g.e}</span>`).join('');
+ $('#ktabs').innerHTML=KG.map(g=>`<button class="${g.id===kcur?'on':''}" data-k="${g.id}"><span>${g.e}</span>${esc(g.t)}${store.kids[g.id]?'<em>★</em>':''}</button>`).join('');return n;}
+function win(k,msg){const first=!store.kids[k];store.kids[k]=1;save();kStars();const m=kp.querySelector('.kmsg');if(m)m.innerHTML=`⭐ ${msg}${first?' You earned a star!':''}`;confetti();}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#ffc94d','#8a1353','#7fd19f','#f08aa3','#c9a35c'];for(let i=0;i<40;i++){const d=document.createElement('i');const x=Math.random()*100;d.style.cssText=`position:absolute;left:${x}%;top:-10px;width:8px;height:12px;border-radius:2px;background:${c[i%5]};z-index:5;pointer-events:none;transition:transform 1.6s cubic-bezier(.2,.7,.4,1),opacity 1.6s`;kp.style.position='relative';kp.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translate(${(Math.random()-.5)*160}px,${300+Math.random()*200}px) rotate(${Math.random()*720}deg)`;d.style.opacity=0;});setTimeout(()=>d.remove(),1700);}}
+const KR={
+ bag(){const IT=[['🤍','Ihram sheets',1,'Men wear two plain white sheets.'],['🕌','Prayer mat',1,''],['💧','Water bottle',1,'It is very hot. Drink lots of water!'],['👡','Comfy sandals',1,'Lots of walking!'],['📖','Du\'a book',1,''],['👝','Pebble pouch',1,'For the 70 pebbles from Muzdalifah.'],['🧴','Perfume',0,'No perfume in ihram!'],['🎮','Video game',0,'Hajj is time for Allah, not games.'],['💍','Fancy jewellery',0,'Keep it simple. Everyone is equal on Hajj.'],['☂️','Umbrella for shade',1,'Great for the hot sun at Arafah.'],['🍫','A big box of sweets',0,'Maybe one snack, not a whole box!'],['🪥','Unscented toothbrush & paste',1,'']];
+  const need=IT.filter(x=>x[2]).length;let got=0;
+  kp.innerHTML=`<h3>Pack the Hajj bag</h3><p class="kd">Tap the things a pilgrim needs. Careful: some things are not allowed in ihram!</p><div class="bag"><div class="items">${shuf(IT).map(x=>`<button data-ok="${x[2]}" data-tip="${esc(x[3])}" data-e="${x[0]}"><b>${x[0]}</b>${esc(x[1])}</button>`).join('')}</div>
+   <div class="suit"><b style="font-size:18px">My suitcase</b><div class="sl" id="sl"></div><div class="bar"><i id="sbar" style="width:0"></i></div><small id="scount">0 of ${need} packed</small></div></div><div class="kmsg"></div>`;
+  kp.querySelector('.items').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('in'))return;const m=kp.querySelector('.kmsg');
+   if(b.dataset.ok==='1'){b.classList.add('in');got++;$('#sl').insertAdjacentHTML('beforeend',`<span>${b.dataset.e}</span>`);$('#sbar').style.width=got/need*100+'%';$('#scount').textContent=`${got} of ${need} packed`;m.textContent=b.dataset.tip||'Good choice!';if(got===need)win('bag','All packed and ready to go!');}
+   else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');m.textContent='Oops! '+b.dataset.tip;}};},
+ tawaf(){let step=0;const per=4,tot=7*per;
+  kp.innerHTML=`<h3>Tawaf time</h3><p class="kd">Tap the circle (or the button) to walk around the Ka'bah. Go anticlockwise, seven times, and say "Allahu Akbar" at the Black Stone!</p><div class="tw"><svg id="twsvg" viewBox="0 0 300 300"><defs><radialGradient id="kmt"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e6d6b8"/></radialGradient></defs><circle cx="150" cy="150" r="150" fill="url(#kmt)"/><circle cx="150" cy="150" r="98" fill="none" stroke="#8a1353" stroke-width="2" stroke-dasharray="4 8" opacity=".4"/><rect x="122" y="122" width="56" height="56" rx="4" fill="#151214"/><rect x="122" y="136" width="56" height="7" fill="#c9a35c"/><circle cx="176" cy="176" r="6" fill="#c9a35c" stroke="#fff" stroke-width="2"/><path d="M150,40 a110,110 0 0 0 -95,55" fill="none" stroke="#c9a35c" stroke-width="4" stroke-linecap="round"/><path d="M48,86 l14,-1 -9,12z" fill="#c9a35c"/><text x="150" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#8a1353" font-family="Poppins">Ka'bah on your left</text><g id="kpil"><circle r="13" fill="#8a1353" stroke="#fff" stroke-width="4"/><text y="5" text-anchor="middle" font-size="13">🙂</text></g><text id="kak" x="150" y="105" text-anchor="middle" font-size="20" font-weight="800" fill="#e0a92e" font-family="Poppins"></text></svg>
+   <div><div class="laps" id="laps">${[1,2,3,4,5,6,7].map(n=>`<i>${n}</i>`).join('')}</div><button class="kbtn y" id="twgo">Walk! 👣</button><button class="kbtn" id="twr" style="margin-left:8px;display:none">Again</button><div class="kmsg">Start at the Black Stone (the gold dot).</div></div></div>`;
+  const pil=$('#kpil'),a0=-Math.PI/4;const place=f=>{const a=a0+f*2*Math.PI;pil.setAttribute('transform',`translate(${150+Math.cos(a)*98},${150-Math.sin(a)*98})`);};place(0);let anim2=null;
+  const go=()=>{if(step>=tot)return;const from=step/per,to=(step+1)/per;step++;cancelAnimationFrame(anim2);const t0=performance.now();const f=n=>{const u=Math.min(1,(n-t0)/350);place(from+(to-from)*u);if(u<1)anim2=requestAnimationFrame(f);};anim2=requestAnimationFrame(f);
+   const lap=Math.floor(step/per);[...$('#laps').children].forEach((x,i)=>x.classList.toggle('on',i<lap));const m=kp.querySelector('.kmsg');
+   if(step%per===0){$('#kak').textContent='Allahu Akbar!';setTimeout(()=>{const k=$('#kak');if(k)k.textContent='';},900);m.textContent=lap<7?`Round ${lap} done! ${7-lap} to go.`:'';}else m.textContent=`Round ${lap+1}: keep walking…`;
+   if(step===tot){win('tawaf','Seven rounds! Now pilgrims pray two rak\'ahs.');$('#twr').style.display='inline-flex';}};
+  $('#twgo').onclick=go;$('#twsvg').onclick=go;$('#twr').onclick=()=>KR.tawaf();},
+ match(){const P=[['🕋','Masjid al-Haram','Walk around the Ka\'bah'],['⛰️','Arafat','Stand and make du\'a all afternoon'],['⛺','Mina','Sleep in thousands of white tents'],['🌙','Muzdalifah','Sleep under the stars and pick pebbles'],['🏃','Safa & Marwa','Walk between two hills, like Hajar']];
+  let sel=null,done=0;
+  kp.innerHTML=`<h3>Match the places</h3><p class="kd">Tap a place, then tap what pilgrims do there.</p><div class="match"><div class="col" id="mA">${shuf(P).map(p=>`<button data-k="${esc(p[1])}"><b>${p[0]}</b>${esc(p[1])}</button>`).join('')}</div><div class="col" id="mB">${shuf(P).map(p=>`<button data-k="${esc(p[1])}">${esc(p[2])}</button>`).join('')}</div></div><div class="kmsg"></div>`;
+  $('#mA').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;$('#mA').querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;};
+  $('#mB').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;const m=kp.querySelector('.kmsg');if(!sel){m.textContent='First tap a place on the left.';return;}
+   if(b.dataset.k===sel.dataset.k){b.classList.add('ok');sel.classList.remove('sel');sel.classList.add('ok');sel=null;done++;m.textContent='Yes! That\'s right.';if(done===P.length)win('match','You matched them all!');}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');m.textContent='Not that one, try again!';}};},
+ order(){const S=[['🤍','Put on ihram'],['🕋','Tawaf'],['🏃','Sa\'i'],['⛺','Go to Mina'],['⛰️','Stand at Arafah'],['🌙','Night in Muzdalifah'],['🪨','Throw pebbles']];let n=0;
+  kp.innerHTML=`<h3>Hajj in order</h3><p class="kd">Tap the steps in the right order, from first to last.</p><div class="order"><div class="slots" id="slots">${S.map(()=>'<div>?</div>').join('')}</div><div class="cards" id="cards">${shuf(S).map(s=>`<button data-k="${esc(s[1])}"><b>${s[0]}</b>${esc(s[1])}</button>`).join('')}</div></div><div class="kmsg"></div>`;
+  $('#cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=kp.querySelector('.kmsg');if(b.dataset.k===S[n][1]){const sl=$('#slots').children[n];sl.classList.add('f');sl.innerHTML=b.innerHTML;b.remove();n++;m.textContent=n<S.length?'Great! What comes next?':'';if(n===S.length)win('order','Perfect order, masha\'Allah!');}
+   else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');m.textContent='Hmm, not yet. What comes before that?';}};},
+ kq(){const KQ=[['Which way do we walk around the Ka\'bah?',[['↺','Anticlockwise'],['↻','Clockwise']],0],['How many times do we walk around the Ka\'bah?',[['3️⃣','3 times'],['7️⃣','7 times']],1],['What special water do pilgrims drink?',[['💧','Zamzam'],['🥤','Fizzy drink']],0],['Who ran between Safa and Marwa looking for water?',[['👩','Hajar'],['👑','A queen']],0],['What do men wear in ihram?',[['🤍','Two white sheets'],['👔','A suit and tie']],0],['Where do pilgrims sleep in tents?',[['⛺','Mina'],['🏖️','At the beach']],0],['What do pilgrims say again and again?',[['🗣️','Labbayk Allahumma labbayk'],['🎵','A song']],0],['Who built the Ka\'bah with his son?',[['🧔','Prophet Ibrahim'],['🦸','A superhero']],0]];
+  let i=0,s=0;const q=shuf(KQ).map(([a,o,c])=>{const ord=shuf([0,1]);return[a,ord.map(k=>o[k]),ord.indexOf(c)];});
+  const r=()=>{if(i>=q.length){kp.innerHTML=`<h3>Kids quiz</h3><div class="kq" style="text-align:center"><div style="font-size:60px">${s>=6?'🏆':'🌟'}</div><h4>You got ${s} out of ${q.length}!</h4><button class="kbtn y" id="kqa">Play again</button></div><div class="kmsg" style="text-align:center"></div>`;$('#kqa').onclick=()=>KR.kq();if(s>=6)win('kq','Super smart pilgrim!');else kp.querySelector('.kmsg').textContent='Get 6 or more to earn a star. You can do it!';return;}
+   const [a,o,c]=q[i];kp.innerHTML=`<h3>Kids quiz</h3><p class="kd">Question ${i+1} of ${q.length} · ⭐ ${s}</p><div class="kq"><h4>${esc(a)}</h4><div class="op">${o.map((x,j)=>`<button data-j="${j}"><b>${x[0]}</b>${esc(x[1])}</button>`).join('')}</div></div><div class="kmsg"></div>`;
+   kp.querySelector('.op').onclick=e=>{const b=e.target.closest('button');if(!b||kp.querySelector('.op').dataset.d)return;kp.querySelector('.op').dataset.d=1;const ok=+b.dataset.j===c;if(ok)s++;b.classList.add(ok?'ok':'no');if(!ok)kp.querySelectorAll('.op button')[c].classList.add('ok');kp.querySelector('.kmsg').textContent=ok?'🎉 Yes!':'Good try! The answer is in green.';setTimeout(()=>{i++;r();},1300);};};r();},
+ cert(){const n=kStars();kp.innerHTML=`<h3>My Little Pilgrim certificate</h3><div class="cert"><div><p class="kd">${n>=5?'You earned all five stars! Type your name and print your certificate.':`You have ${n} of 5 stars. Play the other games to fill your certificate, or print it now.`}</p><input id="cname" placeholder="Your name" maxlength="30" value="${esc(store.kname||'')}"><div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="kbtn y" id="cprint">Print certificate 🖨️</button></div></div>
+  <div id="certc"><div class="ct">Al Bait Guests · Little Pilgrims</div><div style="font-size:15px;margin-top:10px;color:#6a4a58">This certificate is proudly given to</div><div class="nm" id="cnm">${esc(store.kname||'Your name')}</div><div style="font-size:15px;color:#6a4a58">for learning the steps of Hajj</div><div class="bd" style="margin:12px 0">${KG.slice(0,5).map(g=>store.kids[g.id]?g.e:'⚪').join('')}</div><div style="font-size:14px;color:#8a1353;font-weight:600">"And proclaim the Hajj among the people" · Qur'an 22:27</div></div></div>`;
+  $('#cname').oninput=e=>{store.kname=e.target.value;save();$('#cnm').textContent=e.target.value||'Your name';};$('#cprint').onclick=()=>print();},
+};
+$('#ktabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;kcur=b.dataset.k;kStars();KR[kcur]();};
+kStars();KR.bag();
+
+/* ---------- AI GUIDE ---------- */
+const SUG=['What do I do on the Day of Arafah?','What can\'t I do in ihram?','How many pebbles do I need?','What should I pack for Hajj?','Hajj ke liye kya tayyari karni chahiye?'];
+const sg=$('#sugg');sg.innerHTML=SUG.map(s=>`<button>${esc(s)}</button>`).join('');
+const msgs=$('#msgs'),hist=[];let sample=null,busy=false;
+const SYS="You are the friendly Hajj guide on Al Bait Guests' website. Al Bait Guests (ضيوف البيت) is a Hajj company serving pilgrims from the UK, South Africa, Sweden and Norway who book through Nusuk (albaitonnusuk.com). Answer questions about the rituals of Hajj and Umrah, du'as (give Arabic with transliteration and English meaning), preparation, packing, ihram rules and the Nusuk process, warmly and concisely (under 180 words), in plain text without markdown headings. Reply in the same language the user writes in. Follow mainstream Sunni positions and mention briefly when madhhabs differ. For personal fiqh rulings, medical issues, prices, package details or bookings, say to check with a qualified scholar or contact the Al Bait team via albaitonnusuk.com. Never invent package prices, dates or policies.";
+function add(role,text){const d=document.createElement('div');d.className='m '+(role==='user'?'u':'a');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+const web=async(h)=>{const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:h.slice(-10)})});if(!r.ok)throw{code:r.status===429?'rate_limited':'x'};const j=await r.json();if(!j.text)throw{code:'x'};return{text:j.text};};
+if(window.claude?.use)window.claude.use('sample').then(s=>{sample=s||null;}).catch(()=>{});
+async function ask(q){if(busy||!q.trim())return;busy=true;add('user',q);hist.push({role:'user',content:q});const a=add('assistant','Thinking…');
+ try{const r=sample?await sample([{role:'user',content:SYS+"\n\nConversation so far follows. Answer the last question."},{role:'assistant',content:'Understood.'},...hist],{onText:({text})=>{a.textContent=text;msgs.scrollTop=msgs.scrollHeight;}}):await web(hist);a.textContent=r.text;hist.push({role:'assistant',content:r.text});}
+ catch(e){a.textContent=e&&e.code==='rate_limited'?'Too many questions at once. Please wait a moment and try again.':'Sorry, the guide could not answer just now.';hist.pop();}
+ busy=false;}
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const v=$('#cin').value;$('#cin').value='';ask(v);});
+sg.onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent);};
+}
+</script>
+</body>
+</html>
