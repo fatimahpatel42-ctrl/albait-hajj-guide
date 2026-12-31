@@ -412,7 +412,7 @@ const PLACES=[
   b:"<p>Two small hills, now inside the mosque. Hajar ran between them seven times searching for water for baby Isma'il, until Allah brought forth Zamzam.</p><p>Pilgrims walk seven times between them, starting at Safa and ending at Marwa, with men jogging lightly between the green lights as Hajar ran.</p>"},
  {id:'mina',name:'Mina',x:6.9,z:1.0,days:'8th, 11th–13th Dhul Hijjah',
   b:"<p>The tent city, about 7 km from the Haram, where pilgrims spend the Day of Tarwiyah and the days of Tashriq. Over 100,000 fire-resistant tents fill the valley.</p><p>It is here Ibrahim عليه السلام was tested with the sacrifice of his son, and where the Jamarat stand.</p>"},
- {id:'jamarat',name:'Jamarat',x:4.9,z:0,days:'10th–13th Dhul Hijjah',
+ {id:'jamarat',name:'Jamarat',x:4.6,z:0,days:'10th–13th Dhul Hijjah',
   b:"<p>Three pillars, now tall walls in a multi-storey bridge, marking where Shaytan tried to turn Ibrahim عليه السلام away from Allah's command. Ibrahim stoned him at each place.</p><p>On the 10th only the large Jamrat al-Aqabah is stoned; on the 11th to 13th all three, small, middle then large, with seven pebbles each.</p>"},
  {id:'muzdalifah',name:'Muzdalifah',x:11.5,z:3.4,days:'Night of the 10th',
   b:"<p>An open plain between Mina and Arafat. Pilgrims arrive after sunset on the Day of Arafah, pray Maghrib and Isha together, and spend the night under the sky.</p><p>Many collect their pebbles for the Jamarat here. The Prophet ﷺ stayed at al-Mash'ar al-Haram and made du'a until it was very bright before dawn.</p>"},
@@ -447,7 +447,7 @@ function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.for
  S.add(new THREE.HemisphereLight(0xffe9d0,0x6b2a3a,0.55));const sun=new THREE.DirectionalLight(0xffe2b8,1.05);sun.position.set(-14,9,-4);S.add(sun);
  // terrain: valley corridor from Haram to Arafat, mountains elsewhere
  const seg=300,W=80,D=60,cx=8.5,cz=3.5;const g=new THREE.PlaneGeometry(W,D,seg,Math.round(seg*D/W));g.rotateX(-Math.PI/2);
- const route=[[0,0],[2.5,0],[4.9,0],[6.9,1.0],[9,2.2],[11.5,3.4],[14,5.5],[16.4,7.5]];
+ const route=[[0,0],[2.4,0],[4.6,0],[6.9,1.0],[9,2.2],[11.5,3.4],[14,5.5],[16.4,7.5]];
  function dSeg(x,z){let m=1e9;for(let i=0;i<route.length-1;i++){const[a,b]=route[i],[c,d]=route[i+1];const vx=c-a,vz=d-b,t=Math.max(0,Math.min(1,((x-a)*vx+(z-b)*vz)/(vx*vx+vz*vz)));m=Math.min(m,Math.hypot(x-a-vx*t,z-b-vz*t));}return m;}
  const n=(x,z)=>Math.sin(x*1.3+Math.sin(z*.7))*Math.cos(z*1.1-x*.3)+.5*Math.sin(x*2.7+z*2.1)+.25*Math.sin(x*5.3-z*4.7);
  const pos=g.attributes.position,col=[];const cA=new THREE.Color(0xb98a5a),cB=new THREE.Color(0x6e3f2a),cC=new THREE.Color(0xe3cba0);
@@ -461,14 +461,14 @@ function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.for
  S.add(new THREE.Mesh(new THREE.TubeGeometry(curve,200,0.07,8,false),new THREE.MeshBasicMaterial({color:0x8a1353})));
  // Mina tents
  const tg=new THREE.InstancedMesh(new THREE.BoxGeometry(0.09,0.06,0.09),new THREE.MeshLambertMaterial({color:0xffffff}),900);const o=new THREE.Object3D();let k=0;
- for(let i=0;i<30;i++)for(let j=0;j<30;j++){const x=5.6+i*0.1,z=0.1+j*0.07+i*0.012;if(dSeg(x,z)>1.1)continue;o.position.set(x,0.05,z);o.updateMatrix();tg.setMatrixAt(k++,o.matrix);}tg.count=k;S.add(tg);
+ for(let i=0;i<30;i++)for(let j=0;j<30;j++){const x=6.15+i*0.09,z=0.1+j*0.07+i*0.012;if(dSeg(x,z)>1.1)continue;o.position.set(x,0.05,z);o.updateMatrix();tg.setMatrixAt(k++,o.matrix);}tg.count=k;S.add(tg);
  // Haram: kaaba + ring
  const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.18,40,1,true),new THREE.MeshLambertMaterial({color:0xf3eadb,side:THREE.DoubleSide}));ring.position.set(0,0.09,0);S.add(ring);
  const fl=new THREE.Mesh(new THREE.CircleGeometry(0.55,40),new THREE.MeshLambertMaterial({color:0xfbf6ee}));fl.rotation.x=-Math.PI/2;fl.position.y=0.02;S.add(fl);
  const kb=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.14,0.13),new THREE.MeshLambertMaterial({color:0x111111}));kb.position.set(0,0.09,0);S.add(kb);
  const tw=new THREE.Mesh(new THREE.BoxGeometry(0.16,1.2,0.16),new THREE.MeshLambertMaterial({color:0xd9cbb3}));tw.position.set(0,0.6,0.9);S.add(tw);
  // jamarat bridge
- {const JM=new THREE.Group();JM.position.set(4.9,0.02,0);JM.rotation.y=-0.2;S.add(JM);
+ {const JM=new THREE.Group();JM.position.set(4.6,0.02,0);JM.rotation.y=-0.2;S.add(JM);
   const M={};const mt=c=>M[c]||(M[c]=new THREE.MeshLambertMaterial({color:c,emissive:new THREE.Color(c).multiplyScalar(0.38)}));const bx=(w,h,d,c,x,y,z,p)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mt(c));m.position.set(x,y,z);(p||JM).add(m);return m;};
   const L=1.25,Wd=0.26,F=5,FH=0.058;
   bx(L*0.97,F*FH,Wd*0.78,0x8a7466,0,F*FH/2,0);
