@@ -135,8 +135,8 @@ body.lock{overflow:hidden}
 .entry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}@media(max-width:1000px) and (min-width:761px){.entry{grid-template-columns:1fr 1fr}}
 .ecard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;padding:28px;isolation:isolate}
 .ecard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s ease}.ecard:hover img{transform:scale(1.05)}
-.ecard::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(42,5,24,.85))}
-.ecard small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffd98a}
+.ecard::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(42,5,24,.05) 20%,rgba(42,5,24,.9))}
+.ecard small{display:none}
 .ecard h3{font-family:Cairo,sans-serif;font-weight:400;font-size:clamp(28px,3vw,38px);margin:6px 0 6px}.ecard p{margin:0;color:#f3dfe9;max-width:42ch}
 .ecard .go{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-weight:600}.ecard .go::after{content:'→';transition:transform .2s}.ecard:hover .go::after{transform:translateX(4px)}
 @media(max-width:760px){.entry{grid-template-columns:1fr}.ecard{min-height:300px}}
@@ -796,7 +796,7 @@ function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.for
  let tick=false;function navUpd(){tick=false;const pk=$('#packages');const inPk=view==='hajj'&&pk&&pk.getBoundingClientRect().top<innerHeight*0.45;
   const topKey=TOOLS.includes(view)||view==='learn'?'learn':view==='hajj'?(inPk?'packages':'hajj'):view;
   all.forEach(a=>a.classList.toggle('on',a.dataset.s===topKey||a.dataset.s===view||(a.dataset.grp&&topKey==='learn')||(view==='home'&&a.dataset.s==='top')));
-  nav.classList.toggle('top',view==='home'&&!!hero&&scrollY<hero.offsetHeight-90&&!nav.classList.contains('open'));
+  nav.classList.toggle('top',view==='home'&&!!hero&&scrollY<30&&!nav.classList.contains('open'));
   const h=document.documentElement.scrollHeight-innerHeight;}
  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(navUpd);}},{passive:true});addEventListener('resize',()=>{if(!tick){tick=true;requestAnimationFrame(navUpd);}});
  route();})();
