@@ -224,8 +224,15 @@ button.chip{cursor:pointer}button.chip:hover{box-shadow:inset 0 0 0 1px var(--go
 .dua .tl{font-style:italic;color:#6b4b58;font-size:15px}
 .dua .en{font-size:15.5px}
 .dua .src{font-size:12.5px;color:#9a7a86}
-.dua button{align-self:flex-start;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--cream);color:var(--mag);font-weight:600;font-size:14px}
+.dua .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.dua button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--cream);color:var(--mag);font-weight:600;font-size:14px}
 @media(max-width:860px){#dlist{grid-template-columns:1fr}}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 6px!important;border-radius:999px;border:0;background:var(--mag)!important;color:#fff!important;font-weight:600;font-size:14px;cursor:pointer}
+.play .pi{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}.play .pi svg{width:13px;height:13px}
+.play .eq{display:none;gap:2px;align-items:flex-end;height:12px}.play .eq i{width:3px;background:#ffd98a;border-radius:2px;animation:eq .8s ease-in-out infinite}.play .eq i:nth-child(2){animation-delay:.15s}.play .eq i:nth-child(3){animation-delay:.3s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.play.on .eq{display:flex}.play.on .pi{display:none}.play.on{padding-left:14px!important}
+.play.ld{opacity:.7}
+.duac .dh .bt{display:flex;gap:8px}.duac .play{min-height:36px;font-size:13px}.duac .play .pi{width:24px;height:24px}
 </style>
 <section id="duas"><div class="w">
  <h2>Key du'as, with meanings</h2>
@@ -461,7 +468,22 @@ function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.for
  const kb=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.14,0.13),new THREE.MeshLambertMaterial({color:0x111111}));kb.position.set(0,0.09,0);S.add(kb);
  const tw=new THREE.Mesh(new THREE.BoxGeometry(0.16,1.2,0.16),new THREE.MeshLambertMaterial({color:0xd9cbb3}));tw.position.set(0,0.6,0.9);S.add(tw);
  // jamarat bridge
- const jb=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.14,0.18),new THREE.MeshLambertMaterial({color:0xe9e0d0}));jb.position.set(4.9,0.07,0);jb.rotation.y=-0.2;S.add(jb);
+ {const JM=new THREE.Group();JM.position.set(4.9,0.02,0);JM.rotation.y=-0.2;S.add(JM);
+  const M={};const mt=c=>M[c]||(M[c]=new THREE.MeshLambertMaterial({color:c,emissive:new THREE.Color(c).multiplyScalar(0.38)}));const bx=(w,h,d,c,x,y,z,p)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mt(c));m.position.set(x,y,z);(p||JM).add(m);return m;};
+  const L=1.25,Wd=0.26,F=5,FH=0.058;
+  bx(L*0.97,F*FH,Wd*0.78,0x8a7466,0,F*FH/2,0);
+  for(let f=0;f<=F;f++)bx(L,0.016,Wd,f===F?0xf7f1e6:0xeee5d6,0,0.01+f*FH,0);
+  for(let i=-6;i<=6;i++)[-1,1].forEach(sd=>bx(0.014,F*FH,0.014,0xe8decd,i*0.1,F*FH/2,sd*Wd*0.46));
+  [-1,1].forEach(sd=>{const r=bx(0.46,0.014,0.13,0xe9e0d0,sd*(L/2+0.2),F*FH*0.42,sd*0.03);r.rotation.z=sd*-0.36;});
+  [-1,1].forEach(sd=>[-1,1].forEach(sz=>{const t=bx(0.05,F*FH+0.1,0.05,0xf4ede1,sd*L*0.48,(F*FH+0.1)/2,sz*Wd*0.55);}));
+  const top=F*FH+0.012;
+  [[-0.4,0.24,'large'],[0.02,0.17,'middle'],[0.42,0.15,'small']].forEach(([x,len])=>{
+   const WH=top+0.34;bx(len,WH,0.034,0xead9bb,x,WH/2,0);[-1,1].forEach(e=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.017,0.017,WH,12),mt(0xead9bb));c.position.set(x+e*len/2,WH/2,0);JM.add(c);});
+   const ring=new THREE.Mesh(new THREE.RingGeometry(0.075,0.095,40),new THREE.MeshLambertMaterial({color:0xb79f7d,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.scale.set(len/0.13+0.4,1,1);ring.position.set(x,top+0.004,0);JM.add(ring);
+   const pit=new THREE.Mesh(new THREE.CircleGeometry(0.075,40),mt(0x8f7f6a));pit.rotation.x=-Math.PI/2;pit.scale.set(len/0.13+0.4,1,1);pit.position.set(x,top+0.002,0);JM.add(pit);
+   [-1,1].forEach(e=>{const u=new THREE.Mesh(new THREE.ConeGeometry(0.075,0.035,8),mt(0xffffff));u.position.set(x+e*(len/2+0.07),top+0.2,e*0.06);JM.add(u);bx(0.006,0.18,0.006,0xffffff,x+e*(len/2+0.07),top+0.09,e*0.06);});});
+  const pp=[];for(let i=0;i<700;i++){const x=(Math.random()-.5)*L*0.95,z=(Math.random()-.5)*Wd*0.85;if(Math.abs(z)<0.03&&[-0.4,0.02,0.42].some(c=>Math.abs(x-c)<0.13))continue;pp.push(x,top+0.012,z);}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));JM.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:0.014})));}
  // jabal rahmah
  const jr=new THREE.Mesh(new THREE.ConeGeometry(0.45,0.55,16),new THREE.MeshLambertMaterial({color:0x8d6448}));jr.position.set(16.4,0.27,7.5);S.add(jr);
  const pil=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.3,8),new THREE.MeshLambertMaterial({color:0xffffff}));pil.position.set(16.4,0.68,7.5);S.add(pil);
@@ -473,7 +495,7 @@ function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.for
  const frame=()=>{const a=box.clientWidth/box.clientHeight;C.aspect=a;C.updateProjectionMatrix();if(a<0.9){az0=-2.0;el=0.98;tgt.set(8.4,0,3.9);}else{az0=-0.35;el=0.82;tgt.set(8.2,0,3.6);}az=az0;dist=20;
   const pv=new THREE.Vector3();for(let k=0;k<30;k++){setCam();C.updateMatrixWorld();let mx=0,my=0;PLACES.forEach(p=>{pv.set(p.x,0.4,p.z).project(C);mx=Math.max(mx,Math.abs(pv.x));my=Math.max(my,Math.abs(pv.y+(a<0.9?0.05:0.1)));});const m=Math.max(mx/0.8,my/0.7);if(Math.abs(m-1)<0.03)break;dist*=Math.pow(m,0.8);}};
  const setCam=()=>{C.position.set(tgt.x+dist*Math.cos(el)*Math.sin(az),tgt.y+dist*Math.sin(el),tgt.z+dist*Math.cos(el)*Math.cos(az));C.lookAt(tgt);};
- flyTo=p=>{goal={x:p.x,z:p.z,dist:p.id==='safa'||p.id==='haram'?6:9};userMoved=true;};
+ flyTo=p=>{goal={x:p.x,z:p.z,dist:({safa:6,haram:6,jamarat:4.6})[p.id]||9};userMoved=true;};
  let drag=null,pinch=null;
  let userMoved=false;cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};userMoved=true;});
  cv.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag.x)*0.006;el=Math.max(0.25,Math.min(1.35,el+(e.clientY-drag.y)*0.004));drag={x:e.clientX,y:e.clientY};goal=null;});
@@ -486,10 +508,10 @@ function showPlace(id){const p=PLACES.find(q=>q.id===id);if(!p)return;PLACES.for
  (function loop(){requestAnimationFrame(loop);
   if(goal){tgt.x+=(goal.x-tgt.x)*0.08;tgt.z+=(goal.z-tgt.z)*0.08;dist+=(goal.dist-dist)*0.08;if(Math.abs(goal.dist-dist)<0.05)goal=null;}
   else if(!drag&&!still&&!userMoved)az=az0+Math.sin((performance.now()-t0)/9000)*0.18;
-  S.fog.near=dist*0.9;S.fog.far=dist*2.8;
+  S.fog.near=Math.max(dist*0.9,9);S.fog.far=Math.max(dist*2.8,34);
   setCam();R.render(S,C);
   const w=box.clientWidth,h=box.clientHeight;const placed=[];
-  ORDER.forEach(p=>{v.set(p.x,({arafat:0.9,jamarat:0.5})[p.id]||0.3,p.z).project(C);const vis=v.z<1&&v.x>-1.15&&v.x<1.15&&v.y>-1.1&&v.y<1.2;p.el.style.display=vis?'block':'none';if(!vis)return;
+  ORDER.forEach(p=>{v.set(p.x,({arafat:0.9,jamarat:0.75})[p.id]||0.3,p.z).project(C);const vis=v.z<1&&v.x>-1.15&&v.x<1.15&&v.y>-1.1&&v.y<1.2;p.el.style.display=vis?'block':'none';if(!vis)return;
    if(!p.w){p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;}const px=(v.x+1)/2*w,py=(1-v.y)/2*h;const cx=Math.max(p.w/2+8,Math.min(w-p.w/2-8,px));let lift=0;
    const hit=l=>placed.some(q=>Math.abs(q.x-cx)<(q.w+p.w)/2+4&&Math.abs(q.y-(py-lift))<(q.h+p.h)/2+2);while(hit(lift)&&lift<160)lift+=p.h*0.55;
    placed.push({x:cx,y:py-lift,w:p.w,h:p.h});p.el.style.left=cx+'px';p.el.style.top=py+'px';p.el.style.setProperty('--lift',lift+'px');p.el.style.setProperty('--ax',(px-cx)+'px');p.el.style.zIndex=10-placed.length;});
@@ -539,6 +561,15 @@ const DUAS=[
  {id:'takbir',cat:'Mina',t:'Takbirat of the days of Tashriq',when:'From Fajr on the 9th to Asr on the 13th',ar:'اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ',tl:'Allahu akbar, Allahu akbar, la ilaha illallah, wallahu akbar, Allahu akbar, wa lillahil-hamd.',en:'Allah is the Greatest, Allah is the Greatest. None has the right to be worshipped but Allah. Allah is the Greatest, Allah is the Greatest, and to Allah belongs all praise.',src:'Reported from Ibn Mas\'ud; Ibn Abi Shaybah'},
  {id:'zamzam',cat:'Makkah',t:'Drinking Zamzam',when:'Facing the qiblah, in three sips',ar:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ',tl:"Allahumma inni as'aluka 'ilman nafi'an, wa rizqan wasi'an, wa shifa'an min kulli da'.",en:'O Allah, I ask You for beneficial knowledge, abundant provision, and a cure for every illness.',src:'Reported from Ibn Abbas; ad-Daraqutni. "Zamzam is for whatever it is drunk for" (Ibn Majah)'},
 ];
+const AUD_BASE='https://albait-hajj-guide.fatimahpatel42.workers.dev/audio/';
+const PICO='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+function playBtn(id){return `<button class="play" data-aud="${id}" aria-label="Listen"><span class="pi">${PICO}</span><span class="eq"><i></i><i></i><i></i></span><span class="lb">Listen</span></button>`;}
+const player=new Audio();player.preload='none';let playingId=null;
+function setPlayUI(){document.querySelectorAll('.play').forEach(b=>{const on=b.dataset.aud===playingId&&!player.paused;b.classList.toggle('on',on);b.querySelector('.lb').textContent=on?'Playing':'Listen';});}
+['play','pause','ended'].forEach(ev=>player.addEventListener(ev,()=>{if(ev==='ended')playingId=null;setPlayUI();}));
+player.addEventListener('error',()=>{const b=document.querySelector(`.play[data-aud="${playingId}"] .lb`);playingId=null;setPlayUI();if(b){b.textContent='Audio coming soon';setTimeout(setPlayUI,1800);}});
+document.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;e.preventDefault();const id=b.dataset.aud;
+ if(playingId===id&&!player.paused){player.pause();return;}playingId=id;player.src=AUD_BASE+id+'.mp3';b.classList.add('ld');player.play().catch(()=>{}).finally(()=>b.classList.remove('ld'));setPlayUI();});
 const PLACE_NAME={haram:'Masjid al-Haram, Makkah',safa:'Safa & Marwa, Makkah',mina:'Mina',arafat:'Arafat',muzdalifah:'Muzdalifah',jamarat:'Jamarat, Mina'};
 const IC={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
@@ -559,7 +590,7 @@ function pick(i,user){cur=i;[...dEl.children].forEach((b,j)=>{b.classList.toggle
  <h3>${esc(s.t)}</h3>
  <ol class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>
  <div class="why"><div class="wi">${IC.heart}</div><div><b>Why we do it</b><p>${esc(s.why)}</p></div></div>`+
- (du?`<div class="duac"><div class="dh"><span>Du'a · ${esc(du.t)}</span><button class="cp" data-id="${du.id}">${IC.copy}<span>Copy</span></button></div><div class="ar">${du.ar}</div><div class="tr">${esc(du.tl)}</div><div class="en">${esc(du.en)}</div><div class="src">${esc(du.src)}</div></div>`:'')+
+ (du?`<div class="duac"><div class="dh"><span>Du'a · ${esc(du.t)}</span><span class="bt">${playBtn(du.id)}<button class="cp" data-id="${du.id}">${IC.copy}<span>Copy</span></button></span></div><div class="ar">${du.ar}</div><div class="tr">${esc(du.tl)}</div><div class="en">${esc(du.en)}</div><div class="src">${esc(du.src)}</div></div>`:'')+
  `<div class="snav"><button class="sb" data-go="${i-1}" ${pv?'':'disabled'}>${IC.l}<span><small>Previous</small>${pv?esc(pv.t):'This is the first step'}</span></button><button class="sb nx" data-go="${i+1}" ${nx?'':'disabled'}><span><small>${nx?'Next step':'Hajj complete'}</small>${nx?esc(nx.t):'Hajj mabrur, in sha Allah'}</span>${IC.r}</button></div>`;
  
  store.step=i;save();setupDemo(s.demo);
@@ -725,10 +756,10 @@ $('#tgrid').innerHTML=TYPES.map(t=>`<div class="tcard"><div class="ar">${t.ar}</
 /* ---------- DUAS ---------- */
 const cats=['All',...new Set(DUAS.map(d=>d.cat))];let dcat='All';
 function renderDuas(){$('#dfilter').innerHTML=cats.map(c=>`<button class="${c===dcat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
- $('#dlist').innerHTML=DUAS.filter(d=>dcat==='All'||d.cat===dcat).map(d=>`<div class="dua"><div><div class="t">${esc(d.t)}</div><p class="w">${esc(d.when)}</p></div><div class="ar">${d.ar}</div><div class="tl">${esc(d.tl)}</div><div class="en">${esc(d.en)}</div><div class="src">${esc(d.src)}</div><button data-copy="${esc(d.id)}">Copy</button></div>`).join('');}
+ $('#dlist').innerHTML=DUAS.filter(d=>dcat==='All'||d.cat===dcat).map(d=>`<div class="dua"><div><div class="t">${esc(d.t)}</div><p class="w">${esc(d.when)}</p></div><div class="ar">${d.ar}</div><div class="tl">${esc(d.tl)}</div><div class="en">${esc(d.en)}</div><div class="src">${esc(d.src)}</div><div class="acts">${playBtn(d.id)}<button data-copy="${esc(d.id)}">Copy</button></div></div>`).join('');}
 renderDuas();
 $('#dfilter').onclick=e=>{const c=e.target.dataset.c;if(c){dcat=c;renderDuas();}};
-$('#dlist').onclick=async e=>{const id=e.target.dataset.copy;if(!id)return;const d=DUAS.find(x=>x.id===id);try{await navigator.clipboard.writeText(`${d.ar}\n${d.tl}\n${d.en}`);e.target.textContent='Copied';}catch(_){e.target.textContent='Copy not allowed here';}setTimeout(()=>e.target.textContent='Copy',1600);};
+$('#dlist').onclick=async e=>{if(e.target.closest('.play'))return;const id=e.target.dataset.copy;if(!id)return;const d=DUAS.find(x=>x.id===id);try{await navigator.clipboard.writeText(`${d.ar}\n${d.tl}\n${d.en}`);e.target.textContent='Copied';}catch(_){e.target.textContent='Copy not allowed here';}setTimeout(()=>e.target.textContent='Copy',1600);};
 
 /* ---------- PREP COURSE ---------- */
 const MODS=[
